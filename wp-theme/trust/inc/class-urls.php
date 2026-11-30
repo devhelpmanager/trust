@@ -127,13 +127,15 @@ final class Urls {
 
 	/**
 	 * Постраничный вывод на страницах-списках: /portfolio/page/2/ — вторая страница списка,
-	 * а не кейс с ярлыком «page».
+	 * а не кейс с ярлыком «page». У сотрудника — страницы его статей: /komanda/<сотрудник>/page/2/
+	 * (Trust\Author_Page).
 	 */
 	public static function list_page_rules(): void {
 		foreach ( self::LIST_PAGES as $type ) {
 			$slug = self::slug( $type );
 			add_rewrite_rule( '^' . $slug . '/page/?([0-9]{1,})/?$', 'index.php?pagename=' . $slug . '&paged=$matches[1]', 'top' );
 		}
+		add_rewrite_rule( '^' . self::slug( 'team' ) . '/([^/]+)/page/?([0-9]{1,})/?$', 'index.php?team=$matches[1]&paged=$matches[2]', 'top' );
 	}
 
 	/**
@@ -151,6 +153,7 @@ final class Urls {
 		foreach ( self::LIST_PAGES as $type ) {
 			$config[ 'list:' . $type ] = self::slug( $type );
 		}
+		$config['paged:team'] = self::slug( 'team' );
 		ksort( $config );
 
 		return md5( (string) wp_json_encode( $config ) );

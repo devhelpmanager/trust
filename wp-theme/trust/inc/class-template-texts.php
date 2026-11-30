@@ -57,6 +57,11 @@ final class Template_Texts {
 			'tag_ask_title'      => __( 'Остался вопрос про {tag}?', 'trust' ),
 			'tag_ask_text'       => __( 'Задайте его SEO-специалисту — ответим бесплатно и опубликуем ответ на сайте.', 'trust' ),
 			'tag_ask_button'     => __( 'Задать вопрос', 'trust' ),
+
+			'author_label'       => __( 'Автор блога', 'trust' ),
+			'author_social'      => __( 'Соцсети автора', 'trust' ),
+			'author_topics'      => __( 'Пишет о', 'trust' ),
+			'author_posts'       => __( 'Статьи автора', 'trust' ),
 		);
 	}
 

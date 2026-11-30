@@ -85,8 +85,27 @@ $trust_team = array(
 			'trust_about'           => '<p>[Имя] отвечает в [Бренд] за техническое SEO: аудит сайтов, индексацию и скорость загрузки. В поисковом продвижении — [N] лет, на счету — [N] технических аудитов для интернет-магазинов, сервисов и корпоративных сайтов.</p>' . "\n" .
 				'<p>В блоге пишет о том, как поисковые системы сканируют и индексируют сайты, и объясняет технические вещи простым языком — с примерами и чек-листами, которые можно сразу применить.</p>' . "\n" .
 				'<p>[Образование, сертификаты, выступления на конференциях]</p>',
-			'trust_topic_tags'      => array( '{term_id:post_tag:index}', '{term_id:post_tag:robots}' ),
-			'trust_topics'          => "Технический аудит\nСкорость загрузки\nМикроразметка",
+			'trust_topic_tags'      => array( '{term_id:post_tag:audit}', '{term_id:post_tag:index}', '{term_id:post_tag:robots}' ),
+			'trust_topics'          => "Скорость загрузки\nМикроразметка",
+			// В макете — ВКонтакте, Facebook, Instagram, TikTok; в теме — сети из согласованного списка.
+			'trust_socials'         => array(
+				array(
+					'network' => 'telegram',
+					'url'     => 'https://t.me/example',
+				),
+				array(
+					'network' => 'facebook',
+					'url'     => 'https://www.facebook.com/example',
+				),
+				array(
+					'network' => 'instagram',
+					'url'     => 'https://www.instagram.com/example',
+				),
+				array(
+					'network' => 'youtube',
+					'url'     => 'https://www.youtube.com/@example',
+				),
+			),
 		)
 	),
 	$trust_member( 'seo-specialist', 'SEO-специалист', 'seo', 2020, array( 'trust_experience_area' => 'в SEO' ) ),

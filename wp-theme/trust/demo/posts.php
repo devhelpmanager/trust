@@ -5,7 +5,9 @@
  * из блоков «Наш блог» (seo-stranitsa/index.html) и «Статьи из блога» (seo-bloki/16-blog.html),
  * обложки первых трёх — из 16-blog.html. Текст — короткая заглушка, у первой статьи (robots.txt) —
  * полный текст из макета статьи seo-blog/statya.html (шаг 5.2).
- * Автор — {user:ключ} (demo/users.php). Поле meta — служебные метаполя (лайки trust_likes,
+ * Автор — {user:ключ} (demo/users.php): у старшего SEO-специалиста — 12 статей из «Статей автора»
+ * макета seo-blog/avtor.html (шаг 5.6), у остальных демо-авторов — хотя бы одна (ссылки «Статьи
+ * автора» на странице «Команда»). Поле meta — служебные метаполя (лайки trust_likes,
  * просмотры trust_views).
  *
  * Даты — от дня импорта назад (в порядке макета), чтобы демо-статьи были самыми новыми.
@@ -452,7 +454,7 @@ return array(
 	),
 	array(
 		'key'       => 'speed',
-		'author'    => '{user:dev-lead}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'Скорость загрузки: какие метрики смотреть в первую очередь',
 		'slug'      => 'skorost-zagruzki',
 		'excerpt'   => 'LCP, INP и CLS простыми словами: что они значат и какие исправления дают больше всего.',
@@ -473,7 +475,7 @@ return array(
 	),
 	array(
 		'key'       => 'mobile',
-		'author'    => '{user:backend}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'Мобильная версия сайта: чек-лист для проверки',
 		'slug'      => 'mobilnaya-versiya-chek-list',
 		'excerpt'   => 'Проверяем шрифты, кнопки, формы и скорость на телефоне — по шагам, без специальных инструментов.',
@@ -494,7 +496,7 @@ return array(
 	),
 	array(
 		'key'       => 'dupes',
-		'author'    => '{user:seo-specialist}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'Дубли страниц: где они появляются и как их найти',
 		'slug'      => 'dubli-stranic',
 		'excerpt'   => 'Откуда берутся дубли — фильтры, метки, адреса со слешем и без — и как убрать их из поиска.',
@@ -515,7 +517,7 @@ return array(
 	),
 	array(
 		'key'       => 'schema',
-		'author'    => '{user:seo-lead}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'Микроразметка Schema.org для интернет-магазина',
 		'slug'      => 'mikrorazmetka-dlya-magazina',
 		'excerpt'   => 'Какую разметку добавить карточкам товаров, чтобы в поиске появились цена, наличие и рейтинг.',
@@ -578,7 +580,7 @@ return array(
 	),
 	array(
 		'key'       => 'redesign',
-		'author'    => '{user:dev-lead}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'Редизайн без потери позиций: что проверить перед запуском',
 		'slug'      => 'redizayn-bez-poteri-poziciy',
 		'excerpt'   => 'Адреса, редиректы, заголовки и тексты — что сохранить при переезде на новый дизайн.',
@@ -599,7 +601,7 @@ return array(
 	),
 	array(
 		'key'       => 'codes',
-		'author'    => '{user:backend}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'Коды ответа сервера: 301, 302, 404 и 410 простыми словами',
 		'slug'      => 'kody-otveta-servera',
 		'excerpt'   => 'Что означают коды ответа, какие из них нужны для редиректов и как найти битые ссылки.',
@@ -620,7 +622,7 @@ return array(
 	),
 	array(
 		'key'       => 'linking',
-		'author'    => '{user:content}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'Перелинковка: как связать страницы, чтобы они росли вместе',
 		'slug'      => 'perelinkovka',
 		'excerpt'   => 'Как ссылки между страницами помогают роботам и посетителям и как расставить их без спама.',
@@ -641,7 +643,7 @@ return array(
 	),
 	array(
 		'key'       => 'eeat',
-		'author'    => '{user:ceo}',
+		'author'    => '{user:seo-senior}',
 		'title'     => 'E-E-A-T: как показать экспертность на сайте',
 		'slug'      => 'e-e-a-t-ekspertnost',
 		'excerpt'   => 'Опыт, экспертиза, авторитет и доверие: что добавить на сайт, чтобы ему верили люди и поисковики.',

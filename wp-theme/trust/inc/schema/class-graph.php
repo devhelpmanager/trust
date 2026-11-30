@@ -8,6 +8,7 @@
 namespace Trust\Schema;
 
 use Trust\Article;
+use Trust\Author_Page;
 use Trust\Blog;
 use Trust\Breadcrumbs;
 use Trust\Comments;
@@ -252,6 +253,36 @@ final class Graph {
 	}
 
 	/**
+	 * Person страницы сотрудника (или архива автора без сотрудника): имя, должность, фото,
+	 * «Об авторе», соцсети (sameAs), темы «Пишет о» (knowsAbout), место работы. Не страница
+	 * сотрудника — null.
+	 */
+	private static function person(): ?array {
+		$object = get_queried_object();
+		if ( is_singular( 'team' ) && $object instanceof \WP_Post ) {
+			$profile = Author_Page::member( $object );
+			$works   = array( '@id' => self::site() . '#organization' );
+		} elseif ( is_author() && $object instanceof \WP_User ) {
+			$profile = Author_Page::user( $object );
+			$works   = null;
+		} else {
+			return null;
+		}
+		return array(
+			'@type'       => 'Person',
+			'@id'         => $profile['url'] . '#person',
+			'name'        => $profile['name'],
+			'url'         => $profile['url'],
+			'jobTitle'    => '' !== $profile['role'] ? $profile['role'] : null,
+			'image'       => $profile['photo'] ? self::image( $profile['photo'] ) : null,
+			'description' => self::text( $profile['about'] ),
+			'sameAs'      => array_values( wp_list_pluck( $profile['socials'], 'url' ) ),
+			'knowsAbout'  => array_values( wp_list_pluck( $profile['topics'], 'name' ) ),
+			'worksFor'    => $works,
+		);
+	}
+
+	/**
 	 * Организация: данные из «Настроек сайта» (бренд, логотип, контакты, адрес, соцсети).
 	 *
 	 * @param bool $extended На странице контактов — ещё координаты и ссылка на карту.
@@ -366,6 +397,9 @@ final class Graph {
 		if ( is_home() || is_category() || is_tag() ) {
 			return 'CollectionPage';
 		}
+		if ( is_singular( 'team' ) || is_author() ) {
+			return 'ProfilePage';
+		}
 		if ( is_page() ) {
 			return self::PAGE_TYPES[ Page_Types::of( get_queried_object_id() ) ] ?? 'WebPage';
 		}
@@ -426,11 +460,22 @@ final class Graph {
 				);
 			}
 		}
+		// Страница сотрудника (автора): ProfilePage → Person; статьи автора — ItemList страницы.
+		$person = self::person();
+		if ( $person ) {
+			$page['mainEntity'] = array( '@id' => $person['@id'] );
+			if ( self::$items ) {
+				$page['hasPart'] = array( '@id' => $url . '#items' );
+			}
+		}
 		// Записи блока «Кейсы»: ItemList — главное содержимое страницы-списка.
 		if ( self::$items && ! isset( $page['mainEntity'] ) ) {
 			$page['mainEntity'] = array( '@id' => $url . '#items' );
 		}
 		$graph[] = $page;
+		if ( $person ) {
+			$graph[] = $person;
+		}
 
 		if ( count( $crumbs ) > 1 ) {
 			$list = array();
@@ -479,6 +524,8 @@ final class Graph {
 				'dateModified'     => get_post_modified_time( 'c', true, $post ),
 				'author'           => '' !== $author['name'] ? array(
 					'@type'    => 'Person',
+					// Тот же Person, что на странице сотрудника ({сотрудник}#person).
+					'@id'      => $member && is_post_publicly_viewable( $member ) ? get_permalink( $member ) . '#person' : null,
 					'name'     => $author['name'],
 					'jobTitle' => '' !== $author['role'] ? $author['role'] : null,
 					'url'      => $member && is_post_publicly_viewable( $member ) ? (string) get_permalink( $member ) : null,

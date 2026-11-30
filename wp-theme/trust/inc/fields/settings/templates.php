@@ -101,5 +101,15 @@ return array(
 			)
 		),
 		$trust_text( 'tag_ask_button', __( 'Сбоку: кнопка', 'trust' ) ),
+		array(
+			'name'    => 'tpl_author_heading',
+			'label'   => __( 'Сотрудник и автор', 'trust' ),
+			'type'    => 'message',
+			'message' => __( 'Страница сотрудника: фото, соцсети, текст «Об авторе», темы, цифры и статьи автора.', 'trust' ),
+		),
+		$trust_text( 'author_label', __( 'Плашка над именем', 'trust' ), __( 'У сотрудника без статей — его отдел.', 'trust' ) ),
+		$trust_text( 'author_social', __( 'Над соцсетями', 'trust' ) ),
+		$trust_text( 'author_topics', __( 'Над темами', 'trust' ) ),
+		$trust_text( 'author_posts', __( 'Заголовок списка статей', 'trust' ) ),
 	),
 );

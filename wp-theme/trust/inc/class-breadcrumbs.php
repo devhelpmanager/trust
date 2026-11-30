@@ -172,6 +172,16 @@ final class Breadcrumbs {
 				$trail[] = self::from_term( get_term( $ancestor, $term->taxonomy ) );
 			}
 			$trail[] = self::from_term( $term );
+		} elseif ( is_author() ) {
+			// Автор без страницы сотрудника (со страницей — 301 на неё): «Главная / Блог / Имя».
+			if ( $blog ) {
+				$trail = array_merge( $trail, self::page_chain( $blog ) );
+			}
+			$user    = get_queried_object();
+			$trail[] = array(
+				'title' => $user instanceof \WP_User ? $user->display_name : '',
+				'url'   => $user instanceof \WP_User ? get_author_posts_url( $user->ID ) : '',
+			);
 		} elseif ( is_search() ) {
 			$trail[] = array(
 				'title' => __( 'Результаты поиска', 'trust' ),

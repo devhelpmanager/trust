@@ -570,6 +570,21 @@ const MOCKUP_CSS = {
 		/* «О рубрике» — шириной как «Не нашли ответ?» */
 		section[aria-labelledby="about-title"] > div { max-width: 1200px !important; }
 	`,
+	'seo-blog/avtor.html': `
+		/* Отступы секций и H2 — как у всех блоков (в макете 40 / 80 и 72 / 88 px, H2 24–34 px);
+		   «Статьи автора» — ближе к началу блока, как «Все статьи» в блоге (правка заказчика) */
+		main > section:first-of-type { padding-bottom: 64px !important; }
+		section[aria-labelledby="author-posts-title"] { padding-top: 40px !important; padding-bottom: 64px !important; }
+		@media (max-width: 1100px) {
+			main > section:first-of-type { padding-bottom: 56px !important; }
+			section[aria-labelledby="author-posts-title"] { padding-top: 32px !important; padding-bottom: 56px !important; }
+		}
+		@media (max-width: 760px) {
+			main > section:first-of-type { padding-bottom: 48px !important; }
+			section[aria-labelledby="author-posts-title"] { padding-top: 32px !important; padding-bottom: 48px !important; }
+		}
+		#author-posts-title { font-size: clamp(28px, 3.4vw, 44px) !important; }
+	`,
 	'portfolio-blog-404/teg.html': `
 		/* H1 и описание — во всю ширину (как у рубрики после правки заказчика); отступ под
 		   материалами — как у всех блоков (в макете 96 px) */
