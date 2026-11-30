@@ -234,35 +234,45 @@ async function head( page, url ) {
 
 		// ===== Раскладка =====
 		const layout = {};
-		for ( const width of [ 1280, 768, 390, 360 ] ) {
+		for ( const width of [ 1280, 768, 700, 641, 390, 360, 280 ] ) {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.goto( AUTHOR, { waitUntil: 'networkidle' } );
 			layout[ width ] = await page.evaluate( () => {
 				const r = ( sel ) => document.querySelector( sel ).getBoundingClientRect();
 				const photo = r( '.author-side__photo' );
-				const social = r( '.author-side__social' );
-				const main = r( '.author-main' );
-				const side = r( '.author-side' );
+				const main = r( '.author-main__name' );
 				const items = [ ...document.querySelectorAll( '.author-social' ) ].map( ( a ) => a.getBoundingClientRect() );
+				const parts = { name: '.author-main__name', label: '.author-main__label', photo: '.author-side__photo', role: '.author-main__role', social: '.author-side__social', about: '.author-main__about', topics: '.author-main__topics', stats: '.author-stats' };
 				return {
 					photo: Math.round( photo.width ),
 					square: Math.round( photo.width ) === Math.round( photo.height ),
-					mainRight: Math.round( main.left - side.right ),
-					mainBelow: Math.round( main.top - side.bottom ),
-					socialRight: Math.round( social.left - photo.right ),
+					content: Math.round( r( '.author-hero__inner' ).width ),
+					// Текст справа от фото и начинается на его уровне (без пустого места рядом с фото).
+					beside: main.left > photo.right && Math.abs( r( '.author-main__label' ).top - photo.top ) < 2,
+					textWidth: Math.round( r( '.author-main__about' ).width ),
+					order: Object.entries( parts ).sort( ( a, b ) => r( a[ 1 ] ).top - r( b[ 1 ] ).top ).map( ( [ k ] ) => k ).join( ' ' ),
 					socialCols: new Set( items.map( ( i ) => Math.round( i.left ) ) ).size,
+					socialRows: new Set( items.map( ( i ) => Math.round( i.top ) ) ).size,
 					cols: new Set( [ ...document.querySelectorAll( '.author-posts .post-cards__item' ) ].map( ( li ) => Math.round( li.getBoundingClientRect().left ) ) ).size,
 				};
 			} );
 		}
+		const PHONE = 'name label photo role social about topics stats';
 		check( '1280 px: фото 360 px слева, текст справа; соцсети в 2 колонки; карточки по 3 в ряд',
-			360 === layout[ 1280 ].photo && layout[ 1280 ].square && layout[ 1280 ].mainRight > 0 && 2 === layout[ 1280 ].socialCols && 3 === layout[ 1280 ].cols,
+			360 === layout[ 1280 ].photo && layout[ 1280 ].square && layout[ 1280 ].beside && 2 === layout[ 1280 ].socialCols && 3 === layout[ 1280 ].cols,
 			JSON.stringify( layout[ 1280 ] ) );
-		check( '768 px: фото слева (30 % ширины), текст справа; карточки по 2 в ряд', layout[ 768 ].mainRight > 0 && 230 === layout[ 768 ].photo && 2 === layout[ 768 ].cols, JSON.stringify( layout[ 768 ] ) );
-		check( '390 px: фото 132 px, соцсети справа от фото в одну колонку, текст под ними; карточки — одна колонка',
-			132 === layout[ 390 ].photo && layout[ 390 ].square && layout[ 390 ].socialRight > 0 && 1 === layout[ 390 ].socialCols && layout[ 390 ].mainBelow > 0 && 1 === layout[ 390 ].cols,
+		check( '768 px: фото слева (30 % ширины), текст справа; карточки по 2 в ряд', layout[ 768 ].beside && 230 === layout[ 768 ].photo && 2 === layout[ 768 ].cols, JSON.stringify( layout[ 768 ] ) );
+		check( 'Правка заказчика: планшет 641–710 px — текст справа от фото, не уходит вниз (нет пустого места рядом с фото)',
+			layout[ 700 ].beside && layout[ 641 ].beside && layout[ 641 ].textWidth >= 360,
+			JSON.stringify( [ layout[ 700 ], layout[ 641 ] ] ) );
+		check( 'Правка заказчика: телефон 390 px — по порядку имя, «Автор блога», фото во всю ширину, должность, соцсети 2 × 2, текст, «Пишет о», цифры; карточки — одна колонка',
+			PHONE === layout[ 390 ].order && layout[ 390 ].photo === layout[ 390 ].content && layout[ 390 ].square &&
+				2 === layout[ 390 ].socialCols && 2 === layout[ 390 ].socialRows && 1 === layout[ 390 ].cols,
 			JSON.stringify( layout[ 390 ] ) );
-		check( '360 px: фото 112 px', 112 === layout[ 360 ].photo, JSON.stringify( layout[ 360 ] ) );
+		check( '360 px: тот же порядок, фото во всю ширину, соцсети 2 × 2; 280 px: соцсети в одну колонку',
+			PHONE === layout[ 360 ].order && layout[ 360 ].photo === layout[ 360 ].content && 2 === layout[ 360 ].socialCols &&
+				PHONE === layout[ 280 ].order && 1 === layout[ 280 ].socialCols,
+			JSON.stringify( [ layout[ 360 ], layout[ 280 ] ] ) );
 
 		// ===== Сверка с макетом =====
 		// В демо — сети из согласованного списка (в макете ВКонтакте и TikTok), теги — строчными, другие

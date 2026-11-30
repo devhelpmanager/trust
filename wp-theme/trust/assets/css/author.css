@@ -1,8 +1,9 @@
 /*
  * Страница сотрудника и автора (single-team.php, author.php; макет seo-blog/avtor.html): белый
  * первый экран — слева фото и соцсети, справа плашка, имя, должность, «Об авторе», «Пишет о»,
- * цифры; ниже лавандовый список «Статьи автора» (секция, карточки и пагинация — как «Все статьи»
- * в blog.css).
+ * цифры (от 641 px — всегда в две колонки); на телефоне — одной колонкой: имя, плашка, фото,
+ * должность, соцсети 2 × 2, текст, темы, цифры (правки заказчика). Ниже лавандовый список «Статьи
+ * автора» (секция, карточки и пагинация — как «Все статьи» в blog.css).
  */
 
 /* ===== Первый экран ===== */
@@ -25,9 +26,10 @@
 	margin: -12px 0;
 }
 
+/* Правка заказчика: колонка текста не переносится под фото (на планшете уже 710 px справа от фото
+   оставалось пустое место) — она сужается вместе с экраном */
 .author-hero__grid {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: flex-start;
 	gap: 32px clamp(28px, 5vw, 64px);
 }
@@ -128,7 +130,7 @@
 /* Имя, должность, текст */
 .author-main {
 	display: flex;
-	flex: 1 1 400px;
+	flex: 1 1 0;
 	flex-direction: column;
 	gap: 20px;
 	min-width: 0;
@@ -257,33 +259,65 @@ a.author-topic:hover {
 	line-height: 1.1;
 }
 
-/* ===== Телефон: фото слева, соцсети справа ===== */
+/* ===== Телефон: одна колонка в порядке имя, плашка, фото, должность, соцсети 2 × 2, текст,
+   темы, цифры (правка заказчика; в макете фото 132 px слева и соцсети справа от него) ===== */
 
 @media (max-width: 640px) {
-	.author-side {
-		flex-direction: row;
-		align-items: flex-start;
-		width: 100%;
+	.author-hero__grid {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+	}
+
+	/* Обёртки колонок не мешают порядку: их части — прямо в общей колонке (порядок фокуса тот же:
+	   соцсети, затем темы) */
+	.author-side,
+	.author-main {
+		display: contents;
+	}
+
+	.author-main__name {
+		order: 1;
+	}
+
+	.author-main__label {
+		order: 2;
+		margin-top: -10px;
 	}
 
 	.author-side__photo {
-		flex: 0 0 132px;
-		width: 132px;
+		order: 3;
+		max-width: 420px;
+	}
+
+	.author-main__role {
+		order: 4;
 	}
 
 	.author-side__social {
-		flex: 1 1 auto;
-		min-width: 0;
+		order: 5;
+	}
+
+	.author-main__about {
+		order: 6;
+	}
+
+	.author-main__topics {
+		order: 7;
+	}
+
+	.author-stats {
+		order: 8;
+	}
+
+	.author-socials {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (max-width: 380px) {
-	.author-side {
-		gap: 16px;
-	}
-
-	.author-side__photo {
-		flex-basis: 112px;
-		width: 112px;
+/* Совсем узкий экран: соцсети — в одну колонку, чтобы названия не переносились по буквам */
+@media (max-width: 340px) {
+	.author-socials {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

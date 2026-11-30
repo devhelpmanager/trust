@@ -584,6 +584,23 @@ const MOCKUP_CSS = {
 			section[aria-labelledby="author-posts-title"] { padding-top: 32px !important; padding-bottom: 48px !important; }
 		}
 		#author-posts-title { font-size: clamp(28px, 3.4vw, 44px) !important; }
+		/* Правки заказчика: от 641 px текст не переносится под фото; на телефоне — одной колонкой:
+		   имя, плашка, фото во всю ширину, должность, соцсети 2 × 2, текст, темы, цифры */
+		div:has(> .dc-author-side) { flex-wrap: nowrap !important; }
+		.dc-author-side + div { flex: 1 1 0 !important; }
+		@media (max-width: 640px) {
+			div:has(> .dc-author-side) { flex-direction: column !important; align-items: stretch !important; gap: 20px !important; }
+			.dc-author-side, .dc-author-side + div { display: contents !important; }
+			#author-name { order: 1; }
+			.dc-author-side + div > span:first-child { order: 2; margin-top: -10px; }
+			.dc-author-side .dc-author-photo { order: 3; flex: none !important; width: 100% !important; max-width: 420px; }
+			#author-name + p { order: 4; }
+			.dc-author-side .dc-author-social { order: 5; }
+			.dc-author-side + div > div:has(> p) { order: 6; }
+			.dc-author-side + div > div:has(> ul) { order: 7; }
+			.dc-author-side + div > dl { order: 8; }
+			.dc-author-social ul { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+		}
 	`,
 	'portfolio-blog-404/teg.html': `
 		/* H1 и описание — во всю ширину (как у рубрики после правки заказчика); отступ под

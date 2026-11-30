@@ -1,8 +1,9 @@
 <?php
 /**
  * Первый экран страницы сотрудника и автора (макет seo-blog/avtor.html): крошки; слева — фото и
- * соцсети (на телефоне — фото слева, соцсети справа), справа — плашка («Автор блога» или отдел),
- * H1 (имя), должность, «Об авторе», «Пишет о», цифры («статей в блоге», «лет в SEO»).
+ * соцсети, справа — плашка («Автор блога» или отдел), H1 (имя), должность, «Об авторе», «Пишет о»,
+ * цифры («статей в блоге», «лет в SEO»). На телефоне (правка заказчика) — одной колонкой: имя,
+ * плашка, фото, должность, соцсети 2 × 2, текст, темы, цифры (порядок — в author.css).
  *
  * Аргументы get_template_part(): profile — Trust\Author_Page::member() или ::user().
  *
@@ -44,7 +45,7 @@ if ( null !== $trust_profile['years'] ) {
 								'class'         => 'author-side__img',
 								/* translators: %s: имя и должность. */
 								'alt'           => sprintf( __( 'Фото: %s', 'trust' ), '' !== $trust_profile['alt'] ? $trust_profile['alt'] : $trust_profile['name'] ),
-								'sizes'         => '(max-width: 380px) 112px, (max-width: 640px) 132px, (max-width: 1200px) 30vw, 360px',
+								'sizes'         => '(max-width: 460px) calc(100vw - 40px), (max-width: 640px) 420px, (max-width: 1200px) 30vw, 360px',
 								'fetchpriority' => 'high',
 								'loading'       => 'eager',
 							)
