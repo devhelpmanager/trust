@@ -12,7 +12,6 @@ const path = require( 'path' );
 const TESTS = [ 'smoke', 'settings', 'header', 'header-mobile', 'footer', 'callback', 'faq', 'content-types', 'blog-fields', 'cases-reviews', 'team-questions', 'page-types', 'seo', 'breadcrumbs', 'sitemap', 'schema', 'leads', 'notifications', 'cookie', 'heroes', 'heroes-pages', 'service-blocks', 'service-page', 'content-blocks', 'form-blocks', 'list-blocks', 'calculator', 'shared-blocks', 'about-blocks', 'team-blocks', 'reviews-blocks', 'career-blocks', 'contacts-blocks', 'documents', 'portfolio', 'case-blocks', 'answers-blocks', 'blog', 'post', 'comments', 'rubric', 'tag', 'author', 'answer', 'case', 'visual' ];
 
 let failed = 0;
-const summary = [];
 
 const names = process.argv.length > 2 ? process.argv.slice( 2 ) : TESTS;
 
@@ -23,13 +22,14 @@ for ( const name of names ) {
 	const fails = out.split( '\n' ).filter( ( line ) => line.startsWith( '✗' ) );
 	const ok = 0 === run.status;
 	failed += ok ? 0 : 1;
-	summary.push( `${ ok ? '✓' : '✗' } ${ name.padEnd( 14 ) } ${ total.length ? `${ total[ 0 ] } из ${ total[ 1 ] }` : 'не завершился' }` );
-	fails.forEach( ( line ) => summary.push( `    ${ line }` ) );
+	const lines = [ `${ ok ? '✓' : '✗' } ${ name.padEnd( 14 ) } ${ total.length ? `${ total[ 0 ] } из ${ total[ 1 ] }` : 'не завершился' }` ];
+	fails.forEach( ( line ) => lines.push( `    ${ line }` ) );
 	if ( ! ok && ! total.length ) {
-		summary.push( out.split( '\n' ).slice( -5 ).map( ( l ) => `    ${ l }` ).join( '\n' ) );
+		lines.push( out.split( '\n' ).slice( -5 ).map( ( l ) => `    ${ l }` ).join( '\n' ) );
 	}
+	// Результат каждого теста — сразу (долгий полный прогон видно по ходу).
+	console.log( lines.join( '\n' ) );
 }
 
-console.log( summary.join( '\n' ) );
 console.log( failed ? `\nНе прошли тестов: ${ failed }` : '\nВсе тесты пройдены' );
 process.exit( failed ? 1 : 0 );
