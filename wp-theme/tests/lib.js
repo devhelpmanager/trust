@@ -614,6 +614,23 @@ const MOCKUP_CSS = {
 			main > div { padding-bottom: 48px !important; }
 		}
 	`,
+	'seo-vopros/otvet.html': `
+		/* Отступы секций и H2 — как у всех блоков (в макете у ответа снизу 88 px, у «Других ответов»
+		   96 px, H2 24–36 px) */
+		section[aria-labelledby="answer-title"], section[aria-labelledby="more-title"] { padding-bottom: 64px !important; }
+		@media (max-width: 1100px) {
+			section[aria-labelledby="answer-title"], section[aria-labelledby="more-title"] { padding-bottom: 56px !important; }
+		}
+		@media (max-width: 760px) {
+			section[aria-labelledby="answer-title"], section[aria-labelledby="more-title"] { padding-bottom: 48px !important; }
+		}
+		#more-title { font-size: clamp(28px, 3.4vw, 44px) !important; line-height: 1.15 !important; }
+		/* «Ответ — личное мнение автора»: заголовок справа от значка, текст под ними во всю ширину
+		   (правка заказчика к «Оповещению») */
+		article .dc-note { display: grid !important; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px !important; align-items: center !important; }
+		article .dc-note > div { display: contents !important; }
+		article .dc-note > div > p:last-child { grid-column: 1 / -1; }
+	`,
 	'seo-vopros/vopros-seo.html': `
 		/* «Ответы SEO-специалистов»: отступы секции, шапка и H2 — как у всех блоков (в макете
 		   72 / 96 px, 14 px от надзаголовка, H2 26–40 px) */

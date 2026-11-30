@@ -62,6 +62,15 @@ final class Template_Texts {
 			'author_social'      => __( 'Соцсети автора', 'trust' ),
 			'author_topics'      => __( 'Пишет о', 'trust' ),
 			'author_posts'       => __( 'Статьи автора', 'trust' ),
+
+			'answer_label'       => __( 'Вопрос', 'trust' ),
+			'answer_asked'       => __( 'вопрос задан', 'trust' ),
+			'answer_title'       => __( 'Ответ специалиста', 'trust' ),
+			'answer_date'        => __( 'ответ от', 'trust' ),
+			'answer_related'     => __( 'Статьи по теме из блога', 'trust' ),
+			'answer_blog'        => __( 'Все статьи блога', 'trust' ),
+			'answer_more'        => __( 'Другие ответы', 'trust' ),
+			'answer_all'         => __( 'Все вопросы и ответы', 'trust' ),
 		);
 	}
 

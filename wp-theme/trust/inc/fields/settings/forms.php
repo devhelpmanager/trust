@@ -153,6 +153,28 @@ return array(
 			'conditional_logic' => $trust_when( 'smartcaptcha' ),
 		),
 		array(
+			'name'    => 'answer_mail_heading',
+			'label'   => __( 'Письмо спросившему', 'trust' ),
+			'type'    => 'message',
+			'message' => __( 'Когда ответ на вопрос SEO-специалисту опубликован, спросившему один раз уходит письмо со ссылкой на ответ (на email из вопроса). Дата отправки — в поле «Ссылка на ответ отправлена» у вопроса. Подстановки: {name} — имя спросившего, {question} — вопрос (заголовок), {link} — ссылка на ответ, {brand} — название компании. Пустое поле — текст по умолчанию (серая подсказка).', 'trust' ),
+		),
+		array(
+			'name'        => 'answer_mail_subject',
+			'label'       => __( 'Тема письма', 'trust' ),
+			'type'        => 'text',
+			'maxlength'   => 150,
+			'placeholder' => Trust\Answer_Page::MAIL_SUBJECT,
+		),
+		array(
+			'name'         => 'answer_mail_text',
+			'label'        => __( 'Текст письма', 'trust' ),
+			'type'         => 'textarea',
+			'rows'         => 8,
+			'new_lines'    => '',
+			'placeholder'  => Trust\Answer_Page::MAIL_TEXT,
+			'instructions' => __( 'Простой текст. Если убрать {link}, ссылка на ответ добавится в конце письма.', 'trust' ),
+		),
+		array(
 			'name'         => 'forms_retention_days',
 			'label'        => __( 'Хранить заявки, дней', 'trust' ),
 			'type'         => 'number',

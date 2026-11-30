@@ -39,6 +39,7 @@ final class Theme {
 		Rubric::register();
 		Tag_Page::register();
 		Author_Page::register();
+		Answer_Page::register();
 		Team::register();
 		Vacancies::register();
 		Questions::register();

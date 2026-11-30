@@ -7,6 +7,8 @@
 
 namespace Trust\Schema;
 
+use Trust\Answer_Page;
+use Trust\Answers_List;
 use Trust\Article;
 use Trust\Author_Page;
 use Trust\Blog;
@@ -253,6 +255,42 @@ final class Graph {
 	}
 
 	/**
+	 * Question страницы ответа: вопрос (заголовок, полный текст, дата, спросивший) и принятый ответ
+	 * (текст, дата, адрес, специалист — тот же Person, что на странице сотрудника).
+	 *
+	 * @param \WP_Post $post Вопрос.
+	 * @param string   $url  Адрес страницы.
+	 */
+	private static function question( \WP_Post $post, string $url ): array {
+		$expert = Answer_Page::expert( $post->ID );
+		$asker  = trim( (string) get_post_meta( $post->ID, 'trust_asker', true ) );
+		$text   = implode( ' ', Answer_Page::question( $post->ID ) );
+		return array(
+			'@type'          => 'Question',
+			'name'           => self::text( get_the_title( $post ) ),
+			'text'           => '' !== $text ? $text : self::text( get_the_title( $post ) ),
+			'dateCreated'    => Answer_Page::asked( $post->ID ),
+			'author'         => '' !== $asker ? array(
+				'@type' => 'Person',
+				'name'  => $asker,
+			) : null,
+			'answerCount'    => 1,
+			'acceptedAnswer' => array(
+				'@type'       => 'Answer',
+				'text'        => Answer_Page::answer_text( $post ),
+				'dateCreated' => Answers_List::answered( $post->ID ),
+				'url'         => $url . '#answer-title',
+				'author'      => $expert ? array(
+					'@type' => 'Person',
+					'@id'   => '' !== $expert['url'] ? $expert['url'] . '#person' : null,
+					'name'  => $expert['name'],
+					'url'   => '' !== $expert['url'] ? $expert['url'] : null,
+				) : null,
+			),
+		);
+	}
+
+	/**
 	 * Person страницы сотрудника (или архива автора без сотрудника): имя, должность, фото,
 	 * «Об авторе», соцсети (sameAs), темы «Пишет о» (knowsAbout), место работы. Не страница
 	 * сотрудника — null.
@@ -400,6 +438,9 @@ final class Graph {
 		if ( is_singular( 'team' ) || is_author() ) {
 			return 'ProfilePage';
 		}
+		if ( is_singular( 'question' ) ) {
+			return 'QAPage';
+		}
 		if ( is_page() ) {
 			return self::PAGE_TYPES[ Page_Types::of( get_queried_object_id() ) ] ?? 'WebPage';
 		}
@@ -467,6 +508,10 @@ final class Graph {
 			if ( self::$items ) {
 				$page['hasPart'] = array( '@id' => $url . '#items' );
 			}
+		}
+		// Ответ на вопрос: QAPage → Question с принятым ответом специалиста.
+		if ( $post && is_singular( 'question' ) && ! isset( $page['mainEntity'] ) ) {
+			$page['mainEntity'] = self::question( $post, $url );
 		}
 		// Записи блока «Кейсы»: ItemList — главное содержимое страницы-списка.
 		if ( self::$items && ! isset( $page['mainEntity'] ) ) {

@@ -1162,6 +1162,15 @@ final class Importer {
 			},
 			$value
 		);
+		// Ссылки на демо-записи внутри текста: <a href="{post_url:post:robots}">.
+		$value = (string) preg_replace_callback(
+			'~\{post_url:([a-z_]+):([a-z0-9-]+)\}~',
+			static function ( array $m ): string {
+				$post = self::find_demo_post( $m[1], $m[2] );
+				return $post ? (string) get_permalink( $post ) : '#';
+			},
+			$value
+		);
 		// Ссылки внутри текста: <a href="{page:seo/audit}">.
 		return (string) preg_replace_callback(
 			'~\{page:([a-z0-9/-]+)\}~',
