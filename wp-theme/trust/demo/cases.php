@@ -232,7 +232,8 @@ return array(
 			),
 			'trust_positions_region' => '[Регион]',
 			'trust_positions_date'   => '20261101',
-			'trust_screenshot'       => '{image:project-repair.jpg|Главная страница сайта компании по ремонту квартир}',
+			'trust_site'             => 'https://example.com/',
+			'trust_screenshot'       => '{image:project-repair.jpg|Главная страница сайта компании по ремонту квартир|Главный экран нового сайта. [Скриншот сайта клиента]}',
 			'trust_team'             => array(
 				array(
 					'member' => '{post:team:seo-specialist}',

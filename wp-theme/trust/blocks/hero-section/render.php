@@ -45,14 +45,14 @@ $trust_title_id = Blocks::uid( $block, 'title' );
 		<div class="hero-box">
 			<span class="hero-circle hero-circle--top" aria-hidden="true"></span>
 			<span class="hero-circle hero-circle--bottom" aria-hidden="true"></span>
-			<div class="hero-in b-hero-section__in">
-				<div class="b-hero-section__head">
+			<div class="hero-in hero-stack">
+				<div class="hero-head">
 					<?php if ( '' !== $trust_badge ) : ?>
 						<span class="hero-badge"><?php echo esc_html( $trust_badge ); ?></span>
 					<?php endif; ?>
 					<h1 class="hero-title" id="<?php echo esc_attr( $trust_title_id ); ?>"><?php echo esc_html( '' !== $trust_h1 ? $trust_h1 : __( 'Заголовок страницы', 'trust' ) ); ?></h1>
 					<?php if ( '' !== $trust_lead ) : ?>
-						<p class="hero-lead b-hero-section__lead"><?php echo esc_html( $trust_lead ); ?></p>
+						<p class="hero-lead"><?php echo esc_html( $trust_lead ); ?></p>
 					<?php endif; ?>
 					<?php if ( '' !== $trust_buttons ) : ?>
 						<div class="b-hero-section__buttons">
@@ -61,9 +61,9 @@ $trust_title_id = Blocks::uid( $block, 'title' );
 					<?php endif; ?>
 				</div>
 				<?php if ( $trust_stats ) : ?>
-					<dl class="b-hero-section__stats">
+					<dl class="hero-stats">
 						<?php foreach ( $trust_stats as $trust_stat ) : ?>
-							<div class="b-hero-section__stat">
+							<div class="hero-stat">
 								<dt><?php echo esc_html( $trust_stat['label'] ); ?></dt>
 								<dd><?php echo esc_html( str_replace( '{vacancies}', (string) Vacancies::open_count(), (string) $trust_stat['value'] ) ); ?></dd>
 							</div>

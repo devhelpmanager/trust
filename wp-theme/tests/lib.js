@@ -337,8 +337,13 @@ const PORTFOLIO_CASES_CSS = `
 `;
 const MOCKUP_CSS = {
 	// Кейс: у картинки графика рамка внутри размера (в макете картинка с рамкой шире колонки на 2 px).
-	'portfolio-blog-404/keys.html': `
+	// Кейс (шаги 4.17, 5.8): первый экран — общая тёмная карточка первых экранов (hero.css): H1 на
+	// всю ширину и того же размера, что у «Первого экрана раздела» (в макете кейса 28–48 px), между
+	// текстом и цифрами 40 px (в макете 36), цифры прижаты к верху.
+	'portfolio-blog-404/keys.html': HERO_SECTION_CSS + `
 		section[aria-labelledby="result-title"] figure img { box-sizing: border-box !important; }
+		.dc-hero-in { gap: 40px !important; }
+		.dc-hero-in h1 { font-size: clamp(32px, 4.2vw, 52px) !important; line-height: 1.1 !important; text-wrap: wrap !important; }
 	`,
 	'portfolio-blog-404/portfolio.html': HERO_SECTION_CSS + PORTFOLIO_REVIEWS_CSS + PORTFOLIO_CASES_CSS,
 	// Блоки «О компании» (шаг 4.10): шапка секции — как у всех блоков (H2 28–44 px, 16 px от

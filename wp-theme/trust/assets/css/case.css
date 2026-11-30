@@ -51,5 +51,268 @@ body {
 	color: var(--c-text);
 }
 
-/* До шаблона кейса (шаг 5.8) разделы — на всю ширину страницы (решение заказчика); карточка
-   «О проекте» встанет справа на шаге 5.8, как в макете. */
+
+/*
+ * ===== Страница кейса (single-case.php) =====
+ * Первый экран — общая тёмная карточка (assets/css/hero.css), карточки «Похожих кейсов» — как в
+ * портфолио (стили блока «Кейсы»), закрепление колонки — .sticky-side, значок «развернуть» —
+ * .zoom-badge (main.css). Здесь — только своё: рамка браузера, сетка, карточка «О проекте».
+ */
+
+/* Скриншот сайта клиента в рамке браузера; по нажатию — на весь экран */
+.case-shot {
+	padding: 40px var(--gutter) 0;
+}
+
+.case-shot__figure {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-width: var(--content);
+	margin: 0 auto;
+}
+
+.case-shot__frame {
+	overflow: hidden;
+	border: 1px solid var(--c-border);
+	border-radius: 20px;
+	background: var(--c-white);
+	box-shadow: 0 24px 60px rgba(46, 16, 101, 0.12);
+}
+
+.case-shot__frame:focus-visible {
+	outline-offset: 4px;
+}
+
+.case-shot__bar {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	box-sizing: content-box; /* 40 px и линия снизу, как в макете */
+	height: 40px;
+	padding: 0 16px;
+	border-bottom: 1px solid var(--c-border);
+	background: var(--c-lavender-2);
+}
+
+.case-shot__dots {
+	display: flex;
+	gap: 6px;
+}
+
+.case-shot__dots > span {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--c-border-strong);
+}
+
+.case-shot__address {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	box-sizing: border-box;
+	max-width: 420px;
+	height: 24px;
+	padding: 0 12px;
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--c-white);
+	color: var(--c-muted-2);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.case-shot__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: top left;
+}
+
+/* Значок «развернуть» — под полосой браузера */
+.case-shot__frame .zoom-badge {
+	top: 52px;
+}
+
+.case-shot__caption {
+	color: var(--c-muted);
+	font-size: 14px;
+	line-height: normal;
+}
+
+/* Разделы кейса и карточка «О проекте» справа; уже 1024 px — карточка над разделами */
+.case-body {
+	padding: 64px var(--gutter) var(--section-y);
+}
+
+.case-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 56px;
+	align-items: start;
+	max-width: var(--content);
+	margin: 0 auto;
+}
+
+.case-main {
+	grid-row: 1;
+	grid-column: 1;
+	min-width: 0;
+}
+
+.case-aside {
+	grid-row: 1;
+	grid-column: 2;
+	min-width: 0;
+}
+
+@media (max-width: 1023px) {
+	.case-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 40px;
+	}
+
+	.case-main,
+	.case-aside {
+		grid-row: auto;
+		grid-column: auto;
+	}
+}
+
+.case-card {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 24px;
+	border: 1px solid var(--c-border);
+	border-radius: 22px;
+	background: var(--c-white);
+	box-shadow: 0 18px 40px rgba(46, 16, 101, 0.06);
+	color: var(--c-text);
+}
+
+.case-card__label {
+	font-size: 12px;
+	line-height: normal;
+}
+
+.case-card__facts {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+}
+
+.case-card__fact {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--c-divider);
+	line-height: normal;
+}
+
+.case-card__fact:last-child {
+	border-bottom: 0;
+}
+
+.case-card__fact dt {
+	color: var(--c-muted);
+	font-size: 14px;
+}
+
+.case-card__fact dd {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	text-align: right;
+}
+
+/* Команда: до трёх фото внахлёст и ссылка на раздел «Кто работал над проектом» */
+.case-card__team {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.case-card__faces {
+	display: flex;
+	flex: none;
+}
+
+.case-card__face {
+	display: block;
+	box-sizing: content-box;
+	width: 40px;
+	height: 40px;
+	border: 2px solid var(--c-white);
+	border-radius: 50%;
+	background: var(--c-lavender-3);
+	object-fit: cover;
+}
+
+.case-card__face + .case-card__face {
+	margin-left: -10px;
+}
+
+.case-card__team-link,
+.case-card__site {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	text-decoration: none;
+}
+
+span.case-card__team-link {
+	color: var(--c-text);
+}
+
+.case-card .case-card__cta {
+	gap: 10px;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 52px;
+	padding: 0 18px;
+	border-radius: 14px;
+}
+
+.case-card__site {
+	gap: 6px;
+	align-self: center;
+}
+
+/* Похожие кейсы: карточки портфолио; на планшете — две (третья скрыта), на телефоне — три в столбик */
+.case-similar {
+	padding: var(--section-y) var(--gutter);
+	background: var(--c-lavender);
+	color: var(--c-text);
+}
+
+.case-similar__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	max-width: var(--content);
+	margin: 0 auto;
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+	.case-similar__list > li:nth-child(3) {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.case-card {
+		padding: 20px 18px;
+	}
+
+	.case-shot__address {
+		display: none;
+	}
+}

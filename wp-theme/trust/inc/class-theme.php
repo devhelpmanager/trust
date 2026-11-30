@@ -40,6 +40,7 @@ final class Theme {
 		Tag_Page::register();
 		Author_Page::register();
 		Answer_Page::register();
+		Case_Page::register();
 		Team::register();
 		Vacancies::register();
 		Questions::register();

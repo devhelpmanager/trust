@@ -24,6 +24,11 @@ final class Blog {
 	public const MONTHS = array( 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря' );
 
 	/**
+	 * Месяцы в именительном падеже: «январь 2026» (сроки кейса).
+	 */
+	public const MONTHS_NOMINATIVE = array( 'январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь' );
+
+	/**
 	 * Метаполе: число просмотров статьи.
 	 */
 	public const VIEWS = 'trust_views';
@@ -231,6 +236,18 @@ final class Blog {
 	public static function date( $post ): string {
 		$time = get_post_timestamp( $post );
 		return $time ? wp_date( 'j', $time ) . ' ' . self::MONTHS[ (int) wp_date( 'n', $time ) - 1 ] . ' ' . wp_date( 'Y', $time ) : '';
+	}
+
+	/**
+	 * Месяц и год по-русски: «20260115» или «2026-01-15» → «январь 2026» ('' — дата не задана).
+	 *
+	 * @param string $date Дата (Ymd или Y-m-d, как хранит поле «Дата» SCF).
+	 */
+	public static function month_year( string $date ): string {
+		if ( ! preg_match( '/^(\d{4})-?(\d{2})-?\d{2}$/', trim( $date ), $m ) || (int) $m[2] < 1 || (int) $m[2] > 12 ) {
+			return '';
+		}
+		return self::MONTHS_NOMINATIVE[ (int) $m[2] - 1 ] . ' ' . $m[1];
 	}
 
 	/**

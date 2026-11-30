@@ -110,6 +110,29 @@ final class Cases {
 	}
 
 	/**
+	 * Состав команды для вывода: опубликованные сотрудники и их роль в проекте (пусто — должность).
+	 * Строки — свой список блока «Кто работал над проектом», а если он пуст — поле кейса «Команда
+	 * проекта». Общий для блока и карточки «О проекте» (одно правило — один источник).
+	 *
+	 * @param int        $post_id Кейс.
+	 * @param array|null $rows    Строки блока (member, role) или null — только поле кейса.
+	 * @return array<int, string> ID сотрудника => роль.
+	 */
+	public static function members( int $post_id, ?array $rows = null ): array {
+		$rows = array_filter( (array) $rows, static fn( $row ) => is_array( $row ) && ! empty( $row['member'] ) );
+		$rows = $rows ? $rows : self::team( $post_id );
+		$team = array();
+		foreach ( $rows as $row ) {
+			$id = (int) ( $row['member'] ?? 0 );
+			if ( $id && 'team' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
+				$role        = trim( (string) ( $row['role'] ?? '' ) );
+				$team[ $id ] = '' !== $role ? $role : trim( (string) get_post_meta( $id, 'trust_position', true ) );
+			}
+		}
+		return $team;
+	}
+
+	/**
 	 * Позиции в поиске: строки «запрос, Яндекс, Google» (позиция 0 — не указана).
 	 *
 	 * @param int $post_id Кейс.

@@ -1,13 +1,17 @@
 /*
  * Тёмная карточка первых экранов (макеты portfolio.html, o-kompanii.html, komanda.html,
- * karera.html, kontakty.html, otzyvy.html, oferta.html, vopros-seo.html): крошки над карточкой,
- * карточка с декоративными кругами, плашка, H1, текст. Общая для блоков «Первый экран раздела»,
- * «…контактов», «…отзывов», «…документа», «…вопросов»; подключается только на страницах
- * с этими блоками (стиль trust-hero, Trust\Blocks). Раскладка содержимого — в стилях блоков.
+ * karera.html, kontakty.html, otzyvy.html, oferta.html, vopros-seo.html, keys.html): крошки над
+ * карточкой, карточка с декоративными кругами, плашка, H1, текст, цифры. Общая для блоков «Первый
+ * экран раздела», «…контактов», «…отзывов», «…документа», «…вопросов» и шаблона кейса;
+ * подключается только на этих страницах (стиль trust-hero, Trust\Blocks). Особая раскладка
+ * содержимого — в стилях блоков.
  */
 
+/* Фон — белый: декоративный круг карточки (обрезан, на экране не виден) на узком экране по
+   размерам заходит под крошки, и без своего фона axe-core считает его фоном ссылок */
 .hero-crumbs {
 	padding: 28px var(--gutter) 20px;
+	background: var(--c-white);
 }
 
 .hero-crumbs .breadcrumbs {
@@ -87,6 +91,84 @@
 	line-height: 1.6;
 	color: #D4D2F0;
 	text-wrap: pretty;
+}
+
+/* Раскладка «шапка и цифры под ней» (первый экран раздела, кейс): H1 — на всю ширину карточки
+   (правка заказчика), текст — не шире 820 px, как в макете */
+.hero-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+
+.hero-head {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.hero-head > .hero-lead {
+	max-width: 820px;
+}
+
+/* Плашки (кейс: отрасль — фиолетовая, услуги — с рамкой) */
+.hero-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hero-pill {
+	display: block;
+	padding: 6px 12px;
+	border: 1px solid #4B4690;
+	border-radius: var(--r-pill);
+	color: var(--c-violet-light);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: normal;
+}
+
+.hero-pill--accent {
+	border-color: var(--c-violet);
+	background: var(--c-violet);
+	color: var(--c-white);
+}
+
+/* Цифры: значение над подписью (в разметке подпись <dt> идёт первой). Значения прижаты к верху —
+   стоят на одной линии, даже если подпись у одной цифры в две строки (в макете прижаты к низу,
+   и значение над длинной подписью поднималось выше соседних — правка заказчика). */
+.hero-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+	gap: 24px 32px;
+	margin: 0;
+}
+
+.hero-stat {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+	gap: 6px;
+	padding-top: 18px;
+	border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-stat dt {
+	font-size: 15px;
+	line-height: 1.45;
+	color: #C9C7EA;
+}
+
+.hero-stat dd {
+	margin: 0;
+	font-family: var(--f-display);
+	font-size: clamp(28px, 3.2vw, 40px);
+	font-weight: 600;
+	line-height: 1.1;
 }
 
 /* Кнопки на тёмной карточке: полупрозрачные с рамкой (PDF, «Распечатать») */

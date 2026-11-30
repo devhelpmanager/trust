@@ -237,7 +237,7 @@ final class Cases_Grid {
 	 * @param string $taxonomy Таксономия.
 	 * @return string[]
 	 */
-	private static function terms( int $id, string $taxonomy ): array {
+	public static function terms( int $id, string $taxonomy ): array {
 		$terms = get_the_terms( $id, $taxonomy );
 		return is_array( $terms ) ? wp_list_pluck( $terms, 'name' ) : array();
 	}

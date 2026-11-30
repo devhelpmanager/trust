@@ -57,10 +57,6 @@ async function compare( page, name, width, theme, mock ) {
 	await page.goto( CASE, { waitUntil: 'networkidle' } );
 	await settle( page );
 	await page.mouse.move( 0, 0 );
-	// В макете справа от разделов — карточка «О проекте» (шаг 5.8): колонка той же ширины.
-	if ( width >= 1024 ) {
-		await page.addStyleTag( { content: '.page-default__content { max-width: calc(100% - 396px) !important; }' } );
-	}
 	await page.evaluate( ( sel ) => {
 		const el = document.querySelector( sel );
 		for ( let prev = el.previousElementSibling; prev; prev = prev.previousElementSibling ) {

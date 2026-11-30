@@ -349,11 +349,32 @@ final class Importer {
 	 * в «Загрузки» (с уменьшенными копиями), дальше берётся уже загруженная; если файл в теме
 	 * изменился — загружается заново, недостающие размеры нарезаются.
 	 *
+	 * @param string $file    Имя файла в demo/images/.
+	 * @param string $alt     Описание картинки.
+	 * @param string $caption Подпись картинки в медиатеке ('' — не менять).
+	 * @return int ID картинки или 0.
+	 */
+	public static function demo_image( string $file, string $alt, string $caption = '' ): int {
+		$id = self::demo_image_file( $file, $alt );
+		if ( $id && '' !== $caption && get_post_field( 'post_excerpt', $id ) !== $caption ) {
+			wp_update_post(
+				array(
+					'ID'           => $id,
+					'post_excerpt' => $caption,
+				)
+			);
+		}
+		return $id;
+	}
+
+	/**
+	 * Файл картинки демо-контента в медиатеке (см. demo_image()).
+	 *
 	 * @param string $file Имя файла в demo/images/.
 	 * @param string $alt  Описание картинки.
 	 * @return int ID картинки или 0.
 	 */
-	public static function demo_image( string $file, string $alt ): int {
+	private static function demo_image_file( string $file, string $alt ): int {
 		$path = TRUST_DIR . '/demo/images/' . basename( $file );
 		if ( ! is_readable( $path ) ) {
 			return 0;
@@ -1139,9 +1160,10 @@ final class Importer {
 			$term = self::find_demo_term( $m[1], $m[1] . ':' . $m[2] );
 			return $term ? $term->term_id : 0;
 		}
-		// {image:…} — картинка, {file:…} — другой файл (PDF): загружаются одинаково.
-		if ( preg_match( '~^\{(?:image|file):([a-z0-9-]+\.(?:jpg|png|webp|pdf))(?:\|([^}]*))?\}$~', $value, $m ) ) {
-			return self::demo_image( $m[1], $m[2] ?? '' );
+		// {image:…} — картинка, {file:…} — другой файл (PDF): загружаются одинаково;
+		// {image:файл|alt|подпись} — с подписью в медиатеке.
+		if ( preg_match( '~^\{(?:image|file):([a-z0-9-]+\.(?:jpg|png|webp|pdf))(?:\|([^}|]*))?(?:\|([^}]*))?\}$~', $value, $m ) ) {
+			return self::demo_image( $m[1], $m[2] ?? '', $m[3] ?? '' );
 		}
 		if ( preg_match( '~^\{page(_id)?:([a-z0-9/-]+)\}$~', $value, $m ) ) {
 			$page = get_page_by_path( $m[2] );

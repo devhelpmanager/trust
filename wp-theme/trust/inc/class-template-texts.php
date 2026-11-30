@@ -71,6 +71,20 @@ final class Template_Texts {
 			'answer_blog'        => __( 'Все статьи блога', 'trust' ),
 			'answer_more'        => __( 'Другие ответы', 'trust' ),
 			'answer_all'         => __( 'Все вопросы и ответы', 'trust' ),
+			// Кейс (шаг 5.8, макет portfolio-blog-404/keys.html).
+			'case_about'         => __( 'О проекте', 'trust' ),
+			'case_client'        => __( 'Клиент', 'trust' ),
+			'case_industry'      => __( 'Отрасль', 'trust' ),
+			'case_region'        => __( 'Регион', 'trust' ),
+			'case_period'        => __( 'Сроки', 'trust' ),
+			'case_now'           => __( 'сейчас', 'trust' ),
+			'case_services'      => __( 'Услуги', 'trust' ),
+			'case_team'          => __( 'Команда проекта — {n}', 'trust' ),
+			'case_cta'           => __( 'Хочу так же', 'trust' ),
+			'case_cta_url'       => '#contacts',
+			'case_site'          => __( 'Открыть сайт клиента', 'trust' ),
+			'case_similar'       => __( 'Похожие кейсы', 'trust' ),
+			'case_all'           => __( 'Все кейсы', 'trust' ),
 		);
 	}
 

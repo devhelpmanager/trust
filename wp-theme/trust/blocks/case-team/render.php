@@ -18,16 +18,7 @@ use Trust\Cases;
 
 defined( 'ABSPATH' ) || exit;
 
-$trust_rows = (array) get_field( 'members' );
-$trust_rows = array_filter( $trust_rows, static fn( $row ) => is_array( $row ) && ! empty( $row['member'] ) ) ? $trust_rows : Cases::team( (int) $post_id );
-$trust_team = array();
-foreach ( $trust_rows as $trust_row ) {
-	$trust_id = is_array( $trust_row ) ? (int) ( $trust_row['member'] ?? 0 ) : 0;
-	if ( $trust_id && 'team' === get_post_type( $trust_id ) && 'publish' === get_post_status( $trust_id ) ) {
-		$trust_role              = trim( (string) ( $trust_row['role'] ?? '' ) );
-		$trust_team[ $trust_id ] = '' !== $trust_role ? $trust_role : trim( (string) get_post_meta( $trust_id, 'trust_position', true ) );
-	}
-}
+$trust_team     = Cases::members( (int) $post_id, (array) get_field( 'members' ) );
 $trust_title_id = Blocks::uid( $block, 'title' );
 
 if ( ! $trust_team && ! $is_preview ) {

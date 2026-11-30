@@ -106,15 +106,15 @@ async function hideHeader( page ) {
 				badge: ( await hero.locator( '.hero-badge' ).textContent() ).trim(),
 				h1: await hero.locator( 'h1' ).textContent(),
 				h1s: await page.locator( 'h1' ).count(),
-				stats: await hero.locator( '.b-hero-section__stat' ).evaluateAll( ( els ) => els.map( ( el ) => `${ el.querySelector( 'dt' ).textContent }: ${ el.querySelector( 'dd' ).textContent }` ) ),
-				valueAbove: await hero.locator( '.b-hero-section__stat' ).first().evaluate( ( el ) => el.querySelector( 'dd' ).getBoundingClientRect().top < el.querySelector( 'dt' ).getBoundingClientRect().top ),
+				stats: await hero.locator( '.hero-stat' ).evaluateAll( ( els ) => els.map( ( el ) => `${ el.querySelector( 'dt' ).textContent }: ${ el.querySelector( 'dd' ).textContent }` ) ),
+				valueAbove: await hero.locator( '.hero-stat' ).first().evaluate( ( el ) => el.querySelector( 'dd' ).getBoundingClientRect().top < el.querySelector( 'dt' ).getBoundingClientRect().top ),
 				defaultHeader: await page.locator( '.page-default' ).count(),
 			};
 			check( `${ s.url }: крошки, плашка «${ s.badge }», H1 «${ s.h1 }», 4 цифры, значение над подписью`, got.crumbs === s.crumbs && got.badge === s.badge && got.h1 === s.h1 && got.h1s === 1 &&
 				got.stats.length === 4 && got.stats[ 0 ] === s.stat && got.valueAbove && got.defaultHeader === 0, JSON.stringify( got ) );
 		}
 		const career = await page.locator( '.b-hero-section' ).evaluate( ( el ) => ( {
-			vac: [ ...el.querySelectorAll( '.b-hero-section__stat' ) ][ 1 ].querySelector( 'dd' ).textContent,
+			vac: [ ...el.querySelectorAll( '.hero-stat' ) ][ 1 ].querySelector( 'dd' ).textContent,
 			// Видимый текст: на компьютере — полный («Смотреть вакансии»), короткий скрыт.
 			buttons: [ ...el.querySelectorAll( '.b-hero-section__buttons a' ) ].map( ( a ) => ( { text: a.innerText.trim(), href: a.getAttribute( 'href' ), icon: !! a.querySelector( 'svg' ), white: a.classList.contains( 'btn--white' ) } ) ),
 		} ) );

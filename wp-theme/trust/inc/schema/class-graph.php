@@ -13,6 +13,8 @@ use Trust\Article;
 use Trust\Author_Page;
 use Trust\Blog;
 use Trust\Breadcrumbs;
+use Trust\Cases;
+use Trust\Cases_Grid;
 use Trust\Comments;
 use Trust\Contacts;
 use Trust\Page_Types;
@@ -582,6 +584,32 @@ final class Graph {
 				'keywords'         => implode( ', ', wp_list_pluck( Article::tags( $post ), 'name' ) ),
 				'wordCount'        => (int) preg_match_all( '/[\p{L}\p{N}]+/u', wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) ),
 				'commentCount'     => Comments::count( Comments::tree( $post ) ),
+				'inLanguage'       => self::language(),
+			);
+		}
+
+		// Кейс: Article — главное содержимое страницы; автор и издатель — организация, about — услуги.
+		if ( $post && is_singular( 'case' ) ) {
+			$shot    = Cases::screenshot( $post->ID );
+			$graph[] = array(
+				'@type'            => 'Article',
+				'@id'              => $url . '#article',
+				'headline'         => self::text( get_the_title( $post ) ),
+				'description'      => Seo::description(),
+				'image'            => $shot ? self::image( $shot ) : null,
+				'datePublished'    => get_post_time( 'c', true, $post ),
+				'dateModified'     => get_post_modified_time( 'c', true, $post ),
+				'author'           => array( '@id' => self::site() . '#organization' ),
+				'publisher'        => array( '@id' => self::site() . '#organization' ),
+				'mainEntityOfPage' => array( '@id' => $url . '#webpage' ),
+				'isPartOf'         => array( '@id' => $url . '#webpage' ),
+				'about'            => array_map(
+					static fn( string $name ): array => array(
+						'@type' => 'Thing',
+						'name'  => $name,
+					),
+					Cases_Grid::terms( $post->ID, 'service_type' )
+				),
 				'inLanguage'       => self::language(),
 			);
 		}

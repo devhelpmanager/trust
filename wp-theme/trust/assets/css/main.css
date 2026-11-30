@@ -302,6 +302,23 @@ textarea {
 	max-width: var(--text-col);
 }
 
+/* Боковая колонка, которая от 1024 px едет со страницей под шапкой; когда шапка выезжает
+   целиком — опускается под неё (--sticky-offset). Общее правило для всех боковых колонок
+   (кейс; статья, ответ, тег и документ переходят на него на шаге 8.1 плана). */
+@media (min-width: 1024px) {
+	.sticky-side {
+		position: sticky;
+		top: calc(var(--sticky-offset, 0px) + 24px);
+		transition: top 0.25s ease;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sticky-side {
+		transition: none;
+	}
+}
+
 .section {
 	padding: var(--section-y) var(--gutter);
 	background: var(--c-white);
@@ -362,6 +379,17 @@ textarea {
 	.section-art {
 		display: none;
 	}
+}
+
+/* Шапка секции с кнопкой справа («Похожие кейсы» — «Все кейсы»): не помещаются — кнопка под
+   заголовком. Общая для таких шапок (кейс; «Другие ответы» и шапки блоков переходят на неё на
+   шаге 8.1 плана). */
+.section-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
 }
 
 /* Шапка секции: надзаголовок → H2 → вводный текст */
@@ -2282,6 +2310,46 @@ html.has-modal {
 .post-text img.is-zoomable,
 .answer-text img.is-zoomable {
 	cursor: zoom-in;
+}
+
+/*
+ * Значок «развернуть» на картинке-ссылке, которая открывается на весь экран: виден при наведении
+ * и фокусе ссылки (.zoom-host), на сенсорных экранах — всегда. Общий для всех таких картинок
+ * (скриншот кейса; «Картинка», графики кейса и карусель переходят на него на шаге 8.1 плана).
+ */
+.zoom-host {
+	position: relative;
+	display: block;
+	color: inherit;
+	cursor: zoom-in;
+}
+
+.zoom-badge {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--r-pill);
+	background: rgba(14, 11, 20, 0.62);
+	color: var(--c-white);
+	opacity: 0;
+	transition: opacity 0.2s;
+	pointer-events: none;
+}
+
+.zoom-host:hover .zoom-badge,
+.zoom-host:focus-visible .zoom-badge {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.zoom-badge {
+		opacity: 1;
+	}
 }
 
 /* ===== Просмотр картинки на весь экран (правка заказчика; assets/js/lightbox.js) ===== */
