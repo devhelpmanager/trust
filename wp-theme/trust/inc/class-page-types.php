@@ -116,7 +116,7 @@ final class Page_Types {
 	 * Наборы блоков записей других типов (ТЗ, раздел 6.1): свойство template типа записи.
 	 */
 	private const POST_TYPE_TEMPLATES = array(
-		'case'     => array( 'trust/case-task', 'trust/case-obstacles', 'trust/case-work', 'trust/case-results', 'trust/case-quote', 'trust/case-team' ),
+		'case'     => array( 'trust/case-task', 'trust/case-obstacles', 'trust/case-work', 'trust/case-results', 'trust/case-positions', 'trust/case-quote', 'trust/case-team' ),
 		'question' => array( 'core/paragraph', 'trust/how-i-would' ),
 	);
 

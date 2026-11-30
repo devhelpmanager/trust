@@ -82,13 +82,13 @@ Case_Blocks::head( $trust_title_id, __( 'Что получилось', 'trust' )
 		</figure>
 	<?php endforeach; ?>
 	<?php if ( $trust_rows ) : ?>
-		<div class="b-case-results__table" role="region" aria-labelledby="<?php echo esc_attr( $trust_uid . '-caption' ); ?>" data-case-table>
+		<div class="case-table b-case-results__table" role="region" aria-labelledby="<?php echo esc_attr( $trust_uid . '-caption' ); ?>" data-case-table>
 			<?php
 			// Без пробелов между тегами таблицы: превью блока в редакторе (React) их не допускает.
 			$trust_table  = '<table><caption class="screen-reader-text" id="' . esc_attr( $trust_uid . '-caption' ) . '">' . esc_html( Blocks::text( 'table_caption', __( 'Показатели до и после работ', 'trust' ) ) ) . '</caption>';
 			$trust_table .= '<thead><tr><th scope="col">' . esc_html( Blocks::text( 'col_metric', __( 'Показатель', 'trust' ) ) ) . '</th><th scope="col">' . esc_html( Blocks::text( 'col_before', __( 'До', 'trust' ) ) ) . '</th><th scope="col">' . esc_html( Blocks::text( 'col_after', __( 'После', 'trust' ) ) ) . '</th></tr></thead><tbody>';
 			foreach ( $trust_rows as $trust_row ) {
-				$trust_table .= '<tr><th scope="row">' . esc_html( trim( (string) $trust_row['metric'] ) ) . '</th><td>' . esc_html( trim( (string) ( $trust_row['before'] ?? '' ) ) ) . '</td><td class="is-after">' . esc_html( trim( (string) ( $trust_row['after'] ?? '' ) ) ) . '</td></tr>';
+				$trust_table .= '<tr><th scope="row">' . esc_html( trim( (string) $trust_row['metric'] ) ) . '</th><td>' . esc_html( trim( (string) ( $trust_row['before'] ?? '' ) ) ) . '</td><td class="is-accent">' . esc_html( trim( (string) ( $trust_row['after'] ?? '' ) ) ) . '</td></tr>';
 			}
 			echo $trust_table . '</tbody></table>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано выше.
 			?>

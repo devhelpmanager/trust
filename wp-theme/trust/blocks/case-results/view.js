@@ -1,7 +1,6 @@
 /**
  * Блок «Результаты» кейса: вкладки графиков (шаблон WAI-ARIA «Tabs», выбор сразу при переходе
- * стрелками) и таблица «до / после» — если она не помещается и листается вбок, её можно
- * прокрутить с клавиатуры (tabindex).
+ * стрелками). Таблица «до / после» — общий скрипт таблиц кейса (assets/js/case-table.js).
  */
 ( () => {
 	document.querySelectorAll( '.b-case-results [data-case-tabs]' ).forEach( ( list ) => {
@@ -32,15 +31,4 @@
 			} );
 		} );
 	} );
-
-	const tables = [ ...document.querySelectorAll( '.b-case-results [data-case-table]' ) ];
-	const scrollable = () => tables.forEach( ( wrap ) => {
-		if ( wrap.scrollWidth > wrap.clientWidth + 1 ) {
-			wrap.tabIndex = 0;
-		} else {
-			wrap.removeAttribute( 'tabindex' );
-		}
-	} );
-	scrollable();
-	window.addEventListener( 'resize', scrollable );
 } )();

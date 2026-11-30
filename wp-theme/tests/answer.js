@@ -83,7 +83,7 @@ function state( page ) {
 			} : null,
 			more: document.querySelector( '.answer-more' ) ? {
 				title: text( document.querySelector( '#more-title' ) ),
-				all: [ text( document.querySelector( '.answer-more__all' ) ), path( document.querySelector( '.answer-more__all' ) ) ],
+				all: [ text( document.querySelector( '.answer-more .more-grid__all' ) ), path( document.querySelector( '.answer-more .more-grid__all' ) ) ],
 				cards: [ ...document.querySelectorAll( '.answer-more .b-answers__card' ) ].map( ( a ) => text( a.querySelector( 'h3' ) ) ),
 			} : null,
 			ask: document.querySelector( '.b-ask' ) ? [ text( document.querySelector( '.b-ask h2' ) ), path( document.querySelector( '.b-ask a' ) ) ] : null,

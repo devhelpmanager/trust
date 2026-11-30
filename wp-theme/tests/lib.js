@@ -253,8 +253,30 @@ const DOC_TABLE_CSS = `
 		.dc-table code { white-space: nowrap; overflow-wrap: normal !important; }
 	}
 `;
+// Секция «заголовок — карточки — кнопка „Все …“» (template-parts/more-section.php; правка заказчика к
+// «Похожим кейсам», так же «Другие ответы»): кнопка плоская (40 px), справа от заголовка; секция уже
+// 600 px — кнопка под карточками во всю ширину.
+const moreSectionCss = ( title ) => `
+	section[aria-labelledby="${ title }"] { container-type: inline-size; }
+	section[aria-labelledby="${ title }"] > div { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px 20px !important; }
+	section[aria-labelledby="${ title }"] > div > div:first-child { display: contents !important; }
+	section[aria-labelledby="${ title }"] h2 { grid-row: 1; grid-column: 1; }
+	section[aria-labelledby="${ title }"] > div > ul { grid-row: 2; grid-column: 1 / -1; }
+	section[aria-labelledby="${ title }"] > div > div:first-child > a { grid-row: 1; grid-column: 2; justify-self: end; justify-content: center; min-height: 40px !important; padding: 0 16px !important; font-size: 14px !important; }
+	@container (max-width: 600px) {
+		section[aria-labelledby="${ title }"] > div { grid-template-columns: minmax(0, 1fr); }
+		section[aria-labelledby="${ title }"] > div > div:first-child > a { grid-row: 3; grid-column: 1; justify-self: stretch; }
+	}
+`;
 // Правка заказчика для всех макетов: отступы секций 64 / 56 / 48 px вместо 96 (--section-y в main.css).
 const SECTION_SPACING_CSS = `
+	/* Крошки всех страниц — в одну строку с прокруткой вбок, на телефоне до края экрана (правка
+	   заказчика: сначала к ответу на вопрос, затем ко всем крошкам; main.css, раздел 11) */
+	nav[aria-label="Хлебные крошки"] ol { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none !important; }
+	nav[aria-label="Хлебные крошки"] ol > li { flex: none !important; white-space: nowrap !important; }
+	@media (max-width: 640px) {
+		nav[aria-label="Хлебные крошки"] ol { margin: 0 calc(-1 * clamp(20px, 4vw, 48px)) !important; padding: 0 clamp(20px, 4vw, 48px) !important; }
+	}
 	[style*="padding: 96px clamp(20px, 4vw, 48px)"], [style*="padding: 88px clamp(20px, 4vw, 48px)"] { padding-top: 64px !important; padding-bottom: 64px !important; }
 	@media (max-width: 1100px) {
 		[style*="padding: 96px clamp(20px, 4vw, 48px)"], [style*="padding: 88px clamp(20px, 4vw, 48px)"] { padding-top: 56px !important; padding-bottom: 56px !important; }
@@ -340,7 +362,7 @@ const MOCKUP_CSS = {
 	// Кейс (шаги 4.17, 5.8): первый экран — общая тёмная карточка первых экранов (hero.css): H1 на
 	// всю ширину и того же размера, что у «Первого экрана раздела» (в макете кейса 28–48 px), между
 	// текстом и цифрами 40 px (в макете 36), цифры прижаты к верху.
-	'portfolio-blog-404/keys.html': HERO_SECTION_CSS + `
+	'portfolio-blog-404/keys.html': HERO_SECTION_CSS + moreSectionCss( 'similar-title' ) + `
 		section[aria-labelledby="result-title"] figure img { box-sizing: border-box !important; }
 		.dc-hero-in { gap: 40px !important; }
 		.dc-hero-in h1 { font-size: clamp(32px, 4.2vw, 52px) !important; line-height: 1.1 !important; text-wrap: wrap !important; }
@@ -628,7 +650,7 @@ const MOCKUP_CSS = {
 			main > div { padding-bottom: 48px !important; }
 		}
 	`,
-	'seo-vopros/otvet.html': `
+	'seo-vopros/otvet.html': moreSectionCss( 'more-title' ) + `
 		/* Отступы секций и H2 — как у всех блоков (в макете у ответа снизу 88 px, у «Других ответов»
 		   96 px, H2 24–36 px) */
 		section[aria-labelledby="answer-title"], section[aria-labelledby="more-title"] { padding-bottom: 64px !important; }

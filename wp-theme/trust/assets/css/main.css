@@ -381,15 +381,51 @@ textarea {
 	}
 }
 
-/* Шапка секции с кнопкой справа («Похожие кейсы» — «Все кейсы»): не помещаются — кнопка под
-   заголовком. Общая для таких шапок (кейс; «Другие ответы» и шапки блоков переходят на неё на
-   шаге 8.1 плана). */
-.section-bar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 20px;
+/*
+ * Секция «заголовок — карточки — кнопка „Все …“» (template-parts/more-section.php: «Похожие
+ * кейсы», «Другие ответы»). Правка заказчика: кнопка плоская (.btn--flat), справа от заголовка;
+ * где рядом не помещается (секция уже 600 px) — под карточками во всю ширину. В разметке кнопка
+ * идёт после карточек.
+ */
+.more-sec {
+	container: more-sec / inline-size;
+}
+
+.more-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 32px 20px;
+	max-width: var(--content);
+	margin: 0 auto;
+}
+
+.more-grid__title {
+	grid-row: 1;
+	grid-column: 1;
+}
+
+.more-grid__list {
+	grid-row: 2;
+	grid-column: 1 / -1;
+}
+
+.more-grid__all {
+	grid-row: 1;
+	grid-column: 2;
+	justify-self: end;
+}
+
+@container more-sec (max-width: 600px) {
+	.more-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.more-grid__all {
+		grid-row: 3;
+		grid-column: 1;
+		justify-self: stretch;
+	}
 }
 
 /* Шапка секции: надзаголовок → H2 → вводный текст */
@@ -525,6 +561,13 @@ textarea {
 
 .btn--block {
 	width: 100%;
+}
+
+/* Плоская кнопка: «Все кейсы», «Все вопросы и ответы» (правка заказчика) */
+.btn--flat {
+	min-height: 40px;
+	padding: 0 16px;
+	font-size: 14px;
 }
 
 /* ===== 6. Шапка (holst-portfolio/Header) ===== */
@@ -1857,16 +1900,41 @@ html.has-modal {
 
 /* ===== 11. Хлебные крошки (Trust\Breadcrumbs) ===== */
 
+/*
+ * Правка заказчика (сначала — у ответа на вопрос, теперь — у всех крошек сайта): крошки в одну
+ * строку; длинное название не переносится и не обрезается, строка прокручивается вбок, сначала
+ * видно начало («Главная / …»). На телефоне строка прокручивается до края экрана.
+ */
 .breadcrumbs__list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
 	gap: 0 8px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
 	font-size: 14px;
 	color: var(--c-muted);
+}
+
+.breadcrumbs__list::-webkit-scrollbar {
+	display: none;
+}
+
+.breadcrumbs__list > li {
+	flex: none;
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+	.breadcrumbs__list {
+		margin: 0 calc(-1 * var(--gutter));
+		padding: 0 var(--gutter);
+		scroll-padding-inline: var(--gutter);
+	}
 }
 
 .breadcrumbs__link {
@@ -1886,11 +1954,6 @@ html.has-modal {
 }
 
 .breadcrumbs__item--current {
-	min-width: 0;
-	max-width: 100%;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 	color: var(--c-text);
 	font-weight: 500;
 }

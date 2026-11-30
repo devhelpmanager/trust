@@ -179,6 +179,7 @@ $trust_repair_blocks = array(
 			),
 		),
 	),
+	array( 'case-positions', array() ),
 	array( 'case-quote', array() ),
 	array( 'case-team', array() ),
 );

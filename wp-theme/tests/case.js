@@ -62,7 +62,7 @@ function state( page ) {
 			teamSection: document.querySelector( '.b-case-team' ) ? [ document.querySelector( '.b-case-team' ).id, document.querySelectorAll( '.b-case-team__card' ).length ] : null,
 			similar: document.querySelector( '.case-similar' ) ? {
 				title: text( document.querySelector( '#similar-title' ) ),
-				all: [ text( document.querySelector( '.case-similar__all' ) ), path( document.querySelector( '.case-similar__all' ) ) ],
+				all: [ text( document.querySelector( '.case-similar .more-grid__all' ) ), path( document.querySelector( '.case-similar .more-grid__all' ) ) ],
 				cards: [ ...document.querySelectorAll( '.case-similar .b-cases__card' ) ].map( ( a ) => path( a ) ),
 				titles: [ ...document.querySelectorAll( '.case-similar .b-cases__card h3' ) ].map( text ),
 			} : null,
@@ -154,8 +154,8 @@ async function compare( page, o ) {
 		check( '«Хочу так же» → «Обсудим ваш проект» внизу (якорь contacts, белый фон); «Открыть сайт клиента» — в новой вкладке, rel=noopener',
 			s.cta && 'Хочу так же' === s.cta[ 0 ] && '#contacts' === s.cta[ 1 ] && s.ctaBlock && 'contacts' === s.ctaBlock[ 0 ] && s.ctaBlock[ 1 ] && 'Обсудим ваш проект' === s.ctaBlock[ 2 ] && s.site && /^Открыть сайт клиента/.test( s.site[ 0 ] ) && 'https://example.com/' === s.site[ 1 ] && '_blank' === s.site[ 2 ] && 'noopener' === s.site[ 3 ],
 			JSON.stringify( [ s.cta, s.ctaBlock, s.site ] ) );
-		check( 'Разделы кейса по порядку в колонке слева',
-			JSON.stringify( s.sections ) === JSON.stringify( [ 'b-case-task', 'b-case-obstacles', 'b-case-work', 'b-case-results', 'b-case-quote', 'b-case-team' ] ), JSON.stringify( s.sections ) );
+		check( 'Разделы кейса по порядку в колонке слева (с «Динамикой ключевых слов» после «Результата»)',
+			JSON.stringify( s.sections ) === JSON.stringify( [ 'b-case-task', 'b-case-obstacles', 'b-case-work', 'b-case-results', 'b-case-positions', 'b-case-quote', 'b-case-team' ] ), JSON.stringify( s.sections ) );
 		check( '«Похожие кейсы»: сначала с большим числом общих услуг (завод: SEO и сайты), затем новые с одной общей; «Все кейсы» → портфолио',
 			s.similar && 'Похожие кейсы' === s.similar.title && JSON.stringify( s.similar.cards ) === JSON.stringify( [ expect.factory, expect.dental, expect.shop ] ) && 'Все кейсы' === s.similar.all[ 0 ] && expect.portfolio === s.similar.all[ 1 ] && ! s.similar.cards.includes( new globalThis.URL( CASE ).pathname ),
 			JSON.stringify( [ s.similar, expect ] ) );
@@ -224,18 +224,39 @@ async function compare( page, o ) {
 					similarRows: new Set( items.filter( ( li ) => 'none' !== getComputedStyle( li ).display ).map( ( li ) => Math.round( li.getBoundingClientRect().top ) ) ).size,
 					heroFull: Math.round( r( '.case-hero .hero-box' ).width ) === document.documentElement.clientWidth,
 					address: 'none' !== getComputedStyle( document.querySelector( '.case-shot__address' ) ).display,
+					// «Все кейсы»: высота, ширина как у секции, место (справа от заголовка или под карточками)
+					all: ( () => {
+						const a = r( '.case-similar .more-grid__all' );
+						const h = r( '#similar-title' );
+						const list = r( '.case-similar .more-grid__list' );
+						return [ Math.round( a.height ), Math.round( a.width ) === Math.round( list.width ), a.top >= list.bottom, a.left > h.right ];
+					} )(),
+					// Крошки — одна строка (правка заказчика: общее правило для всех крошек); строка — по середине пунктов
+					crumbs: new Set( [ ...document.querySelectorAll( '.breadcrumbs__item' ) ].map( ( li ) => Math.round( ( li.getBoundingClientRect().top + li.getBoundingClientRect().bottom ) / 2 ) ) ).size,
 				};
 			} );
 		}
 		check( '1280: разделы слева (788 px), «О проекте» справа (340 px) и едет со страницей; 4 цифры в строку; три похожих кейса в ряд',
-			340 === layout[ 1280 ].aside && 788 === layout[ 1280 ].main && layout[ 1280 ].asideRight && 'sticky' === layout[ 1280 ].sticky && 1 === layout[ 1280 ].stats && 3 === layout[ 1280 ].similar && 1 === layout[ 1280 ].similarRows,
+			340 === layout[ 1280 ].aside && 788 === layout[ 1280 ].main && layout[ 1280 ].asideRight && 'sticky' === layout[ 1280 ].sticky && 1 === layout[ 1280 ].stats && 3 === layout[ 1280 ].similar && 1 === layout[ 1280 ].similarRows && JSON.stringify( layout[ 1280 ].all ) === JSON.stringify( [ 40, false, false, true ] ),
 			JSON.stringify( layout[ 1280 ] ) );
 		check( '768: «О проекте» над разделами во всю ширину, не закреплена; цифры по две; похожих кейсов два в ряд',
-			layout[ 768 ].asideAbove && layout[ 768 ].aside === layout[ 768 ].main && 'static' === layout[ 768 ].sticky && 2 === layout[ 768 ].stats && 2 === layout[ 768 ].similar && 1 === layout[ 768 ].similarRows,
+			layout[ 768 ].asideAbove && layout[ 768 ].aside === layout[ 768 ].main && 'static' === layout[ 768 ].sticky && 2 === layout[ 768 ].stats && 2 === layout[ 768 ].similar && 1 === layout[ 768 ].similarRows && JSON.stringify( layout[ 768 ].all ) === JSON.stringify( [ 40, false, false, true ] ),
 			JSON.stringify( layout[ 768 ] ) );
-		check( '390: первый экран во всю ширину, цифры в столбик, без адреса в рамке, три похожих кейса в столбик',
-			layout[ 390 ].asideAbove && layout[ 390 ].heroFull && 4 === layout[ 390 ].stats && ! layout[ 390 ].address && 3 === layout[ 390 ].similar && 3 === layout[ 390 ].similarRows,
+		check( '390: первый экран во всю ширину, цифры в столбик, без адреса в рамке, три похожих кейса в столбик, «Все кейсы» (40 px) — под карточками во всю ширину',
+			layout[ 390 ].asideAbove && layout[ 390 ].heroFull && 4 === layout[ 390 ].stats && ! layout[ 390 ].address && 3 === layout[ 390 ].similar && 3 === layout[ 390 ].similarRows && JSON.stringify( layout[ 390 ].all ) === JSON.stringify( [ 40, true, true, false ] ),
 			JSON.stringify( layout[ 390 ] ) );
+
+		check( 'Крошки в одну строку на 1280, 768 и 390 (общее правило крошек)', [ 1280, 768, 390 ].every( ( w ) => 1 === layout[ w ].crumbs ), JSON.stringify( [ 1280, 768, 390 ].map( ( w ) => layout[ w ].crumbs ) ) );
+		await page.setViewportSize( { width: 390, height: 900 } );
+		await page.goto( `${ URL }/portfolio/internet-magazin-mebeli-s-nulya-i-zapusk-reklamy/`, { waitUntil: 'networkidle' } );
+		const longCrumbs = await page.evaluate( () => {
+			const list = document.querySelector( '.breadcrumbs__list' );
+			const items = [ ...list.querySelectorAll( '.breadcrumbs__item' ) ];
+			const box = list.getBoundingClientRect();
+			return [ new Set( items.map( ( li ) => Math.round( ( li.getBoundingClientRect().top + li.getBoundingClientRect().bottom ) / 2 ) ) ).size, list.scrollWidth > list.clientWidth, list.scrollLeft, Math.round( box.left ), Math.round( box.right ), document.documentElement.scrollWidth <= innerWidth ];
+		} );
+		check( 'Длинные крошки кейса («Интернет-магазин мебели…») на 390: одна строка, прокручивается вбок до края экрана, сначала — начало',
+			1 === longCrumbs[ 0 ] && longCrumbs[ 1 ] && 0 === longCrumbs[ 2 ] && 0 === longCrumbs[ 3 ] && 390 === longCrumbs[ 4 ] && longCrumbs[ 5 ], JSON.stringify( longCrumbs ) );
 
 		// Колонка под шапкой (общее правило .sticky-side)
 		await page.setViewportSize( { width: 1280, height: 900 } );

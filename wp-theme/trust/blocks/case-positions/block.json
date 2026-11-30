@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "trust/case-positions",
+	"title": "Динамика ключевых слов",
+	"description": "Раздел кейса: позиции по ключевым запросам в Яндексе и Google — таблицей, как «до / после» в «Результатах». Запросы — из карточки кейса («Позиции в поиске»).",
+	"category": "trust-case",
+	"icon": "editor-table",
+	"keywords": [ "кейс", "позиции", "запросы", "ключевые слова", "яндекс", "google" ],
+	"textdomain": "trust",
+	"supports": {
+		"html": false,
+		"anchor": false,
+		"align": false,
+		"customClassName": false
+	},
+	"style": [ "trust-case" ],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php",
+		"blockVersion": 3
+	},
+	"viewScript": [ "trust-case-table" ]
+}

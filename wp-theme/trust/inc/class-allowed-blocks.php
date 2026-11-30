@@ -39,7 +39,7 @@ final class Allowed_Blocks {
 	/**
 	 * Блоки кейса (ТЗ, раздел 8.10) — только у кейсов.
 	 */
-	private const CASE = array( 'trust/case-task', 'trust/case-obstacles', 'trust/case-work', 'trust/case-results', 'trust/case-quote', 'trust/case-team' );
+	private const CASE = array( 'trust/case-task', 'trust/case-obstacles', 'trust/case-work', 'trust/case-results', 'trust/case-positions', 'trust/case-quote', 'trust/case-team' );
 
 	/**
 	 * Блоки статей и ответов, которых нет на страницах.

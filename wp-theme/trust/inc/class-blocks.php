@@ -157,6 +157,17 @@ final class Blocks {
 				'in_footer' => true,
 			)
 		);
+		// Таблицы разделов кейса («Результат», «Динамика ключевых слов»): не помещается — листается с клавиатуры.
+		wp_register_script(
+			'trust-case-table',
+			Assets::url( 'assets/js/case-table.js' ),
+			array(),
+			Assets::version( 'assets/js/case-table.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 		// Плеер видео по нажатию: блоки «Видео» и «Видеоотзывы» указывают "trust-video-player".
 		wp_register_script(
 			'trust-video-player',

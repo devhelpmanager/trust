@@ -102,19 +102,10 @@ $trust_engines  = array(
 			<ul class="b-projects__list">
 				<?php foreach ( $trust_cards as $trust_id => $trust_rows ) : ?>
 					<?php
-					$trust_name   = Cases::name( $trust_id );
-					$trust_niche  = Cases::niche( $trust_id );
-					$trust_shot   = Cases::screenshot( $trust_id );
-					$trust_region = trim( (string) get_post_meta( $trust_id, 'trust_positions_region', true ) );
-					$trust_region = '' !== $trust_region ? $trust_region : trim( (string) get_post_meta( $trust_id, 'trust_region', true ) );
-					$trust_date   = (string) get_post_meta( $trust_id, 'trust_positions_date', true );
-					$trust_time   = $trust_date ? strtotime( $trust_date ) : false;
-					$trust_meta   = array_filter(
-						array(
-							$trust_region,
-							$trust_time ? $trust_d_label . ' ' . wp_date( 'd.m.Y', $trust_time, new DateTimeZone( 'UTC' ) ) : '',
-						)
-					);
+					$trust_name  = Cases::name( $trust_id );
+					$trust_niche = Cases::niche( $trust_id );
+					$trust_shot  = Cases::screenshot( $trust_id );
+					$trust_meta  = Cases::positions_meta( $trust_id, $trust_d_label );
 					?>
 					<li class="b-projects__card">
 						<?php if ( $trust_shot ) : ?>

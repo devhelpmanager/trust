@@ -208,36 +208,23 @@ if ( $trust_shot ) :
 	</div>
 </div>
 
-<?php if ( $trust_similar ) : ?>
-	<section class="case-similar" aria-labelledby="similar-title">
-		<div class="case-similar__inner">
-			<div class="section-bar">
-				<h2 class="section-title case-similar__title" id="similar-title"><?php echo esc_html( Template_Texts::get( 'case_similar' ) ); ?></h2>
-				<?php if ( '' !== $trust_all_url ) : ?>
-					<a class="btn btn--outline btn--sm case-similar__all" href="<?php echo esc_url( $trust_all_url ); ?>">
-						<?php
-						echo esc_html( Template_Texts::get( 'case_all' ) );
-						Icons::render(
-							'arrow-right',
-							array(
-								'size'         => 16,
-								'stroke_width' => 2,
-							)
-						);
-						?>
-					</a>
-				<?php endif; ?>
-			</div>
-			<ul class="b-cases__grid case-similar__list" aria-labelledby="similar-title">
-				<?php
-				foreach ( $trust_similar as $trust_case ) {
-					echo Cases_Grid::card( $trust_case ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в card().
-				}
-				?>
-			</ul>
-		</div>
-	</section>
-<?php endif; ?>
+<?php
+if ( $trust_similar ) {
+	get_template_part(
+		'template-parts/more-section',
+		null,
+		array(
+			'class'      => 'case-similar',
+			'title_id'   => 'similar-title',
+			'title'      => Template_Texts::get( 'case_similar' ),
+			'url'        => $trust_all_url,
+			'label'      => Template_Texts::get( 'case_all' ),
+			'list_class' => 'b-cases__grid case-similar__list',
+			'items'      => implode( '', array_map( array( Cases_Grid::class, 'card' ), $trust_similar ) ),
+		)
+	);
+}
+?>
 
 <?php
 // «Обсудим ваш проект» (тексты — «Блоки по умолчанию»), белый фон, как в макете; якорь — для

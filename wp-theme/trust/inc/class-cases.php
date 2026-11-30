@@ -156,6 +156,29 @@ final class Cases {
 	}
 
 	/**
+	 * Где и когда проверены позиции: «Регион проверки» (пусто — регион кейса) и «данные на 01.11.2026».
+	 * Общее для блоков «Наши проекты в топе» и «Динамика ключевых слов».
+	 *
+	 * @param int    $post_id    Кейс.
+	 * @param string $date_label Слова перед датой («данные на»).
+	 * @return string[] Непустые части: регион, дата.
+	 */
+	public static function positions_meta( int $post_id, string $date_label ): array {
+		$region = trim( (string) get_post_meta( $post_id, 'trust_positions_region', true ) );
+		$region = '' !== $region ? $region : trim( (string) get_post_meta( $post_id, 'trust_region', true ) );
+		$date   = (string) get_post_meta( $post_id, 'trust_positions_date', true );
+		$time   = $date ? strtotime( $date ) : false;
+		return array_values(
+			array_filter(
+				array(
+					$region,
+					$time ? trim( $date_label . ' ' . wp_date( 'd.m.Y', $time, new \DateTimeZone( 'UTC' ) ) ) : '',
+				)
+			)
+		);
+	}
+
+	/**
 	 * Ширина колонки «Главный».
 	 */
 	public static function column_styles(): void {

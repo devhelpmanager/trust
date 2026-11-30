@@ -4,7 +4,7 @@
  * едут вместе со страницей), «Другие ответы» (карточки блока «Ответы SEO-специалистов»).
  */
 
-/* ===== Крошки ===== */
+/* ===== Крошки (в одну строку с прокруткой — общее правило крошек, main.css) ===== */
 
 .answer-crumbs {
 	padding: 28px var(--gutter) 20px;
@@ -14,38 +14,6 @@
 .answer-crumbs__nav {
 	max-width: var(--content);
 	margin: 0 auto;
-}
-
-/* Правка заказчика: крошки — в одну строку, длинный вопрос не переносится и не обрезается, а
-   прокручивается вбок; сначала видно начало («Главная / SEO / …») */
-.answer-crumbs .breadcrumbs__list {
-	flex-wrap: nowrap;
-	overflow-x: auto;
-	overscroll-behavior-x: contain;
-	scrollbar-width: none;
-}
-
-.answer-crumbs .breadcrumbs__list::-webkit-scrollbar {
-	display: none;
-}
-
-.answer-crumbs .breadcrumbs__list > li {
-	flex: none;
-	white-space: nowrap;
-}
-
-.answer-crumbs .breadcrumbs__item--current {
-	max-width: none;
-	overflow: visible;
-}
-
-/* На телефоне строка прокручивается до края экрана */
-@media (max-width: 640px) {
-	.answer-crumbs .breadcrumbs__list {
-		margin: 0 calc(-1 * var(--gutter));
-		padding: 0 var(--gutter);
-		scroll-padding-inline: var(--gutter);
-	}
 }
 
 /* ===== Карточка вопроса ===== */
@@ -602,26 +570,12 @@ a.answer__name:hover {
 
 /* ===== Другие ответы ===== */
 
+/* Общая секция «заголовок — карточки — „Все вопросы и ответы“» (template-parts/more-section.php,
+   main.css) */
 .answer-more {
 	padding: 0 var(--gutter) var(--section-y);
 	background: var(--c-white);
 	color: var(--c-text);
-}
-
-.answer-more__inner {
-	display: flex;
-	flex-direction: column;
-	gap: 32px;
-	max-width: var(--content);
-	margin: 0 auto;
-}
-
-.answer-more__head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 20px;
 }
 
 /* Карточки — как в списке ответов, но по 3 в ряд и с промежутком 24 px на всех ширинах (макет) */

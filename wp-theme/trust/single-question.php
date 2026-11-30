@@ -179,36 +179,23 @@ get_header();
 	</div>
 </section>
 
-<?php if ( $trust_others ) : ?>
-	<section class="answer-more" aria-labelledby="more-title">
-		<div class="answer-more__inner">
-			<div class="answer-more__head">
-				<h2 class="section-title answer-more__title" id="more-title"><?php echo esc_html( Template_Texts::get( 'answer_more' ) ); ?></h2>
-				<?php if ( '' !== $trust_all_url ) : ?>
-					<a class="btn btn--outline btn--sm answer-more__all" href="<?php echo esc_url( $trust_all_url ); ?>">
-						<?php echo esc_html( Template_Texts::get( 'answer_all' ) ); ?>
-						<?php
-						Icons::render(
-							'arrow-right',
-							array(
-								'size'         => 16,
-								'stroke_width' => 2.2,
-							)
-						);
-						?>
-					</a>
-				<?php endif; ?>
-			</div>
-			<ul class="b-answers__grid answer-more__list" aria-labelledby="more-title">
-				<?php
-				foreach ( $trust_others as $trust_other ) {
-					echo Answers_List::card( $trust_other, $trust_labels ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в card().
-				}
-				?>
-			</ul>
-		</div>
-	</section>
-<?php endif; ?>
+<?php
+if ( $trust_others ) {
+	get_template_part(
+		'template-parts/more-section',
+		null,
+		array(
+			'class'      => 'answer-more',
+			'title_id'   => 'more-title',
+			'title'      => Template_Texts::get( 'answer_more' ),
+			'url'        => $trust_all_url,
+			'label'      => Template_Texts::get( 'answer_all' ),
+			'list_class' => 'b-answers__grid answer-more__list',
+			'items'      => implode( '', array_map( static fn( int $id ): string => Answers_List::card( $id, $trust_labels ), $trust_others ) ),
+		)
+	);
+}
+?>
 
 <?php
 echo do_blocks( Blocks::serialize( 'ask', array() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- разметка блока.

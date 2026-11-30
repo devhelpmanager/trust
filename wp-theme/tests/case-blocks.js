@@ -4,7 +4,7 @@
  *
  * Запуск: node wp-theme/tests/case-blocks.js
  *
- * Демо — кейс «Ремонт квартир» (тексты макета portfolio-blog-404/keys.html): шесть разделов по
+ * Демо — кейс «Ремонт квартир» (тексты макета portfolio-blog-404/keys.html): семь разделов по
  * порядку с номерами «01 · Задача» … «06 · Команда» (счётчик CSS; номера проверяет сверка с
  * макетом), проблемы с крестиками, карточки аудита 2 → 1 колонка, шкала этапов (последний —
  * пустой кружок), графики во вкладках (роли tablist / tab / tabpanel, мышь, стрелки, Home, End;
@@ -13,7 +13,7 @@
  * из поля кейса (роль — или должность), якорь #case-team. Свои данные: один график — без вкладок,
  * свой надзаголовок и пустой (только номер), отзыв вручную с PDF, выбранный отзыв со ссылкой на
  * оригинал, свой состав команды, пустые разделы не выводятся. Редактор: блоки только у кейсов,
- * новый кейс — все шесть по порядку. Сверка с макетом на 1280 / 768 / 390 px, ширины 1440–280,
+ * новый кейс — все семь по порядку. Сверка с макетом на 1280 / 768 / 390 px, ширины 1440–280,
  * axe-core, консоль.
  */
 
@@ -58,6 +58,9 @@ async function compare( page, name, width, theme, mock ) {
 	await settle( page );
 	await page.mouse.move( 0, 0 );
 	await page.evaluate( ( sel ) => {
+		// «Динамики ключевых слов» в макете нет (раздел добавлен по просьбе заказчика) — без неё номера
+		// разделов («05 · Отзыв») совпадают с макетом.
+		document.querySelectorAll( '.b-case-positions' ).forEach( ( s ) => s.style.setProperty( 'display', 'none', 'important' ) );
 		const el = document.querySelector( sel );
 		for ( let prev = el.previousElementSibling; prev; prev = prev.previousElementSibling ) {
 			prev.style.cssText += ';visibility:hidden!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important';
@@ -112,12 +115,13 @@ async function compare( page, name, width, theme, mock ) {
 			s.getAttribute( 'aria-labelledby' ) === s.querySelector( 'h2' ).id,
 			getComputedStyle( s ).counterIncrement,
 		] ) );
-		check( 'Кейс «Ремонт квартир»: шесть разделов по порядку, у каждого надзаголовок, H2 и aria-labelledby',
+		check( 'Кейс «Ремонт квартир»: семь разделов по порядку (с «Динамикой ключевых слов» — правка заказчика), у каждого надзаголовок, H2 и aria-labelledby',
 			JSON.stringify( heads.map( ( h ) => h.slice( 0, 4 ) ) ) === JSON.stringify( [
 				[ 'b-case-task', 'Задача', 'С чем пришёл клиент', true ],
 				[ 'b-case-obstacles', 'Аудит', 'Что мешало росту', true ],
 				[ 'b-case-work', 'Работы', 'Что сделали', true ],
 				[ 'b-case-results', 'Результат', 'Что получилось за [N] месяцев', true ],
+				[ 'b-case-positions', 'Позиции', 'Динамика ключевых слов', true ],
 				[ 'b-case-quote', 'Отзыв', 'Слово клиенту', true ],
 				[ 'b-case-team', 'Команда', 'Кто работал над проектом', true ],
 			] ), JSON.stringify( heads ) );
@@ -216,8 +220,36 @@ async function compare( page, name, width, theme, mock ) {
 			};
 		} );
 		check( 'Таблица «до / после»: подпись для скринридеров, столбцы «Показатель / До / Через [N] мес.», 4 строки с th scope=row, «после» фиолетовым; на 1280 не листается — не в порядке табуляции',
-			'region,Показатели до и после работ' === table.region.join() && table.caption[ 1 ] && 'col:Показатель,col:До,col:Через [N] мес.' === table.head.join() && 4 === table.rows.length && 'TH|row|Визиты из поиска в месяц|is-after' === table.rows[ 0 ] && 'rgb(76, 29, 149)' === table.after && null === table.tabindex,
+			'region,Показатели до и после работ' === table.region.join() && table.caption[ 1 ] && 'col:Показатель,col:До,col:Через [N] мес.' === table.head.join() && 4 === table.rows.length && 'TH|row|Визиты из поиска в месяц|is-accent' === table.rows[ 0 ] && 'rgb(76, 29, 149)' === table.after && null === table.tabindex,
 			JSON.stringify( table ) );
+
+		// ===== Динамика ключевых слов (правка заказчика): таблица из «Позиций в поиске» кейса =====
+		const positions = await page.evaluate( () => {
+			const wrap = document.querySelector( '.b-case-positions .case-table' );
+			const res = document.querySelector( '.b-case-results .case-table' );
+			const t = wrap.querySelector( 'table' );
+			const css = ( el ) => {
+				const c = getComputedStyle( el );
+				return [ c.borderTopWidth, c.borderRadius, c.borderTopColor ].join( ' ' );
+			};
+			const cell = ( el ) => {
+				const c = getComputedStyle( el );
+				return [ c.fontSize, c.fontWeight, c.paddingTop, c.backgroundColor ].join( ' ' );
+			};
+			return {
+				region: [ wrap.getAttribute( 'role' ), document.getElementById( wrap.getAttribute( 'aria-labelledby' ) ).textContent ],
+				head: [ ...t.tHead.rows[ 0 ].cells ].map( ( c ) => c.textContent ),
+				rows: [ ...t.tBodies[ 0 ].rows ].map( ( r ) => [ ...r.cells ].map( ( c ) => c.textContent + ( c.classList.contains( 'is-accent' ) ? '*' : '' ) ).join( '|' ) ),
+				note: document.querySelector( '.b-case-positions .case-note' ).textContent,
+				same: css( wrap ) === css( res ) && cell( t.tHead.rows[ 0 ].cells[ 0 ] ) === cell( res.querySelector( 'thead th' ) ) && cell( t.tBodies[ 0 ].rows[ 0 ].cells[ 1 ] ) === cell( res.querySelector( 'tbody td' ) ),
+				accent: getComputedStyle( t.tBodies[ 0 ].rows[ 0 ].cells[ 1 ] ).color,
+			};
+		} );
+		check( '«Динамика ключевых слов»: запросы и позиции в Яндексе и Google из «Позиций в поиске» кейса, 1–3 — фиолетовым, регион и дата проверки; таблица — того же вида, что «до / после» (общий .case-table)',
+			'region,Позиции по ключевым запросам в Яндексе и Google' === positions.region.join() && 'Ключевое слово,Позиция в Яндексе,Позиция в Google' === positions.head.join() &&
+			JSON.stringify( positions.rows ) === JSON.stringify( [ 'ремонт квартир под ключ|1*|1*', 'дизайн-проект квартиры|4|3*', 'ремонт ванной комнаты|3*|5', 'ремонт кухни цена|8|6' ] ) &&
+			'[Регион] · данные на 01.11.2026' === positions.note && positions.same && 'rgb(76, 29, 149)' === positions.accent,
+			JSON.stringify( positions ) );
 
 		// ===== Отзыв и команда =====
 		const quote = await page.evaluate( () => {
@@ -368,7 +400,7 @@ async function compare( page, name, width, theme, mock ) {
 		await login( editor );
 		await editor.goto( `${ URL }/wp-admin/post.php?post=${ repair }&action=edit` );
 		await editor.waitForFunction( () => window.wp && wp.data && wp.data.select( 'core/block-editor' ) && wp.data.select( 'core/block-editor' ).getBlocks().length, null, { timeout: 60000 } );
-		const names = [ 'trust/case-task', 'trust/case-obstacles', 'trust/case-work', 'trust/case-results', 'trust/case-quote', 'trust/case-team' ];
+		const names = [ 'trust/case-task', 'trust/case-obstacles', 'trust/case-work', 'trust/case-results', 'trust/case-positions', 'trust/case-quote', 'trust/case-team' ];
 		const reg = await editor.evaluate( ( list ) => {
 			const allowed = wp.data.select( 'core/block-editor' ).getSettings().allowedBlockTypes;
 			return list.map( ( name ) => {
@@ -376,16 +408,16 @@ async function compare( page, name, width, theme, mock ) {
 				return [ type && type.title, type && type.category, !! ( type && type.example ), Array.isArray( allowed ) && allowed.includes( name ) ].join( ':' );
 			} );
 		}, names );
-		check( 'Редактор кейса: шесть блоков в категории «Кейс», с превью, доступны',
-			JSON.stringify( reg ) === JSON.stringify( [ 'С чем пришёл клиент', 'Что мешало росту', 'Что сделали', 'Результаты', 'Слово клиенту', 'Кто работал над проектом' ].map( ( t ) => `${ t }:trust-case:true:true` ) ), JSON.stringify( reg ) );
+		check( 'Редактор кейса: семь блоков в категории «Кейс», с превью, доступны',
+			JSON.stringify( reg ) === JSON.stringify( [ 'С чем пришёл клиент', 'Что мешало росту', 'Что сделали', 'Результаты', 'Динамика ключевых слов', 'Слово клиенту', 'Кто работал над проектом' ].map( ( t ) => `${ t }:trust-case:true:true` ) ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-case-team' ).first().waitFor( { timeout: 60000 } );
 		const preview = await canvas.locator( 'body' ).evaluate( () => [ document.querySelectorAll( '.b-case' ).length, document.querySelectorAll( '.b-case-results__panel' ).length, [ ...document.querySelectorAll( '.b-case-results__panel' ) ].filter( ( p ) => 'none' !== getComputedStyle( p ).display ).length, 'none' !== getComputedStyle( document.querySelector( '.b-case-results__tabs' ) ).display ] );
-		check( 'Редактор: превью шести разделов; у «Результатов» видны вкладки и первый график', JSON.stringify( preview ) === JSON.stringify( [ 6, 4, 1, true ] ), JSON.stringify( preview ) );
+		check( 'Редактор: превью семи разделов; у «Результатов» видны вкладки и первый график', JSON.stringify( preview ) === JSON.stringify( [ 7, 4, 1, true ] ), JSON.stringify( preview ) );
 		await editor.goto( `${ URL }/wp-admin/post-new.php?post_type=case` );
 		await editor.waitForFunction( () => window.wp && wp.data && wp.data.select( 'core/block-editor' ) && wp.data.select( 'core/block-editor' ).getBlocks().length, null, { timeout: 60000 } );
 		const fresh = await editor.evaluate( () => wp.data.select( 'core/block-editor' ).getBlocks().map( ( b ) => b.name ) );
-		check( 'Новый кейс: в содержимом сразу шесть разделов по порядку', JSON.stringify( fresh ) === JSON.stringify( names ), JSON.stringify( fresh ) );
+		check( 'Новый кейс: в содержимом сразу семь разделов по порядку', JSON.stringify( fresh ) === JSON.stringify( names ), JSON.stringify( fresh ) );
 		const pageId = wp( 'eval', 'echo get_page_by_path( "portfolio" )->ID;' );
 		await editor.goto( `${ URL }/wp-admin/post.php?post=${ pageId }&action=edit` );
 		await editor.waitForFunction( () => window.wp && wp.data && wp.data.select( 'core/block-editor' ) && Array.isArray( wp.data.select( 'core/block-editor' ).getSettings().allowedBlockTypes ), null, { timeout: 60000 } );
