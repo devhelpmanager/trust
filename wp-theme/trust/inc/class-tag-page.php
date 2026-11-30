@@ -8,8 +8,9 @@
  *   список без перезагрузки через REST (GET /wp-json/trust/v1/tags/{id}?type=posts&page=1), прямой
  *   адрес с параметром тоже работает; canonical у адреса с параметром — на тег без него
  *   (Trust\Seo::canonical()). Фильтр — только когда у тега есть и статьи, и ответы.
- * - Сбоку: рубрика, в которой больше всего статей тега; похожие теги — теги, которые чаще всего
- *   стоят вместе с этим; «Остался вопрос про …?» со ссылкой на страницу вопросов.
+ * - Сбоку: «Тег в рубриках:» — рубрики, где есть статьи с тегом (до трёх, сначала та, где их больше;
+ *   правка заказчика — в макете одна рубрика); похожие теги — теги, которые чаще всего стоят вместе
+ *   с этим; «Остался вопрос про …?» со ссылкой на страницу вопросов.
  * - Тег с материалами меньше порога — noindex (Trust\Seo::is_thin_tag()).
  *
  * Разметка — tag.php и template-parts/blog/tag-*.php, карточки — template-parts/cards/material.php,
@@ -208,11 +209,19 @@ final class Tag_Page {
 	}
 
 	/**
-	 * Рубрика тега: в ней больше всего статей с этим тегом (рубрика по умолчанию не считается).
-	 *
-	 * @param \WP_Term $term Тег.
+	 * Сколько рубрик тега показывать.
 	 */
-	public static function rubric( \WP_Term $term ): ?\WP_Term {
+	public const RUBRICS = 3;
+
+	/**
+	 * Рубрики тега: где есть статьи с этим тегом, сначала та, где их больше (рубрика по умолчанию
+	 * не считается).
+	 *
+	 * @param \WP_Term $term  Тег.
+	 * @param int      $limit Сколько рубрик.
+	 * @return array<int, array{term: \WP_Term, count: int}>
+	 */
+	public static function rubrics( \WP_Term $term, int $limit = self::RUBRICS ): array {
 		$ids = get_posts(
 			array(
 				'post_type'      => 'post',
@@ -224,7 +233,7 @@ final class Tag_Page {
 			)
 		);
 		if ( ! $ids ) {
-			return null;
+			return array();
 		}
 		$default = (int) get_option( 'default_category' );
 		$count   = array();
@@ -237,11 +246,21 @@ final class Tag_Page {
 			$terms[ $link->term_id ] = $link;
 			$count[ $link->term_id ] = ( $count[ $link->term_id ] ?? 0 ) + 1;
 		}
-		if ( ! $count ) {
-			return null;
+		uksort(
+			$count,
+			static function ( int $a, int $b ) use ( $count, $terms ): int {
+				$by_count = $count[ $b ] <=> $count[ $a ];
+				return 0 !== $by_count ? $by_count : strcmp( mb_strtolower( $terms[ $a ]->name ), mb_strtolower( $terms[ $b ]->name ) );
+			}
+		);
+		$rubrics = array();
+		foreach ( array_slice( $count, 0, $limit, true ) as $id => $number ) {
+			$rubrics[] = array(
+				'term'  => $terms[ $id ],
+				'count' => $number,
+			);
 		}
-		arsort( $count );
-		return $terms[ array_key_first( $count ) ];
+		return $rubrics;
 	}
 
 	/**

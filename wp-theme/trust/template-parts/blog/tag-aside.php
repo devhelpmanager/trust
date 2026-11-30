@@ -1,8 +1,9 @@
 <?php
 /**
- * Боковая колонка тега (макет portfolio-blog-404/teg.html): рубрика, в которой больше всего статей
- * с тегом (название-ссылка, число статей рубрики), похожие теги, тёмная карточка «Остался вопрос про
- * …?» с кнопкой на страницу вопросов. Пустые части не выводятся. Подписи — «Настройки сайта →
+ * Боковая колонка тега (макет portfolio-blog-404/teg.html): «Тег в рубриках:» — рубрики, где есть
+ * статьи с тегом (до трёх, ссылки, «N статей с тегом»; правка заказчика — в макете «Рубрика» и одна
+ * рубрика), похожие теги, тёмная карточка «Остался вопрос про …?» с кнопкой в правом нижнем углу
+ * (правка заказчика) на страницу вопросов. Пустые части не выводятся. Подписи — «Настройки сайта →
  * Тексты шаблонов» ({tag} — название тега).
  *
  * Аргументы get_template_part(): term (WP_Term).
@@ -22,7 +23,7 @@ $trust_term = $args['term'] ?? null;
 if ( ! $trust_term instanceof WP_Term ) {
 	return;
 }
-$trust_rubric  = Tag_Page::rubric( $trust_term );
+$trust_rubrics = Tag_Page::rubrics( $trust_term );
 $trust_similar = Tag_Page::similar( $trust_term );
 $trust_ask_url = Block_Texts::page_url( 'ask_page', 'questions' );
 $trust_arrow   = static fn( int $size ): string => Icons::svg(
@@ -34,11 +35,18 @@ $trust_arrow   = static fn( int $size ): string => Icons::svg(
 );
 ?>
 <aside class="tag-side" aria-label="<?php esc_attr_e( 'Ещё по теме', 'trust' ); ?>">
-	<?php if ( $trust_rubric ) : ?>
+	<?php if ( $trust_rubrics ) : ?>
 		<div class="tag-side__card">
-			<span class="tag-side__label"><?php echo esc_html( Template_Texts::get( 'tag_rubric' ) ); ?></span>
-			<a class="tag-side__rubric" href="<?php echo esc_url( get_term_link( $trust_rubric ) ); ?>"><?php echo esc_html( $trust_rubric->name ); ?><?php echo $trust_arrow( 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG темы. ?></a>
-			<span class="tag-side__note"><?php echo esc_html( Article::count( (int) $trust_rubric->count, 'posts' ) ); ?></span>
+			<span class="tag-side__label" id="tag-rubrics-label"><?php echo esc_html( Template_Texts::get( 'tag_rubric' ) ); ?></span>
+			<ul class="tag-side__rubrics" role="list" aria-labelledby="tag-rubrics-label">
+				<?php foreach ( $trust_rubrics as $trust_rubric ) : ?>
+					<li class="tag-side__rubric-item">
+						<a class="tag-side__rubric" href="<?php echo esc_url( get_term_link( $trust_rubric['term'] ) ); ?>"><?php echo esc_html( $trust_rubric['term']->name ); ?><?php echo $trust_arrow( 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG темы. ?></a>
+						<?php /* translators: %s: «3 статьи». */ ?>
+						<span class="tag-side__note"><?php echo esc_html( sprintf( __( '%s с тегом', 'trust' ), Article::count( $trust_rubric['count'], 'posts' ) ) ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 	<?php endif; ?>
 	<?php if ( $trust_similar ) : ?>

@@ -53,7 +53,16 @@ function state( page ) {
 			pager: [ ...document.querySelectorAll( '.tag-main .pager a' ) ].map( ( a ) => new URL( a.href ).pathname + new URL( a.href ).search + new URL( a.href ).hash ),
 			side: side ? {
 				label: side.getAttribute( 'aria-label' ),
-				rubric: side.querySelector( '.tag-side__rubric' ) ? [ text( side.querySelector( '.tag-side__rubric' ) ), new URL( side.querySelector( '.tag-side__rubric' ).href ).pathname, text( side.querySelector( '.tag-side__note' ) ) ] : null,
+				rubrics: [ ...side.querySelectorAll( '.tag-side__rubric-item' ) ].map( ( li ) => [ text( li.querySelector( '.tag-side__rubric' ) ), new URL( li.querySelector( '.tag-side__rubric' ).href ).pathname, text( li.querySelector( '.tag-side__note' ) ) ] ),
+				btn: ( () => {
+					const card = side.querySelector( '.tag-side__ask' );
+					if ( ! card ) {
+						return null;
+					}
+					const r = card.getBoundingClientRect();
+					const b = card.querySelector( '.tag-side__ask-btn' ).getBoundingClientRect();
+					return Math.round( r.right - parseFloat( getComputedStyle( card ).paddingRight ) - b.right );
+				} )(),
 				labels: [ ...side.querySelectorAll( '.tag-side__label' ) ].map( text ),
 				similar: [ ...side.querySelectorAll( '.tag-side__tag' ) ].map( ( a ) => [ text( a ), new URL( a.href ).pathname ] ),
 				ask: side.querySelector( '.tag-side__ask' ) ? [ text( side.querySelector( '.tag-side__ask-title' ) ), text( side.querySelector( '.tag-side__ask-text' ) ), text( side.querySelector( '.tag-side__ask-btn' ) ), side.querySelector( '.tag-side__ask-btn' ).href ] : null,
@@ -104,7 +113,7 @@ async function compare( page, o ) {
 			$audit = get_term_by( 'slug', 'tehnicheskiy-audit', 'category' );
 			echo wp_json_encode( array(
 				'audit' => wp_parse_url( get_term_link( $audit ), PHP_URL_PATH ),
-				'count' => (int) $audit->count,
+				'index' => wp_parse_url( get_term_link( get_term_by( 'slug', 'indeksaciya', 'category' ) ), PHP_URL_PATH ),
 				'ask'   => Trust\\Block_Texts::page_url( 'ask_page', 'questions' ),
 				'read'  => Trust\\Blog::reading_time( get_page_by_path( 'robots-txt-proverka', OBJECT, 'post' ) ),
 			) );
@@ -179,15 +188,16 @@ async function compare( page, o ) {
 			JSON.stringify( [ okStatus, ok.url, ok.pages, badType, noTerm, noPage ] ) );
 
 		// ===== Боковая колонка =====
-		check( 'Сбоку: «Рубрика» — рубрика, где больше всего статей тега («Технический аудит», ссылка, число статей рубрики)',
-			s.side && 'Ещё по теме' === s.side.label && 'Рубрика' === s.side.labels[ 0 ] && JSON.stringify( s.side.rubric ) === JSON.stringify( [ 'Технический аудит', expect.audit, `${ expect.count } статей` ] ),
+		check( 'Правка заказчика: сбоку «Тег в рубриках:» — рубрики, где есть статьи с тегом, сначала та, где их больше (ссылки, «N статей с тегом»)',
+			s.side && 'Ещё по теме' === s.side.label && 'Тег в рубриках:' === s.side.labels[ 0 ] &&
+				JSON.stringify( s.side.rubrics ) === JSON.stringify( [ [ 'Технический аудит', expect.audit, '3 статьи с тегом' ], [ 'Индексация', expect.index, '1 статья с тегом' ] ] ),
 			JSON.stringify( s.side ) );
 		check( '«Похожие теги» — теги, которые стоят вместе с этим (сначала частые), со ссылками; сам тег не повторяется',
 			'Похожие теги' === s.side.labels[ 1 ] && s.side.similar.length >= 5 && '#дубли' === s.side.similar[ 0 ][ 0 ] && s.side.similar[ 0 ][ 1 ].startsWith( '/blog/teg/' ) && ! s.side.similar.some( ( t ) => '#robots.txt' === t[ 0 ] ),
 			JSON.stringify( s.side.similar ) );
-		check( '«Остался вопрос про robots.txt?» — текст и «Задать вопрос» на страницу вопросов',
-			s.side.ask && 'Остался вопрос про robots.txt?' === s.side.ask[ 0 ] && /^Задайте его SEO-специалисту/.test( s.side.ask[ 1 ] ) && 'Задать вопрос' === s.side.ask[ 2 ] && expect.ask === s.side.ask[ 3 ],
-			JSON.stringify( s.side.ask ) );
+		check( '«Остался вопрос про robots.txt?» — текст и «Задать вопрос» на страницу вопросов; кнопка — у правого края карточки (правка заказчика)',
+			s.side.ask && 'Остался вопрос про robots.txt?' === s.side.ask[ 0 ] && /^Задайте его SEO-специалисту/.test( s.side.ask[ 1 ] ) && 'Задать вопрос' === s.side.ask[ 2 ] && expect.ask === s.side.ask[ 3 ] && 0 === s.side.btn,
+			JSON.stringify( [ s.side.ask, s.side.btn ] ) );
 
 		// ===== Микроразметка и индексация =====
 		await page.goto( TAG, { waitUntil: 'networkidle' } );
@@ -201,7 +211,7 @@ async function compare( page, o ) {
 		await page.goto( `${ URL }/blog/teg/google-search-console/`, { waitUntil: 'networkidle' } );
 		const gsc = await state( page );
 		check( 'Тег только со статьями (Google Search Console, 1 статья): без фильтра, «1 статья»; материалов меньше порога — noindex, follow',
-			0 === gsc.filters.length && '1 статья' === gsc.meta && 1 === gsc.cards.length && /noindex/.test( gsc.robots ) && /follow/.test( gsc.robots ) && null !== gsc.side.rubric,
+			0 === gsc.filters.length && '1 статья' === gsc.meta && 1 === gsc.cards.length && /noindex/.test( gsc.robots ) && /follow/.test( gsc.robots ) && 1 === gsc.side.rubrics.length,
 			JSON.stringify( [ gsc.filters, gsc.meta, gsc.cards.length, gsc.robots ] ) );
 
 		// ===== Тексты из настроек =====
@@ -245,8 +255,8 @@ async function compare( page, o ) {
 		await page.goto( `${ URL }/blog/teg/tolko-otvety-5-5/`, { waitUntil: 'networkidle' } );
 		const only = await state( page );
 		check( 'Тег только с ответами: без фильтра, «1 ответ на вопрос», без описания и без «Рубрики» сбоку',
-			0 === only.filters.length && '1 ответ на вопрос' === only.meta && null === only.desc && null === only.side.rubric && 1 === only.cards.length,
-			JSON.stringify( [ only.filters, only.meta, only.desc, only.side.rubric ] ) );
+			0 === only.filters.length && '1 ответ на вопрос' === only.meta && null === only.desc && 0 === only.side.rubrics.length && ! only.side.labels.includes( 'Тег в рубриках:' ) && 1 === only.cards.length,
+			JSON.stringify( [ only.filters, only.meta, only.desc, only.side.rubrics ] ) );
 		setSettings( { blog_per_page: saved.blog_per_page || '' } );
 		wp( 'eval', `foreach ( array( ${ temp.posts.join( ',' ) } ) as $id ) { wp_delete_post( $id, true ); } foreach ( array( ${ temp.terms.join( ',' ) } ) as $t ) { wp_delete_term( $t, 'post_tag' ); }` );
 		temp.posts = [];
@@ -326,6 +336,8 @@ async function compare( page, o ) {
 				}
 				list.append( li );
 			} );
+			// В макете одна рубрика (правка заказчика: все рубрики тега) — при сверке первая.
+			[ ...document.querySelectorAll( '.tag-side__rubric-item' ) ].slice( 1 ).forEach( ( li ) => li.remove() );
 			document.querySelector( '.tag-side__note' ).textContent = m.note;
 			const tags = [ ...document.querySelectorAll( '.tag-side__tags > li' ) ];
 			tags.forEach( ( li, i ) => ( i < m.similar.length ? ( li.firstElementChild.textContent = m.similar[ i ] ) : li.remove() ) );
@@ -339,7 +351,11 @@ async function compare( page, o ) {
 			await compare( page, {
 				name: 'body', width, theme: '.tag-body', mock: 'main > div',
 				before: fixBody,
-				mockBefore: ( p ) => p.addStyleTag( { content: '.dc-tag-main img { visibility: hidden; }' } ),
+				// Правки заказчика: «Тег в рубриках:» вместо «Рубрика», кнопка «Задать вопрос» — справа.
+				mockBefore: async ( p ) => {
+					await p.addStyleTag( { content: '.dc-tag-main img { visibility: hidden; } .dc-tag-side .dc-white { align-self: flex-end !important; }' } );
+					await p.evaluate( () => ( document.querySelector( '.dc-tag-side .dc-side-card > span:first-child' ).textContent = 'Тег в рубриках:' ) );
+				},
 			} );
 		}
 

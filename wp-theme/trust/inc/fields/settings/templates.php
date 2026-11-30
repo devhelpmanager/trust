@@ -90,7 +90,7 @@ return array(
 		$trust_text( 'tag_post_badge', __( 'Плашка статьи', 'trust' ) ),
 		$trust_text( 'tag_answer_badge', __( 'Плашка ответа', 'trust' ) ),
 		$trust_text( 'tag_answered_by', __( 'Перед именем специалиста', 'trust' ) ),
-		$trust_text( 'tag_rubric', __( 'Сбоку: над рубрикой', 'trust' ) ),
+		$trust_text( 'tag_rubric', __( 'Сбоку: над рубриками тега', 'trust' ) ),
 		$trust_text( 'tag_similar', __( 'Сбоку: над похожими тегами', 'trust' ) ),
 		$trust_text( 'tag_ask_title', __( 'Сбоку: заголовок «Остался вопрос»', 'trust' ), __( '{tag} — название тега.', 'trust' ) ),
 		array_merge(

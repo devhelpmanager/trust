@@ -52,7 +52,7 @@ final class Template_Texts {
 			'tag_post_badge'     => __( 'Статья', 'trust' ),
 			'tag_answer_badge'   => __( 'Ответ SEO-специалиста', 'trust' ),
 			'tag_answered_by'    => __( 'Отвечает', 'trust' ),
-			'tag_rubric'         => __( 'Рубрика', 'trust' ),
+			'tag_rubric'         => __( 'Тег в рубриках:', 'trust' ), // Правка заказчика (в макете «Рубрика»).
 			'tag_similar'        => __( 'Похожие теги', 'trust' ),
 			'tag_ask_title'      => __( 'Остался вопрос про {tag}?', 'trust' ),
 			'tag_ask_text'       => __( 'Задайте его SEO-специалисту — ответим бесплатно и опубликуем ответ на сайте.', 'trust' ),

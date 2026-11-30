@@ -337,6 +337,26 @@
 	text-transform: uppercase;
 }
 
+.tag-side__rubrics {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tag-side__rubric-item {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.tag-side__rubric-item + .tag-side__rubric-item {
+	padding-top: 12px;
+	border-top: 1px solid var(--c-divider);
+}
+
 .tag-side__rubric {
 	display: flex;
 	align-items: center;
@@ -429,9 +449,10 @@
 	color: #D4D2F0;
 }
 
+/* Правка заказчика: кнопка — в правом нижнем углу карточки (в макете слева) */
 .tag-side__ask-btn {
 	display: inline-flex;
-	align-self: flex-start;
+	align-self: flex-end;
 	align-items: center;
 	gap: 8px;
 	box-sizing: border-box;
