@@ -325,6 +325,30 @@ async function compare( page, o ) {
 		await page.setViewportSize( { width: 1280, height: 900 } );
 		await page.goto( `${ URL }/?p=${ smallQ }`, { waitUntil: 'networkidle' } );
 		const sizes = await page.evaluate( () => [ ...document.querySelectorAll( '.answer-text img' ) ].map( ( i ) => Math.round( i.getBoundingClientRect().width ) ).concat( Math.round( document.querySelector( '.answer-text .b-image__frame' ).getBoundingClientRect().width ) ) );
+		// Правка заказчика: и «Картинка», и «Изображение» в тексте ответа открываются на весь экран
+		// (мышью и с клавиатуры), окно закрывается Esc.
+		const zoom = [];
+		for ( const [ sel, key ] of [ [ '.answer-text .b-image img', false ], [ '.answer-text .wp-block-image img', false ], [ '.answer-text .wp-block-image img', true ] ] ) {
+			if ( key ) {
+				await page.focus( sel );
+				await page.keyboard.press( 'Enter' );
+			} else {
+				await page.click( sel );
+			}
+			await page.waitForTimeout( 200 );
+			zoom.push( await page.evaluate( ( s ) => {
+				const d = document.querySelector( 'dialog.lightbox' );
+				const im = document.querySelector( s );
+				return [ !! ( d && d.open ), d ? d.querySelector( '.lightbox__img' ).getAttribute( 'src' ).split( '/' ).pop() : '', im.closest( 'a' ) ? 'link' : [ im.classList.contains( 'is-zoomable' ), im.getAttribute( 'role' ), getComputedStyle( im ).cursor ].join( ' ' ) ];
+			}, sel ) );
+			await page.keyboard.press( 'Escape' );
+			await page.waitForTimeout( 150 );
+			zoom[ zoom.length - 1 ].push( await page.evaluate( () => ! document.querySelector( 'dialog.lightbox' ).open ) );
+		}
+		const file = imgUrl.split( '/' ).pop();
+		check( 'Клик по картинке в тексте ответа открывает её на весь экран: блок «Картинка» и блок «Изображение» (мышью и Enter), Esc закрывает',
+			zoom.every( ( z ) => z[ 0 ] && z[ 1 ] === file && z[ 3 ] ) && 'link' === zoom[ 0 ][ 2 ] && 'true button zoom-in' === zoom[ 1 ][ 2 ],
+			JSON.stringify( zoom ) );
 		await page.goto( `${ URL }/?p=${ smallPost }`, { waitUntil: 'networkidle' } );
 		const postSize = await page.evaluate( () => Math.round( document.querySelector( '.post-text .wp-block-image img' ).getBoundingClientRect().width ) );
 		await page.goto( ANSWER, { waitUntil: 'networkidle' } );

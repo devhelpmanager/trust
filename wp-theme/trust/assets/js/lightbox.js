@@ -1,8 +1,9 @@
 /**
  * Просмотр картинок на весь экран (правка заказчика): блок «Картинка» (ссылка
  * a[data-trust-lightbox] на оригинал), скан письма в «Отзывах клиентов» и картинки в тексте
- * без ссылки — «Блок с текстом» (.prose img) и статья блога (.post-text img: обложка и картинки
- * текста; обложка видео не открывается — у неё своя кнопка).
+ * без ссылки — «Блок с текстом» (.prose img), статья блога (.post-text img: обложка и картинки
+ * текста; обложка видео не открывается — у неё своя кнопка) и текст ответа на вопрос
+ * (.answer-text img: блок «Изображение»).
  *
  * Окно — <dialog> поверх страницы: картинка целиком по размеру экрана, подпись, кнопка
  * «Закрыть». Закрывается кнопкой, Esc, нажатием мимо картинки; фокус возвращается на
@@ -140,9 +141,9 @@
 		open( mobile ? link.dataset.fullMobile : link.href, picture ? picture.alt : '', link );
 	} );
 
-	// Картинки в тексте (блок «Блок с текстом», текст статей) без своей ссылки.
+	// Картинки в тексте (блок «Блок с текстом», текст статей и ответов) без своей ссылки.
 	function initProse() {
-		document.querySelectorAll( '.prose img, .post-text img' ).forEach( ( image ) => {
+		document.querySelectorAll( '.prose img, .post-text img, .answer-text img' ).forEach( ( image ) => {
 			if ( image.closest( 'a, button, [data-trust-lightbox], .b-video, .b-quote' ) || image.classList.contains( 'is-zoomable' ) ) {
 				return;
 			}
