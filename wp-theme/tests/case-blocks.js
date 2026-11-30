@@ -252,16 +252,16 @@ async function compare( page, name, width, theme, mock ) {
 			await page.goto( CASE, { waitUntil: 'domcontentloaded' } );
 			layout[ width ] = await page.evaluate( () => {
 				const cols = ( sel ) => new Set( [ ...document.querySelectorAll( sel ) ].map( ( e ) => Math.round( e.getBoundingClientRect().left ) ) ).size;
-				return [ Math.round( document.querySelector( '.page-default__content' ).getBoundingClientRect().width ), cols( '.b-case-obstacles__card' ), cols( '.b-case-team__card' ) ];
+				return [ Math.round( document.querySelector( '.case-main' ).getBoundingClientRect().width ), cols( '.b-case-obstacles__card' ), cols( '.b-case-team__card' ) ];
 			} );
 		}
 		const narrow = await page.evaluate( async () => {
-			document.querySelector( '.page-default__content' ).style.maxWidth = '600px';
+			document.querySelector( '.case-main' ).style.maxWidth = '600px';
 			await new Promise( ( r ) => requestAnimationFrame( r ) );
 			return new Set( [ ...document.querySelectorAll( '.b-case-team__card' ) ].map( ( e ) => Math.round( e.getBoundingClientRect().left ) ) ).size;
 		} );
-		check( 'Разделы — на всю ширину страницы до карточки «О проекте» (решение заказчика; 1280: 1184 px); аудит 2 → 1 колонка (уже 520 px), команда 3 в ряд, в блоке уже 640 px — в колонку',
-			1184 === layout[ 1280 ][ 0 ] && JSON.stringify( [ layout[ 1280 ].slice( 1 ), layout[ 1100 ].slice( 1 ), layout[ 768 ].slice( 1 ), layout[ 390 ].slice( 1 ) ] ) === JSON.stringify( [ [ 2, 3 ], [ 2, 3 ], [ 2, 3 ], [ 1, 1 ] ] ) && 1 === narrow, JSON.stringify( [ layout, narrow ] ) );
+		check( 'Разделы — в колонке слева от карточки «О проекте» (шаг 5.8; 1280: 788 px); аудит 2 → 1 колонка (уже 520 px), команда 3 в ряд, в колонке уже 640 px (1100: 616 px) — в столбик',
+			788 === layout[ 1280 ][ 0 ] && 616 === layout[ 1100 ][ 0 ] && JSON.stringify( [ layout[ 1280 ].slice( 1 ), layout[ 1100 ].slice( 1 ), layout[ 768 ].slice( 1 ), layout[ 390 ].slice( 1 ) ] ) === JSON.stringify( [ [ 2, 3 ], [ 2, 1 ], [ 2, 3 ], [ 1, 1 ] ] ) && 1 === narrow, JSON.stringify( [ layout, narrow ] ) );
 		const wide = [];
 		let scroll = null;
 		for ( const width of [ 1440, 1024, 768, 390, 320, 280 ] ) {
@@ -356,7 +356,7 @@ async function compare( page, name, width, theme, mock ) {
 		await page.goto( CASE, { waitUntil: 'networkidle' } );
 		await page.addScriptTag( { path: require.resolve( 'axe-core' ) } );
 		const axe = await page.evaluate( async () => {
-			const r = await window.axe.run( '.page-default__content', { resultTypes: [ 'violations' ] } );
+			const r = await window.axe.run( '.case-main', { resultTypes: [ 'violations' ] } );
 			return r.violations.filter( ( x ) => [ 'critical', 'serious' ].includes( x.impact ) ).map( ( x ) => `${ x.id } (${ x.nodes.length })` );
 		} );
 		check( 'axe: нет нарушений critical/serious в разделах кейса', 0 === axe.length, axe.join( ', ' ) );
