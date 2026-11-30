@@ -219,19 +219,13 @@
 /* Слева — содержание и «Нравится», закреплены под шапкой */
 .post-side {
 	position: sticky;
-	top: calc(var(--sticky-top) + 24px);
+	/* Под шапкой; когда она выезжает целиком — опускается под неё (--sticky-offset, main.css) */
+	top: calc(var(--sticky-offset) + 24px);
 	display: flex;
 	flex: 0 0 280px;
 	flex-direction: column;
 	gap: 12px;
 	transition: top 0.25s ease;
-}
-
-/* От 1180 px шапка при прокрутке вверх выезжает целиком — содержание опускается под неё */
-@media (min-width: 1180px) {
-	html.js body:has(.site-header:not(.is-compact)) .post-side {
-		top: calc(var(--admin-bar-h) + var(--header-top-h) + var(--header-nav-h) + 24px);
-	}
 }
 
 .post-toc {
@@ -701,10 +695,19 @@
 	margin: 0 0 18px;
 }
 
-/* Рамка — тенью: border увеличил бы высоту картинки */
+.post-text .wp-block-image.aligncenter img {
+	margin-inline: auto;
+}
+
+.post-text .wp-block-image.alignright img {
+	margin-left: auto;
+}
+
+/* Рамка — тенью: border увеличил бы высоту картинки. Ширина — своя (маленькая картинка не
+   растягивается, правка заказчика), не больше колонки текста */
 .post-text .wp-block-image img {
 	display: block;
-	width: 100%;
+	max-width: 100%;
 	height: auto;
 	border-radius: 18px;
 	box-shadow: 0 0 0 1px var(--c-border);

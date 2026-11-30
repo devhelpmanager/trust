@@ -190,7 +190,7 @@ async function compare( page, o ) {
 			icon: !! el.querySelector( '.b-notice__icon[aria-hidden="true"] svg' ),
 		} ) );
 		check( '«Оповещение» на «Вопросы SEO»: под первым экраном, заголовок — строка, не H2 (правка заказчика; название секции), текст по умолчанию ({brand} — бренд из настроек)',
-			notice.afterHero && notice.labelled && 0 === notice.headings && 'P' === notice.tag && 'Ответ — личное мнение автора, а не аудит сайта' === notice.h2 && notice.text.startsWith( 'Ответ отражает личное мнение автора — SEO-специалиста [Бренд].' ) && notice.icon, JSON.stringify( notice ) );
+			notice.afterHero && notice.labelled && 0 === notice.headings && 'P' === notice.tag && 'Ответ — личное мнение автора, а не аудит сайта' === notice.h2 && notice.text.startsWith( 'Ответ — это не полноценный аудит сайта, это взгляд на ситуацию в вакууме' ) && notice.icon, JSON.stringify( notice ) );
 		check( '«Оповещение»: «Нужна полная проверка сайта? Закажите технический аудит» → /seo/audit/ (ссылка из настроек)',
 			'Нужна полная проверка сайта? Закажите технический аудит' === notice.more && '/seo/audit/' === notice.href, JSON.stringify( notice ) );
 		const inlineId = createPost( 'post', 'Notice', block( 'notice', "array( 'title' => 'Важно', 'text' => 'Текст в статье', 'show_link' => 0 )" ) );

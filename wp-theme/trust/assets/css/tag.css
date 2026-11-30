@@ -311,7 +311,8 @@
 /* Боковая колонка: на компьютере едет вместе со страницей */
 .tag-side {
 	position: sticky;
-	top: calc(var(--sticky-top, 0px) + 24px);
+	top: calc(var(--sticky-offset, 0px) + 24px);
+	transition: top 0.25s ease;
 	display: flex;
 	flex: 1 1 300px;
 	flex-direction: column;

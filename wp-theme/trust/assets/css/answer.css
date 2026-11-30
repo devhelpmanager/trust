@@ -16,6 +16,38 @@
 	margin: 0 auto;
 }
 
+/* Правка заказчика: крошки — в одну строку, длинный вопрос не переносится и не обрезается, а
+   прокручивается вбок; сначала видно начало («Главная / SEO / …») */
+.answer-crumbs .breadcrumbs__list {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.answer-crumbs .breadcrumbs__list::-webkit-scrollbar {
+	display: none;
+}
+
+.answer-crumbs .breadcrumbs__list > li {
+	flex: none;
+	white-space: nowrap;
+}
+
+.answer-crumbs .breadcrumbs__item--current {
+	max-width: none;
+	overflow: visible;
+}
+
+/* На телефоне строка прокручивается до края экрана */
+@media (max-width: 640px) {
+	.answer-crumbs .breadcrumbs__list {
+		margin: 0 calc(-1 * var(--gutter));
+		padding: 0 var(--gutter);
+		scroll-padding-inline: var(--gutter);
+	}
+}
+
 /* ===== Карточка вопроса ===== */
 
 .q-hero {
@@ -290,6 +322,38 @@ a.answer__name:hover {
 	flex: none;
 }
 
+/* Теги ответа — отдельной строкой под автором (правка заказчика) */
+.answer__tags {
+	display: flex;
+	flex: 1 1 100%;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 2px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.answer__tag {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 0 14px;
+	border-radius: var(--r-pill);
+	background: var(--c-lavender-2);
+	color: var(--c-violet-dark);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: normal;
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.answer__tag:hover {
+	background: var(--c-lavender-3);
+	color: var(--c-violet-deep);
+}
+
 /* Текст ответа */
 .answer-text {
 	display: flex;
@@ -404,12 +468,28 @@ a.answer__name:hover {
 	margin: 8px 0;
 }
 
+/* Ширина — своя (маленькая картинка не растягивается, правка заказчика), не больше колонки */
 .answer-text .wp-block-image img {
 	display: block;
-	width: 100%;
+	max-width: 100%;
 	height: auto;
 	border-radius: 18px;
 	box-shadow: 0 0 0 1px var(--c-border);
+}
+
+.answer-text .wp-block-image.aligncenter img {
+	margin-inline: auto;
+}
+
+.answer-text .wp-block-image.alignright img {
+	margin-left: auto;
+}
+
+.answer-text .wp-block-image figcaption {
+	margin: 12px 0 0;
+	color: var(--c-muted);
+	font-size: 14px;
+	line-height: 1.5;
 }
 
 .answer-text .b-how {
@@ -436,9 +516,11 @@ a.answer__name:hover {
 }
 
 @media (min-width: 1024px) {
+	/* Под шапкой; когда она выезжает целиком — опускается под неё (--sticky-offset, main.css) */
 	.answer-aside {
 		position: sticky;
-		top: calc(var(--sticky-top, 0px) + 24px);
+		top: calc(var(--sticky-offset, 0px) + 24px);
+		transition: top 0.25s ease;
 	}
 }
 

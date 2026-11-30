@@ -212,7 +212,11 @@ function comparePng( a, b, diffPath ) {
  */
 // Тексты, согласованные с заказчиком: [ было, стало, только в этих макетах (необязательно) ].
 // Все цены сайта — в долларах (решение заказчика): в макетах услуг, блоков и портфолио ₽ → $.
+const NOTICE_TEXT = 'Ответ — это не полноценный аудит сайта, это взгляд на ситуацию в вакууме с теми данными, которые вы описали. SEO-специалист при написании ответа может не учесть ряд критически важных факторов, которые в значительной мере могут изменить суть ответа, он не видит полную картину, а вы по незнанию могли не указать эти детали. Воспринимайте ответ не как инструкцию к исполнению, а как совет специалиста.';
 const MOCKUP_TEXTS = [
+	// Оповещение «Ответ — личное мнение автора…» — новый текст (правка заказчика к шагу 5.7).
+	[ 'Ответ отражает личное мнение автора — SEO-специалиста [Бренд]. Его задача не провести аудит вашего сайта, а рассказать, как автор поступил бы сам, решая вашу задачу.', NOTICE_TEXT, [ 'seo-vopros/vopros-seo.html' ] ],
+	[ 'Его задача не провести аудит вашего сайта, а рассказать, как автор поступил бы сам, решая вашу задачу.', NOTICE_TEXT, [ 'seo-vopros/otvet.html' ] ],
 	[ 'Сопровождение сайтов', 'Поддержка сайтов' ],
 	[ '₽', '$', [ 'seo-bloki/', 'seo-stranitsa/', 'portfolio-blog-404/', 'o-nas/' ] ],
 	// Демо-телефон и WhatsApp — с кодом +1 (правка заказчика).
@@ -600,6 +604,11 @@ const MOCKUP_CSS = {
 			.dc-author-side + div > div:has(> ul) { order: 7; }
 			.dc-author-side + div > dl { order: 8; }
 			.dc-author-social ul { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+			/* Фото, должность и цифры — по центру */
+			.dc-author-side .dc-author-photo { margin-inline: auto !important; }
+			#author-name + p { align-self: center !important; text-align: center; }
+			.dc-author-side + div > dl { justify-content: center !important; }
+			.dc-author-side + div > dl > div { align-items: center; text-align: center; }
 		}
 	`,
 	'portfolio-blog-404/teg.html': `

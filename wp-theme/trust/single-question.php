@@ -5,7 +5,7 @@
  * Крошки; тёмная карточка вопроса: плашки «Вопрос» и темы, H1 (заголовок вопроса), полный текст
  * вопроса, кто спросил и когда (от 1280 px справа — рисунок). Ниже ответ специалиста: «Ответ
  * специалиста», фото или инициалы, имя (ссылка на страницу сотрудника), должность и стаж, дата
- * ответа, текст из редактора (H3, списки, «Картинка» с мобильной версией, «Как бы поступил я»),
+ * ответа, теги ответа (правка заказчика), текст из редактора (H3, списки, «Картинка» с мобильной версией, «Как бы поступил я»),
  * оповещение «Ответ — личное мнение автора…» (если в тексте нет своего); сбоку — «Статьи по теме из
  * блога». «Другие ответы» (3 последних) с кнопкой «Все вопросы и ответы», блок «Хотите бесплатно
  * задать вопрос SEO-специалисту?» (тексты — «Блоки по умолчанию»). Данные — Trust\Answer_Page,
@@ -33,6 +33,8 @@ if ( ! $trust_post instanceof WP_Post ) {
 $trust_id       = $trust_post->ID;
 $trust_topics   = get_the_terms( $trust_id, 'question_topic' );
 $trust_topics   = is_array( $trust_topics ) ? $trust_topics : array();
+$trust_tags     = get_the_terms( $trust_id, 'post_tag' );
+$trust_tags     = is_array( $trust_tags ) ? $trust_tags : array();
 $trust_question = Answer_Page::question( $trust_id );
 $trust_asker    = trim( (string) get_post_meta( $trust_id, 'trust_asker', true ) );
 $trust_asked    = Answer_Page::asked( $trust_id );
@@ -146,6 +148,16 @@ get_header();
 					?>
 					<time datetime="<?php echo esc_attr( $trust_answered ); ?>"><?php echo esc_html( Answers_List::date_text( $trust_answered ) ); ?></time>
 				</span>
+				<?php
+				// Правка заказчика: теги ответа — сразу после автора, перед текстом (ссылки на страницы тегов).
+				if ( $trust_tags ) :
+					?>
+					<ul class="answer__tags" aria-label="<?php esc_attr_e( 'Теги ответа', 'trust' ); ?>">
+						<?php foreach ( $trust_tags as $trust_tag ) : ?>
+							<li><a class="answer__tag" href="<?php echo esc_url( get_term_link( $trust_tag ) ); ?>"><?php echo esc_html( $trust_tag->name ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
 			</div>
 			<div class="answer-text">
 				<?php

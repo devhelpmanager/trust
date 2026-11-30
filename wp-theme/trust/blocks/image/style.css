@@ -21,7 +21,12 @@
 	max-width: var(--text-block);
 }
 
+/* Рамка — по размеру картинки: маленькая картинка не растягивается на всю ширину (правка
+   заказчика), большая уменьшается до ширины блока */
 .b-image__frame {
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
 	overflow: hidden;
 	border: 1px solid var(--c-border);
 	border-radius: var(--r-card-lg);
@@ -68,9 +73,10 @@
 	}
 }
 
+/* Ширина — из атрибута width (размер файла), не больше рамки */
 .b-image__img {
 	display: block;
-	width: 100%;
+	max-width: 100%;
 	height: auto;
 }
 

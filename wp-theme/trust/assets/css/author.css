@@ -2,7 +2,8 @@
  * Страница сотрудника и автора (single-team.php, author.php; макет seo-blog/avtor.html): белый
  * первый экран — слева фото и соцсети, справа плашка, имя, должность, «Об авторе», «Пишет о»,
  * цифры (от 641 px — всегда в две колонки); на телефоне — одной колонкой: имя, плашка, фото,
- * должность, соцсети 2 × 2, текст, темы, цифры (правки заказчика). Ниже лавандовый список «Статьи
+ * должность, соцсети 2 × 2, текст, темы, цифры; фото, должность и цифры — по центру (правки
+ * заказчика). Ниже лавандовый список «Статьи
  * автора» (секция, карточки и пагинация — как «Все статьи» в blog.css).
  */
 
@@ -285,13 +286,17 @@ a.author-topic:hover {
 		margin-top: -10px;
 	}
 
+	/* Фото и должность под ним — по центру (правка заказчика) */
 	.author-side__photo {
 		order: 3;
 		max-width: 420px;
+		margin-inline: auto;
 	}
 
 	.author-main__role {
 		order: 4;
+		align-self: center;
+		text-align: center;
 	}
 
 	.author-side__social {
@@ -306,8 +311,15 @@ a.author-topic:hover {
 		order: 7;
 	}
 
+	/* «12 статей в блоге» и «10 лет в SEO» — по центру (правка заказчика) */
 	.author-stats {
 		order: 8;
+		justify-content: center;
+	}
+
+	.author-stats__item {
+		align-items: center;
+		text-align: center;
 	}
 
 	.author-socials {

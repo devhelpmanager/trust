@@ -115,6 +115,21 @@
 	}
 }
 
+/*
+ * Нижний край шапки сейчас — для колонок и содержания, которые «едут» со страницей под шапкой.
+ * От 1180 px при прокрутке вверх шапка выезжает целиком (не только полоса меню) — они
+ * опускаются под неё (правка заказчика: иначе шапка закрывала верх колонки).
+ */
+:root {
+	--sticky-offset: var(--sticky-top);
+}
+
+@media (min-width: 1180px) {
+	html.js:has(.site-header:not(.is-compact)) {
+		--sticky-offset: calc(var(--admin-bar-h) + var(--header-top-h) + var(--header-nav-h));
+	}
+}
+
 @media (max-width: 600px) {
 	:root {
 		--admin-bar-h: 0px;

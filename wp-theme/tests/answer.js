@@ -59,6 +59,11 @@ function state( page ) {
 			question: [ ...document.querySelectorAll( '.q-hero__question p' ) ].map( text ),
 			asker: [ text( document.querySelector( '.q-hero__avatar' ) ), text( document.querySelector( '.q-hero__name' ) ), text( document.querySelector( '.q-hero__date' ) ), document.querySelector( '.q-hero__date time' )?.getAttribute( 'datetime' ) ],
 			label: [ document.querySelector( '.answer__label' )?.tagName, text( document.querySelector( '.answer__label' ) ) ],
+			tags: [ ...document.querySelectorAll( '.answer__tags .answer__tag' ) ].map( ( a ) => [ text( a ), path( a ) ] ),
+			tagsPlace: ( () => {
+				const tags = document.querySelector( '.answer__tags' );
+				return tags ? [ tags.parentElement.className, tags.previousElementSibling && tags.previousElementSibling.className, tags.parentElement.nextElementSibling.className, tags.getAttribute( 'aria-label' ) ] : null;
+			} )(),
 			expert: [ text( document.querySelector( '.answer__name' ) ), path( document.querySelector( 'a.answer__name' ) ), text( document.querySelector( '.answer__role' ) ), text( document.querySelector( '.answer__date' ) ), document.querySelector( '.answer__date time' )?.getAttribute( 'datetime' ), document.querySelector( '.answer__avatar' )?.tagName ],
 			headings: body ? [ ...body.querySelectorAll( ':scope > h2, :scope > h3, .b-how__title' ) ].map( ( h ) => h.tagName + ':' + text( h ) ) : [],
 			image: body && body.querySelector( '.b-image' ) ? {
@@ -135,6 +140,7 @@ async function compare( page, o ) {
 				'blog'    => wp_parse_url( get_permalink( get_option( 'page_for_posts' ) ), PHP_URL_PATH ),
 				'list'    => wp_parse_url( Trust\\Page_Types::url( 'questions' ), PHP_URL_PATH ),
 				'sent'    => (string) get_post_meta( $q->ID, 'trust_answer_sent_at', true ),
+				'tags'    => array_map( static fn( $t ) => array( $t->name, wp_parse_url( get_term_link( $t ), PHP_URL_PATH ) ), get_the_terms( $q->ID, 'post_tag' ) ),
 			) );
 		` );
 
@@ -155,6 +161,10 @@ async function compare( page, o ) {
 			JSON.stringify( s.label ) === JSON.stringify( [ 'H2', 'Ответ специалиста' ] ) &&
 				JSON.stringify( s.expert ) === JSON.stringify( [ '[Имя Фамилия]', '/komanda/seo-senior/', `Старший SEO-специалист · ${ expect.years }`, 'ответ от 6 ноября 2026', '2026-11-06', 'IMG' ] ),
 			JSON.stringify( s.expert ) );
+		check( 'Правка заказчика: теги ответа (ссылки на страницы тегов) — сразу после автора и даты, перед текстом ответа',
+			4 === s.tags.length && JSON.stringify( s.tags ) === JSON.stringify( expect.tags ) &&
+				JSON.stringify( s.tagsPlace ) === JSON.stringify( [ 'answer__head', 'answer__date', 'answer-text', 'Теги ответа' ] ),
+			JSON.stringify( [ s.tags, s.tagsPlace ] ) );
 		check( 'Текст ответа: разделы H3 и итог «Как бы поступил я» (H3) — как в макете',
 			JSON.stringify( s.headings ) === JSON.stringify( [ 'H3:1. Посмотрите, что Яндекс знает о новых страницах', 'H3:2. Если страниц нет даже среди исключённых', 'H3:3. Если страницы исключены — действуйте по причине', 'H3:Как бы поступил я' ] ),
 			JSON.stringify( s.headings ) );
@@ -164,8 +174,8 @@ async function compare( page, o ) {
 		check( 'Ссылки из ответа ведут на статьи блога',
 			JSON.stringify( s.links ) === JSON.stringify( [ [ '«Robots.txt: как проверить файл и не закрыть сайт от поиска»', expect.related[ 0 ] ], [ '«Почему страницы выпадают из индекса и как это исправить»', expect.related[ 1 ] ] ] ),
 			JSON.stringify( s.links ) );
-		check( 'После ответа — оповещение «Ответ — личное мнение автора, а не аудит сайта» (тексты «Блоков по умолчанию», без ссылки)',
-			1 === s.notices.length && 'Ответ — личное мнение автора, а не аудит сайта' === s.notices[ 0 ][ 0 ] && /Его задача не провести аудит/.test( s.notices[ 0 ][ 1 ] ) && ! s.notices[ 0 ][ 2 ] && 'answer__main' === s.notices[ 0 ][ 3 ],
+		check( 'После ответа — оповещение «Ответ — личное мнение автора, а не аудит сайта» (тексты «Блоков по умолчанию», без ссылки; текст — правка заказчика)',
+			1 === s.notices.length && 'Ответ — личное мнение автора, а не аудит сайта' === s.notices[ 0 ][ 0 ] && /^Ответ — это не полноценный аудит сайта, это взгляд на ситуацию в вакууме/.test( s.notices[ 0 ][ 1 ] ) && /как совет специалиста\.$/.test( s.notices[ 0 ][ 1 ] ) && ! s.notices[ 0 ][ 2 ] && 'answer__main' === s.notices[ 0 ][ 3 ],
 			JSON.stringify( s.notices ) );
 
 		// ===== Статьи по теме, другие ответы, «Задать вопрос» =====
@@ -286,6 +296,67 @@ async function compare( page, o ) {
 		wp( 'eval', `foreach ( array( ${ temp.join( ',' ) } ) as $id ) { wp_delete_post( $id, true ); }` );
 		temp.length = 0;
 
+		// ===== Правки заказчика: колонка под шапкой, картинки без растяжения, крошки в строку =====
+		await page.setViewportSize( { width: 1280, height: 900 } );
+		await page.goto( ANSWER, { waitUntil: 'networkidle' } );
+		const stick = async ( y ) => {
+			await page.evaluate( ( to ) => window.scrollTo( 0, to ), y );
+			await page.waitForTimeout( 700 );
+			return page.evaluate( () => [ Math.round( document.querySelector( '.answer-aside' ).getBoundingClientRect().top ), Math.round( document.querySelector( '.site-header' ).getBoundingClientRect().bottom ), document.querySelector( '.site-header' ).classList.contains( 'is-compact' ) ] );
+		};
+		await stick( 1200 );
+		const down = await stick( 1500 );
+		const up = await stick( 1300 );
+		check( 'Колонка «Статьи по теме» под шапкой: прокрутка вниз — под полосой меню, вверх (шапка целиком) — опускается под шапку, не закрыта',
+			down[ 2 ] && down[ 0 ] - down[ 1 ] === 24 && ! up[ 2 ] && up[ 0 ] - up[ 1 ] === 24,
+			JSON.stringify( [ down, up ] ) );
+
+		const small = path.join( OUT, 'answer-small.jpg' );
+		await page.setViewportSize( { width: 300, height: 200 } );
+		await page.setContent( '<body style="margin:0;background:linear-gradient(90deg,#6D28D9,#F3EEFF)"></body>' );
+		await page.screenshot( { path: small, type: 'jpeg' } );
+		const img = Number( wp( 'media', 'import', small, '--porcelain' ) );
+		const imgUrl = wp( 'eval', `echo wp_get_attachment_url( ${ img } );` );
+		const coreImage = `<!-- wp:image {"id":${ img },"sizeSlug":"full"} --><figure class="wp-block-image size-full"><img src="${ imgUrl }" alt="Маленькая картинка" class="wp-image-${ img }"/></figure><!-- /wp:image -->`;
+		const smallQ = makeQuestion( { status: 'publish', email: '', content: '' } );
+		temp.push( smallQ );
+		wp( 'eval', `wp_update_post( array( 'ID' => ${ smallQ }, 'post_content' => wp_slash( Trust\\Blocks::serialize( 'image', array( 'image' => ${ img }, 'number' => '0', 'alt' => 'Маленькая картинка' ) ) . "\n\n" . '${ coreImage }' ) ) );` );
+		const smallPost = Number( wp( 'eval', `echo wp_insert_post( wp_slash( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => '${ MARK } статья с картинкой', 'post_content' => '${ coreImage }' ) ) );` ) );
+		await page.setViewportSize( { width: 1280, height: 900 } );
+		await page.goto( `${ URL }/?p=${ smallQ }`, { waitUntil: 'networkidle' } );
+		const sizes = await page.evaluate( () => [ ...document.querySelectorAll( '.answer-text img' ) ].map( ( i ) => Math.round( i.getBoundingClientRect().width ) ).concat( Math.round( document.querySelector( '.answer-text .b-image__frame' ).getBoundingClientRect().width ) ) );
+		await page.goto( `${ URL }/?p=${ smallPost }`, { waitUntil: 'networkidle' } );
+		const postSize = await page.evaluate( () => Math.round( document.querySelector( '.post-text .wp-block-image img' ).getBoundingClientRect().width ) );
+		await page.goto( ANSWER, { waitUntil: 'networkidle' } );
+		const bigSize = await page.evaluate( () => [ Math.round( document.querySelector( '.answer-text .b-image img' ).getBoundingClientRect().width ), Math.round( document.querySelector( '.answer-text' ).getBoundingClientRect().width ) ] );
+		wp( 'eval', `wp_delete_post( ${ smallPost }, true ); wp_delete_attachment( ${ img }, true );` );
+		check( 'Маленькая картинка (300 px) не растягивается: «Картинка» (рамка по картинке) и «Изображение» в ответе и в статье — своего размера; большая — по ширине колонки',
+			JSON.stringify( sizes ) === JSON.stringify( [ 300, 300, 302 ] ) && 300 === postSize && bigSize[ 0 ] === bigSize[ 1 ] - 2,
+			JSON.stringify( [ sizes, postSize, bigSize ] ) );
+
+		await page.setViewportSize( { width: 390, height: 900 } );
+		await page.goto( ANSWER, { waitUntil: 'networkidle' } );
+		const crumbs = await page.evaluate( () => {
+			const list = document.querySelector( '.answer-crumbs .breadcrumbs__list' );
+			const items = [ ...list.children ];
+			const current = list.querySelector( '.breadcrumbs__item--current' );
+			const box = list.getBoundingClientRect();
+			return {
+				lines: new Set( items.map( ( li ) => {
+					const r = li.getBoundingClientRect();
+					return Math.round( ( r.top + r.bottom ) / 2 );
+				} ) ).size,
+				scroll: list.scrollWidth > list.clientWidth,
+				start: list.scrollLeft,
+				home: list.querySelector( 'a' ).getBoundingClientRect().left >= box.left,
+				full: current.scrollWidth <= current.clientWidth + 1,
+				edges: [ Math.round( box.left ), Math.round( box.right ) ],
+			};
+		} );
+		check( 'Правка заказчика: крошки ответа на телефоне — одна строка, вопрос целиком, строка прокручивается вбок до края экрана, сначала видно «Главная»',
+			1 === crumbs.lines && crumbs.scroll && 0 === crumbs.start && crumbs.home && crumbs.full && 0 === crumbs.edges[ 0 ] && 390 === crumbs.edges[ 1 ],
+			JSON.stringify( crumbs ) );
+
 		// ===== Раскладка =====
 		const layout = {};
 		for ( const width of [ 1280, 768, 390 ] ) {
@@ -315,13 +386,14 @@ async function compare( page, o ) {
 			JSON.stringify( layout[ 390 ] ) );
 
 		// ===== Сверка с макетом =====
-		// Фото специалиста в демо (в макете инициалы), должность и стаж — из демо, оповещение — тексты
-		// «Блоков по умолчанию»: при сверке — как в макете. «Читать ответ» в карточках — по месту
+		// Фото специалиста в демо (в макете инициалы), должность и стаж — из демо: при сверке — как в
+		// макете; новый текст оповещения (правка заказчика) подставлен в макет. «Читать ответ» в карточках — по месту
 		// (правка заказчика к 4.18) — при сверке подписи скрыты в обоих. Колонка «Статьи по теме»
 		// при сверке не едет.
 		const fixAnswer = ( p ) => p.evaluate( () => {
 			const style = document.createElement( 'style' );
-			style.textContent = '.answer-aside { position: static !important; }';
+			// Теги ответа — правка заказчика, в макете их нет: при сверке скрыты.
+			style.textContent = '.answer-aside { position: static !important; } .answer__tags { display: none !important; }';
 			document.head.append( style );
 			const photo = document.querySelector( '.answer__avatar' );
 			if ( 'IMG' === photo.tagName ) {
@@ -331,7 +403,6 @@ async function compare( page, o ) {
 				photo.replaceWith( span );
 			}
 			document.querySelector( '.answer__role' ).textContent = '[Должность] · опыт в SEO — [N] лет';
-			document.querySelector( '.answer__main > .b-notice .b-notice__text' ).textContent = 'Его задача не провести аудит вашего сайта, а рассказать, как автор поступил бы сам, решая вашу задачу.';
 		} );
 		for ( const width of [ 1280, 768, 390 ] ) {
 			await compare( page, {

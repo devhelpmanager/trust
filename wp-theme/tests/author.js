@@ -254,9 +254,26 @@ async function head( page, url ) {
 					socialCols: new Set( items.map( ( i ) => Math.round( i.left ) ) ).size,
 					socialRows: new Set( items.map( ( i ) => Math.round( i.top ) ) ).size,
 					cols: new Set( [ ...document.querySelectorAll( '.author-posts .post-cards__item' ) ].map( ( li ) => Math.round( li.getBoundingClientRect().left ) ) ).size,
+					// Середина элемента относительно середины колонки (0 — по центру).
+					center: [ '.author-side__photo', '.author-main__role', '.author-stats__item:first-child dd', '.author-stats' ].map( ( sel ) => {
+						const box = r( '.author-hero__inner' );
+						const el = r( sel );
+						return Math.round( ( el.left + el.right ) / 2 - ( box.left + box.right ) / 2 );
+					} ),
+					// На компьютере должность и цифры — по левому краю колонки текста (как имя).
+					leftEdge: [ Math.round( r( '.author-main__role' ).left - main.left ), Math.round( r( '.author-stats__item' ).left - main.left ) ],
+					statsCenter: ( () => {
+						const items = [ ...document.querySelectorAll( '.author-stats__item' ) ].map( ( i ) => i.getBoundingClientRect() );
+						const box = r( '.author-hero__inner' );
+						return Math.round( ( items[ 0 ].left + items[ items.length - 1 ].right ) / 2 - ( box.left + box.right ) / 2 );
+					} )(),
 				};
 			} );
 		}
+		check( 'Правка заказчика: на телефоне фото, должность под ним и цифры «статей в блоге» / «лет в SEO» — по центру; на компьютере — как в макете, по левому краю',
+			[ 390, 360 ].every( ( w ) => Math.abs( layout[ w ].center[ 0 ] ) <= 1 && Math.abs( layout[ w ].center[ 1 ] ) <= 1 && Math.abs( layout[ w ].statsCenter ) <= 1 ) &&
+				JSON.stringify( layout[ 1280 ].leftEdge ) === '[0,0]' && JSON.stringify( layout[ 768 ].leftEdge ) === '[0,0]',
+			JSON.stringify( [ layout[ 390 ].center, layout[ 390 ].statsCenter, layout[ 360 ].center, layout[ 360 ].statsCenter, layout[ 1280 ].leftEdge, layout[ 768 ].leftEdge ] ) );
 		const PHONE = 'name label photo role social about topics stats';
 		check( '1280 px: фото 360 px слева, текст справа; соцсети в 2 колонки; карточки по 3 в ряд',
 			360 === layout[ 1280 ].photo && layout[ 1280 ].square && layout[ 1280 ].beside && 2 === layout[ 1280 ].socialCols && 3 === layout[ 1280 ].cols,

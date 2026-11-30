@@ -30,10 +30,11 @@
 
 .doc-toc--side {
 	position: sticky;
-	top: calc(var(--sticky-top) + 24px);
+	top: calc(var(--sticky-offset) + 24px);
 	flex: 0 0 290px;
 	box-sizing: border-box;
-	max-height: calc(100vh - var(--sticky-top) - 48px);
+	max-height: calc(100vh - var(--sticky-offset) - 48px);
+	transition: top 0.25s ease, max-height 0.25s ease;
 	overflow: auto;
 	padding: 22px 14px 22px 18px;
 	border: 1px solid var(--c-border);
