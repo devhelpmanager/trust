@@ -58,7 +58,7 @@ foreach ( $trust_rows as $trust_row ) {
 }
 ?>
 <div class="b-hero-contacts">
-	<div class="hero-crumbs">
+	<div class="crumbs-bar hero-crumbs">
 		<?php
 		if ( $is_preview ) {
 			Breadcrumbs::render_preview( (int) $post_id );

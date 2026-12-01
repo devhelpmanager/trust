@@ -10,15 +10,12 @@
 }
 
 .b-hero-service__inner {
+	--crumbs-gap: 28px;
 	display: flex;
 	flex-direction: column;
-	gap: 28px;
+	gap: var(--crumbs-gap);
 	max-width: var(--content);
 	margin: 0 auto;
-}
-
-.b-hero-service__crumbs {
-	margin: -12px 0;
 }
 
 /* H1 — отдельной строкой на всю ширину (правка заказчика: в макете он в колонке шириной 780 px

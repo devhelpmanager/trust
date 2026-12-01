@@ -40,7 +40,7 @@ $trust_stars = static function ( string $rating ): int {
 };
 ?>
 <div class="b-hero-reviews">
-	<div class="hero-crumbs">
+	<div class="crumbs-bar hero-crumbs">
 		<?php
 		if ( $is_preview ) {
 			Breadcrumbs::render_preview( (int) $post_id );

@@ -53,7 +53,7 @@ function state( page ) {
 		const body = document.querySelector( '.answer-text' );
 		const source = document.querySelector( '.answer-text picture source' );
 		return {
-			crumbs: [ ...document.querySelectorAll( '.answer-crumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
+			crumbs: [ ...document.querySelectorAll( 'nav.breadcrumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
 			badges: [ text( document.querySelector( '.q-hero__badge' ) ), !! document.querySelector( '.q-hero__badge svg' ), ...[ ...document.querySelectorAll( '.q-hero__topic' ) ].map( text ) ],
 			h1: [ ...document.querySelectorAll( 'h1' ) ].map( text ),
 			question: [ ...document.querySelectorAll( '.q-hero__question p' ) ].map( text ),
@@ -361,7 +361,7 @@ async function compare( page, o ) {
 		await page.setViewportSize( { width: 390, height: 900 } );
 		await page.goto( ANSWER, { waitUntil: 'networkidle' } );
 		const crumbs = await page.evaluate( () => {
-			const list = document.querySelector( '.answer-crumbs .breadcrumbs__list' );
+			const list = document.querySelector( 'nav.breadcrumbs .breadcrumbs__list' );
 			const items = [ ...list.children ];
 			const current = list.querySelector( '.breadcrumbs__item--current' );
 			const box = list.getBoundingClientRect();

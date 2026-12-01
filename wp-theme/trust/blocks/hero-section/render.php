@@ -32,7 +32,7 @@ $trust_stats    = array_values(
 $trust_title_id = Blocks::uid( $block, 'title' );
 ?>
 <div class="b-hero-section">
-	<div class="hero-crumbs">
+	<div class="crumbs-bar hero-crumbs">
 		<?php
 		if ( $is_preview ) {
 			Breadcrumbs::render_preview( (int) $post_id );

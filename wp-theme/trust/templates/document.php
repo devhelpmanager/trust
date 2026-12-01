@@ -51,7 +51,7 @@ while ( have_posts() ) :
 		<?php else : ?>
 			<header class="page-default">
 				<div class="container">
-					<?php Breadcrumbs::render( 'page-default__crumbs' ); ?>
+					<?php Breadcrumbs::render( 'crumbs-in' ); ?>
 					<h1 class="page-default__title"><?php echo esc_html( Seo::h1() ); ?></h1>
 				</div>
 			</header>

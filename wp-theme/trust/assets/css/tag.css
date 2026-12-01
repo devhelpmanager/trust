@@ -13,9 +13,10 @@
 }
 
 .tag-hero__inner {
+	--crumbs-gap: 22px;
 	display: flex;
 	flex-direction: column;
-	gap: 22px;
+	gap: var(--crumbs-gap);
 	max-width: var(--content);
 	margin: 0 auto;
 }

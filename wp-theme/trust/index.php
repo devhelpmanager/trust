@@ -12,7 +12,7 @@ get_header();
 <div class="page-default">
 	<div class="container">
 		<?php
-		Trust\Breadcrumbs::render( 'page-default__crumbs' );
+		Trust\Breadcrumbs::render( 'crumbs-in' );
 		// Заголовок архива — H1; тогда «Ничего не найдено» ниже — обычный текст (один H1 на странице).
 		$trust_archive_h1 = ! is_singular() && ( is_category() || is_tag() || is_search() || ( is_home() && ! is_front_page() ) );
 		?>

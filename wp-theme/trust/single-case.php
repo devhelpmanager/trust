@@ -49,7 +49,7 @@ $trust_about    = Template_Texts::get( 'case_about' );
 
 get_header();
 ?>
-<div class="hero-crumbs">
+<div class="crumbs-bar hero-crumbs">
 	<?php Breadcrumbs::render(); ?>
 </div>
 

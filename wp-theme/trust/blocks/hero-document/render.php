@@ -44,7 +44,7 @@ $trust_cookie   = (bool) get_field( 'cookie' );
 $trust_buttons  = $trust_cookie || $trust_pdf_url || $trust_print;
 ?>
 <div class="b-hero-document">
-	<div class="hero-crumbs">
+	<div class="crumbs-bar hero-crumbs">
 		<?php
 		if ( $is_preview ) {
 			Breadcrumbs::render_preview( (int) $post_id );

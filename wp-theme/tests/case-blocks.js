@@ -239,16 +239,17 @@ async function compare( page, name, width, theme, mock ) {
 			return {
 				region: [ wrap.getAttribute( 'role' ), document.getElementById( wrap.getAttribute( 'aria-labelledby' ) ).textContent ],
 				head: [ ...t.tHead.rows[ 0 ].cells ].map( ( c ) => c.textContent ),
-				rows: [ ...t.tBodies[ 0 ].rows ].map( ( r ) => [ ...r.cells ].map( ( c ) => c.textContent + ( c.classList.contains( 'is-accent' ) ? '*' : '' ) ).join( '|' ) ),
+				rows: [ ...t.tBodies[ 0 ].rows ].map( ( r ) => [ ...r.cells ].map( ( c ) => c.textContent + ( c.querySelector( '.pos-badge.is-top' ) ? '*' : '' ) ).join( '|' ) ),
 				note: document.querySelector( '.b-case-positions .case-note' ).textContent,
 				same: css( wrap ) === css( res ) && cell( t.tHead.rows[ 0 ].cells[ 0 ] ) === cell( res.querySelector( 'thead th' ) ) && cell( t.tBodies[ 0 ].rows[ 0 ].cells[ 1 ] ) === cell( res.querySelector( 'tbody td' ) ),
-				accent: getComputedStyle( t.tBodies[ 0 ].rows[ 0 ].cells[ 1 ] ).color,
+				// Значок позиции — тот же, что в «Наших проектах в топе» (общий .pos-badge): 1–3 — белая цифра на фиолетовом
+				accent: [ getComputedStyle( t.querySelector( '.pos-badge.is-top' ) ).backgroundColor, getComputedStyle( t.querySelector( '.pos-badge.is-top' ) ).color, getComputedStyle( t.querySelector( '.pos-badge:not(.is-top)' ) ).backgroundColor ].join( ' / ' ),
 			};
 		} );
-		check( '«Динамика ключевых слов»: запросы и позиции в Яндексе и Google из «Позиций в поиске» кейса, 1–3 — фиолетовым, регион и дата проверки; таблица — того же вида, что «до / после» (общий .case-table)',
+		check( '«Динамика ключевых слов»: запросы и позиции в Яндексе и Google из «Позиций в поиске» кейса, позиции — значками, 1–3 — фиолетовые (как в «Проектах в топе»), регион и дата проверки; таблица — того же вида, что «до / после» (общий .case-table)',
 			'region,Позиции по ключевым запросам в Яндексе и Google' === positions.region.join() && 'Ключевое слово,Позиция в Яндексе,Позиция в Google' === positions.head.join() &&
 			JSON.stringify( positions.rows ) === JSON.stringify( [ 'ремонт квартир под ключ|1*|1*', 'дизайн-проект квартиры|4|3*', 'ремонт ванной комнаты|3*|5', 'ремонт кухни цена|8|6' ] ) &&
-			'[Регион] · данные на 01.11.2026' === positions.note && positions.same && 'rgb(76, 29, 149)' === positions.accent,
+			'[Регион] · данные на 01.11.2026' === positions.note && positions.same && 'rgb(109, 40, 217) / rgb(255, 255, 255) / rgb(243, 238, 255)' === positions.accent,
 			JSON.stringify( positions ) );
 
 		// ===== Отзыв и команда =====

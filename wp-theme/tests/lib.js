@@ -277,6 +277,12 @@ const SECTION_SPACING_CSS = `
 	@media (max-width: 640px) {
 		nav[aria-label="Хлебные крошки"] ol { margin: 0 calc(-1 * clamp(20px, 4vw, 48px)) !important; padding: 0 clamp(20px, 4vw, 48px) !important; }
 	}
+	/* Полоса крошек ниже (правка заказчика; --crumbs-before / --crumbs-after в main.css): над строкой и
+	   под ней 4 px вместо 28 и 20 (у крошек внутри первого экрана — вместо 28 и промежутка колонки) */
+	div[style*="padding: 28px clamp(20px, 4vw, 48px) 20px"]:has(> nav[aria-label="Хлебные крошки"]) { padding-top: 4px !important; padding-bottom: 4px !important; }
+	div[style*="gap: 28px"] > nav[aria-label="Хлебные крошки"][style*="margin: -12px 0"] { margin: -36px 0 -24px !important; }
+	div[style*="gap: 22px"] > nav[aria-label="Хлебные крошки"][style*="margin: -12px 0"] { margin: -36px 0 -18px !important; }
+	div[style*="gap: 32px"] > nav[aria-label="Хлебные крошки"][style*="margin: -12px 0"] { margin: -36px 0 -28px !important; }
 	[style*="padding: 96px clamp(20px, 4vw, 48px)"], [style*="padding: 88px clamp(20px, 4vw, 48px)"] { padding-top: 64px !important; padding-bottom: 64px !important; }
 	@media (max-width: 1100px) {
 		[style*="padding: 96px clamp(20px, 4vw, 48px)"], [style*="padding: 88px clamp(20px, 4vw, 48px)"] { padding-top: 56px !important; padding-bottom: 56px !important; }

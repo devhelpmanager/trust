@@ -134,7 +134,7 @@ async function shootCrumbs( page, selector, file ) {
 		check( 'Меню: у сотрудника — «О нас» (страница «Команда» в разделе)', JSON.stringify( menus.team ) === '["О нас"]', menus.team.join() );
 		await page.goto( URL + '/seo/voprosy/pochemu-yandeks-ne-indeksiruet-novye-stranicy-kataloga/' );
 		await page.locator( '.site-header' ).screenshot( { path: path.join( OUT, 'breadcrumbs-menu.png' ) } );
-		await page.locator( '.answer-crumbs' ).screenshot( { path: path.join( OUT, 'breadcrumbs-page.png' ) } );
+		await page.locator( '.crumbs-bar' ).screenshot( { path: path.join( OUT, 'breadcrumbs-page.png' ) } );
 
 		// --- Поля в админке ---
 		await login( page );

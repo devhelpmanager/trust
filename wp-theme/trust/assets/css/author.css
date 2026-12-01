@@ -16,15 +16,12 @@
 }
 
 .author-hero__inner {
+	--crumbs-gap: 32px;
 	display: flex;
 	flex-direction: column;
-	gap: 32px;
+	gap: var(--crumbs-gap);
 	max-width: var(--content);
 	margin: 0 auto;
-}
-
-.author-hero__crumbs {
-	margin: -12px 0;
 }
 
 /* Правка заказчика: колонка текста не переносится под фото (на планшете уже 710 px справа от фото

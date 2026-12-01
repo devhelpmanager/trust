@@ -52,8 +52,8 @@ $trust_labels   = array(
 
 get_header();
 ?>
-<div class="answer-crumbs">
-	<?php Breadcrumbs::render( 'answer-crumbs__nav' ); ?>
+<div class="crumbs-bar">
+	<?php Breadcrumbs::render(); ?>
 </div>
 
 <section class="q-hero" aria-labelledby="q-title">

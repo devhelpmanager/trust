@@ -37,7 +37,7 @@ function state( page ) {
 			return el ? [ ...el.childNodes ].filter( ( n ) => 3 === n.nodeType ).map( ( n ) => n.textContent.trim() ).join( '' ) : null;
 		};
 		return {
-			crumbs: [ ...document.querySelectorAll( '.archive-hero__crumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
+			crumbs: [ ...document.querySelectorAll( 'nav.breadcrumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
 			label: text( document.querySelector( '.rubric-hero__label' ) ),
 			h1: [ ...document.querySelectorAll( 'h1' ) ].map( text ),
 			desc: text( document.querySelector( '.rubric-hero .archive-hero__lead' ) ),

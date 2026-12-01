@@ -44,7 +44,7 @@ get_header();
 ?>
 <section class="tag-hero" aria-labelledby="tag-title">
 	<div class="tag-hero__inner">
-		<?php Breadcrumbs::render( 'archive-hero__crumbs' ); ?>
+		<?php Breadcrumbs::render( 'crumbs-in' ); ?>
 		<div class="tag-hero__head">
 			<span class="tag-hero__label"><?php echo esc_html( Template_Texts::get( 'tag_label' ) ); ?></span>
 			<h1 class="tag-hero__title" id="tag-title"><span class="tag-hero__hash" aria-hidden="true">#</span><?php echo esc_html( ltrim( $trust_h1, '#' ) ); ?></h1>

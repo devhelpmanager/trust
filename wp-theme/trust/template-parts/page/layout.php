@@ -21,7 +21,7 @@ while ( have_posts() ) :
 		<?php if ( ! Trust\Page_Types::has_hero() ) : ?>
 			<header class="page-default">
 				<div class="container">
-					<?php Trust\Breadcrumbs::render( 'page-default__crumbs' ); ?>
+					<?php Trust\Breadcrumbs::render( 'crumbs-in' ); ?>
 					<h1 class="page-default__title"><?php echo esc_html( Trust\Seo::h1() ); ?></h1>
 				</div>
 			</header>

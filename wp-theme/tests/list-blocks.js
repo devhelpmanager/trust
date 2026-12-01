@@ -119,8 +119,8 @@ const columns = ( page, sel ) => page.$$eval( sel, ( list ) => list.filter( ( el
 				engines: [ ...c.querySelectorAll( '[role=img]' ) ].map( ( e ) => e.getAttribute( 'aria-label' ) ),
 				caption: c.querySelector( 'caption' ).textContent.trim(),
 				rows: [ ...c.querySelectorAll( 'tbody tr' ) ].map( ( tr ) => [ ...tr.cells ].map( ( td ) => td.textContent.trim() ).join( '|' ) ),
-				top: [ ...c.querySelectorAll( '.b-projects__badge' ) ].map( ( b ) => b.classList.contains( 'is-top' ) ? 1 : 0 ).join( '' ),
-				colors: [ ...c.querySelectorAll( '.b-projects__badge' ) ].slice( 0, 2 ).map( ( b ) => getComputedStyle( b ).backgroundColor ), // 1-я строка: Я и G
+				top: [ ...c.querySelectorAll( '.pos-badge' ) ].map( ( b ) => b.classList.contains( 'is-top' ) ? 1 : 0 ).join( '' ),
+				colors: [ ...c.querySelectorAll( '.pos-badge' ) ].slice( 0, 2 ).map( ( b ) => getComputedStyle( b ).backgroundColor ), // 1-я строка: Я и G
 				meta: c.querySelector( '.b-projects__meta' ).textContent.trim(),
 				href: c.querySelector( 'h3 a' ) ? c.querySelector( 'h3 a' ).getAttribute( 'href' ) : '',
 			} ) ),

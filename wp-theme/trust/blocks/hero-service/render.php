@@ -29,9 +29,9 @@ $trust_art = Hero_Art::shown( (string) get_field( 'art' ), $trust_lead ) ? Hero_
 	<div class="b-hero-service__inner">
 		<?php
 		if ( $is_preview ) {
-			Breadcrumbs::render_preview( (int) $post_id, 'b-hero-service__crumbs' );
+			Breadcrumbs::render_preview( (int) $post_id, 'crumbs-in' );
 		} else {
-			Breadcrumbs::render( 'b-hero-service__crumbs' );
+			Breadcrumbs::render( 'crumbs-in' );
 		}
 		?>
 		<div class="b-hero-service__row">

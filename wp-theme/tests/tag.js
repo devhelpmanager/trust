@@ -39,7 +39,7 @@ function state( page ) {
 			img: !! el.querySelector( 'img' ),
 		} );
 		return {
-			crumbs: [ ...document.querySelectorAll( '.archive-hero__crumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
+			crumbs: [ ...document.querySelectorAll( 'nav.breadcrumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
 			label: text( document.querySelector( '.tag-hero__label' ) ),
 			h1: [ ...document.querySelectorAll( 'h1' ) ].map( text ),
 			hash: document.querySelector( '.tag-hero__hash' ) ? document.querySelector( '.tag-hero__hash' ).getAttribute( 'aria-hidden' ) : null,

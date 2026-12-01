@@ -4,17 +4,6 @@
  * статьи (Trust\Article::enqueue()) вместе с blog.css (карточки статей).
  */
 
-/* ===== Хлебные крошки ===== */
-
-.post-crumbs {
-	padding: 28px var(--gutter) 20px;
-}
-
-.post-crumbs__nav {
-	max-width: var(--content);
-	margin: 0 auto;
-}
-
 /* ===== Первый экран ===== */
 
 .post-hero {

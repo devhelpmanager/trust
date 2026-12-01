@@ -163,11 +163,7 @@ $trust_engines  = array(
 											<?php foreach ( array_keys( $trust_engines ) as $trust_engine ) : ?>
 												<?php $trust_pos = (int) $trust_row[ $trust_engine ]; ?>
 												<td class="b-projects__pos">
-													<?php if ( $trust_pos > 0 ) : ?>
-														<span class="b-projects__badge<?php echo $trust_pos <= 3 ? ' is-top' : ''; ?>"><?php echo esc_html( (string) $trust_pos ); ?></span>
-													<?php else : ?>
-														<span class="b-projects__none" aria-hidden="true">—</span><span class="screen-reader-text"><?php esc_html_e( 'нет данных', 'trust' ); ?></span>
-													<?php endif; ?>
+													<?php echo Cases::position_html( $trust_pos ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в position_html(). ?>
 												</td>
 											<?php endforeach; ?>
 										</tr>

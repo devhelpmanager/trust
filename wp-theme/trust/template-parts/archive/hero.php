@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 $trust_title = (string) ( $args['title'] ?? '' );
 $trust_lead  = (string) ( $args['lead'] ?? '' );
 ?>
-<?php Breadcrumbs::render( 'archive-hero__crumbs' ); ?>
+<?php Breadcrumbs::render( 'crumbs-in' ); ?>
 <div class="archive-hero__head">
 	<h1 class="archive-hero__title"><?php echo esc_html( $trust_title ); ?></h1>
 	<?php if ( '' !== $trust_lead ) : ?>

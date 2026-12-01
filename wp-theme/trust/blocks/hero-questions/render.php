@@ -65,7 +65,7 @@ $trust_attrs = static fn( string $name ): string => sprintf(
 );
 ?>
 <div class="b-hero-questions">
-	<div class="hero-crumbs">
+	<div class="crumbs-bar hero-crumbs">
 		<?php
 		if ( $is_preview ) {
 			Breadcrumbs::render_preview( (int) $post_id );

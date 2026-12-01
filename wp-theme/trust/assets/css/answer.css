@@ -4,18 +4,6 @@
  * едут вместе со страницей), «Другие ответы» (карточки блока «Ответы SEO-специалистов»).
  */
 
-/* ===== Крошки (в одну строку с прокруткой — общее правило крошек, main.css) ===== */
-
-.answer-crumbs {
-	padding: 28px var(--gutter) 20px;
-	background: var(--c-white);
-}
-
-.answer-crumbs__nav {
-	max-width: var(--content);
-	margin: 0 auto;
-}
-
 /* ===== Карточка вопроса ===== */
 
 .q-hero {

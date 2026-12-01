@@ -38,8 +38,8 @@ if ( null !== $trust_comments ) {
 
 get_header();
 ?>
-<div class="post-crumbs">
-	<?php Breadcrumbs::render( 'post-crumbs__nav' ); ?>
+<div class="crumbs-bar">
+	<?php Breadcrumbs::render(); ?>
 </div>
 
 <?php

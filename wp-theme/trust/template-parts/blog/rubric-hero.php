@@ -26,7 +26,7 @@ $trust_stats = Rubric::stats( $trust_term );
 $trust_desc  = trim( wp_strip_all_tags( (string) $trust_term->description ) );
 $trust_tags  = Rubric::tags( $trust_term );
 ?>
-<?php Breadcrumbs::render( 'archive-hero__crumbs' ); ?>
+<?php Breadcrumbs::render( 'crumbs-in' ); ?>
 <div class="archive-hero__head">
 	<span class="rubric-hero__label"><?php echo esc_html( Template_Texts::get( 'rubric_label' ) ); ?></span>
 	<h1 class="archive-hero__title"><?php echo esc_html( Seo::h1( $trust_term ) ); ?></h1>

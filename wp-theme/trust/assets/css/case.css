@@ -112,6 +112,11 @@ body {
 	color: var(--c-violet-deep);
 }
 
+/* Значки в ячейках (позиции) — строки по центру */
+.case-table--middle :is(th, td) {
+	vertical-align: middle;
+}
+
 /* Пояснение под таблицей или графиком (регион и дата проверки позиций) */
 .case-note {
 	margin: 0;

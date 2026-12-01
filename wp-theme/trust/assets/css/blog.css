@@ -13,15 +13,12 @@
 }
 
 .archive-hero__inner {
+	--crumbs-gap: 28px;
 	display: flex;
 	flex-direction: column;
-	gap: 28px;
+	gap: var(--crumbs-gap);
 	max-width: var(--content);
 	margin: 0 auto;
-}
-
-.archive-hero__crumbs {
-	margin: -12px 0;
 }
 
 .archive-hero__head {

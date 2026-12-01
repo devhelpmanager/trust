@@ -29,8 +29,8 @@ function state( page ) {
 		const text = ( el ) => ( el ? el.textContent.replace( /\s+/g, ' ' ).trim() : null );
 		const img = document.querySelector( '.author-side__img' );
 		return {
-			crumbs: [ ...document.querySelectorAll( '.author-hero__crumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
-			crumbLinks: [ ...document.querySelectorAll( '.author-hero__crumbs a' ) ].map( ( a ) => new URL( a.href ).pathname ),
+			crumbs: [ ...document.querySelectorAll( 'nav.breadcrumbs li' ) ].map( text ).filter( ( t ) => '/' !== t ),
+			crumbLinks: [ ...document.querySelectorAll( 'nav.breadcrumbs a' ) ].map( ( a ) => new URL( a.href ).pathname ),
 			h1: [ ...document.querySelectorAll( 'h1' ) ].map( text ),
 			label: text( document.querySelector( '.author-main__label' ) ),
 			role: text( document.querySelector( '.author-main__role' ) ),

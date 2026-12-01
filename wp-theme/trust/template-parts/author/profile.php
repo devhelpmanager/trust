@@ -31,7 +31,7 @@ if ( null !== $trust_profile['years'] ) {
 ?>
 <section class="author-hero" aria-labelledby="author-name">
 	<div class="author-hero__inner">
-		<?php Breadcrumbs::render( 'author-hero__crumbs' ); ?>
+		<?php Breadcrumbs::render( 'crumbs-in' ); ?>
 		<div class="author-hero__grid">
 			<div class="author-side">
 				<div class="author-side__photo">

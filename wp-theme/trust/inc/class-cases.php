@@ -156,6 +156,20 @@ final class Cases {
 	}
 
 	/**
+	 * Позиция в поиске для таблиц позиций: значок с числом (1–3 — фиолетовый, дальше — светлый;
+	 * стили .pos-badge в main.css), 0 — «—» и «нет данных» для скринридеров. Общий для «Наших
+	 * проектов в топе» и «Динамики ключевых слов».
+	 *
+	 * @param int $position Позиция (0 — не указана).
+	 */
+	public static function position_html( int $position ): string {
+		if ( $position <= 0 ) {
+			return '<span class="pos-none" aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'нет данных', 'trust' ) . '</span>';
+		}
+		return '<span class="pos-badge' . ( $position <= 3 ? ' is-top' : '' ) . '">' . esc_html( (string) $position ) . '</span>';
+	}
+
+	/**
 	 * Где и когда проверены позиции: «Регион проверки» (пусто — регион кейса) и «данные на 01.11.2026».
 	 * Общее для блоков «Наши проекты в топе» и «Динамика ключевых слов».
 	 *
