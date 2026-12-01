@@ -146,9 +146,9 @@ function pagesState( page ) {
 		} );
 		check( 'Микроразметка: ItemList показанных ответов (20, первым — новый), главное содержимое страницы', JSON.stringify( ld ) === JSON.stringify( [ 20, 'Почему Яндекс не индексирует новые страницы каталога?', true ] ), JSON.stringify( ld ) );
 		await page.goto( `${ PAGE }page/2/`, { waitUntil: 'networkidle' } );
-		const second = await page.locator( '.b-answers__card h3' ).allTextContents();
+		const lastPage = await page.locator( '.b-answers__card h3' ).allTextContents();
 		check( 'Страница 2 — оставшийся (самый старый) вопрос; за пределами списка /seo/voprosy/page/3/ — 404',
-			JSON.stringify( second ) === JSON.stringify( [ 'Как часто обновлять старые статьи в блоге?' ] ) && 404 === ( await page.request.get( `${ PAGE }page/3/` ) ).status(), JSON.stringify( second ) );
+			JSON.stringify( lastPage ) === JSON.stringify( [ 'Как часто обновлять старые статьи в блоге?' ] ) && 404 === ( await page.request.get( `${ PAGE }page/3/` ) ).status(), JSON.stringify( lastPage ) );
 
 		// ===== Раскладка =====
 		const layout = {};
