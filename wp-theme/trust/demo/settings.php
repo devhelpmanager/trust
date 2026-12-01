@@ -120,4 +120,67 @@ return array(
 
 	// Cookie и счётчики: тексты плашки — по умолчанию из темы, здесь только страница политики.
 	'cookie_policy'        => '{page_id:politika-cookie}',
+	// Страница 404: «Куда можно перейти» — разделы из макета portfolio-blog-404/404.html (тексты — по умолчанию из темы).
+	'nf_links'             => array(
+		array(
+			'icon'  => 'home',
+			'title' => 'Главная',
+			'text'  => 'Всё о нас и наших услугах',
+			'link'  => array(
+				'title'  => 'Главная',
+				'url'    => '{page:glavnaya}',
+				'target' => '',
+			),
+		),
+		array(
+			'icon'  => 'search',
+			'title' => 'SEO-продвижение',
+			'text'  => 'Рост трафика из Яндекса и Google',
+			'link'  => array(
+				'title'  => 'SEO-продвижение',
+				'url'    => '{page:seo}',
+				'target' => '',
+			),
+		),
+		array(
+			'icon'  => 'browser-code',
+			'title' => 'Создание сайтов',
+			'text'  => 'Сайты, готовые к продвижению',
+			'link'  => array(
+				'title'  => 'Создание сайтов',
+				'url'    => '{page:sozdanie-saytov}',
+				'target' => '',
+			),
+		),
+		array(
+			'icon'  => 'megaphone',
+			'title' => 'Контекстная реклама',
+			'text'  => 'Заявки с первых дней',
+			'link'  => array(
+				'title'  => 'Контекстная реклама',
+				'url'    => '{page:kontekstnaya-reklama}',
+				'target' => '',
+			),
+		),
+		array(
+			'icon'  => 'briefcase',
+			'title' => 'Портфолио',
+			'text'  => 'Кейсы с цифрами',
+			'link'  => array(
+				'title'  => 'Портфолио',
+				'url'    => '{page:portfolio}',
+				'target' => '',
+			),
+		),
+		array(
+			'icon'  => 'phone',
+			'title' => 'Контакты',
+			'text'  => 'Телефон, адрес и форма заявки',
+			'link'  => array(
+				'title'  => 'Контакты',
+				'url'    => '{page:kontakty}',
+				'target' => '',
+			),
+		),
+	),
 );

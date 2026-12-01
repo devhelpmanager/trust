@@ -144,5 +144,31 @@ return array(
 		$trust_text( 'case_cta_url', __( 'Ссылка кнопки карточки', 'trust' ), __( 'Адрес страницы или якорь: #contacts — блок «Обсудим ваш проект» внизу страницы кейса.', 'trust' ) ),
 		$trust_text( 'case_similar', __( 'Заголовок «Похожие кейсы»', 'trust' ) ),
 		$trust_text( 'case_all', __( 'Кнопка «Все кейсы»', 'trust' ) ),
+		array(
+			'name'    => 'tpl_search_heading',
+			'label'   => __( 'Поиск', 'trust' ),
+			'type'    => 'message',
+			'message' => __( 'Страница результатов поиска. Подсказка в поле поиска и «Куда можно перейти» (если ничего не нашлось) — во вкладке «Страница 404».', 'trust' ),
+		),
+		$trust_text( 'search_label', __( 'Плашка над заголовком', 'trust' ) ),
+		$trust_text( 'search_title', __( 'Заголовок (H1)', 'trust' ), __( '{query} — запрос.', 'trust' ) ),
+		$trust_text( 'search_found', __( 'Сколько найдено', 'trust' ), __( '{n} — число с подписью: «12 материалов».', 'trust' ) ),
+		array_merge(
+			$trust_text( 'search_none', __( 'Ничего не найдено', 'trust' ) ),
+			array(
+				'maxlength' => 200,
+				'wrapper'   => array( 'width' => 100 ),
+			)
+		),
+		$trust_text( 'search_empty_title', __( 'Заголовок (H1) при пустом запросе', 'trust' ) ),
+		array_merge(
+			$trust_text( 'search_empty', __( 'Текст при пустом запросе', 'trust' ) ),
+			array(
+				'maxlength' => 200,
+				'wrapper'   => array( 'width' => 100 ),
+			)
+		),
+		$trust_text( 'material_case', __( 'Плашка кейса в результатах', 'trust' ) ),
+		$trust_text( 'material_page', __( 'Плашка страницы в результатах', 'trust' ) ),
 	),
 );

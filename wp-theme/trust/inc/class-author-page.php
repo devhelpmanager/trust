@@ -99,7 +99,8 @@ final class Author_Page {
 		if ( ! is_singular( 'team' ) && ! is_author() ) {
 			return;
 		}
-		wp_enqueue_style( 'trust-blog', Assets::url( 'assets/css/blog.css' ), array( 'trust-main', 'trust-pagination' ), Assets::version( 'assets/css/blog.css' ) );
+		wp_enqueue_style( 'trust-pagination' );
+		wp_enqueue_style( 'trust-blog' );
 		wp_enqueue_style( 'trust-author', Assets::url( 'assets/css/author.css' ), array( 'trust-blog' ), Assets::version( 'assets/css/author.css' ) );
 	}
 

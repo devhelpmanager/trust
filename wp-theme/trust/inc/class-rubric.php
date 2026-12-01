@@ -340,7 +340,8 @@ final class Rubric {
 		if ( ! $term instanceof \WP_Term ) {
 			return;
 		}
-		wp_enqueue_style( 'trust-blog', Assets::url( 'assets/css/blog.css' ), array( 'trust-main', 'trust-pagination' ), Assets::version( 'assets/css/blog.css' ) );
+		wp_enqueue_style( 'trust-pagination' );
+		wp_enqueue_style( 'trust-blog' );
 		wp_enqueue_style( 'trust-rubric', Assets::url( 'assets/css/rubric.css' ), array( 'trust-blog' ), Assets::version( 'assets/css/rubric.css' ) );
 		wp_enqueue_script( 'trust-rubric', Assets::url( 'assets/js/rubric.js' ), array(), Assets::version( 'assets/js/rubric.js' ), true );
 		wp_add_inline_script(

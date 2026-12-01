@@ -374,6 +374,28 @@ const MOCKUP_CSS = {
 		.dc-hero-in h1 { font-size: clamp(32px, 4.2vw, 52px) !important; line-height: 1.1 !important; text-wrap: wrap !important; }
 	`,
 	'portfolio-blog-404/portfolio.html': HERO_SECTION_CSS + PORTFOLIO_REVIEWS_CSS + PORTFOLIO_CASES_CSS,
+	// 404 (шаг 5.9): первый экран — общая тёмная карточка (hero.css): отступы карточки и H1 — как у
+	// всех первых экранов (в макете 32–64 px и H1 30–50 px); заголовки секций — общий H2 (28–44 px,
+	// в макете 24–34); отступы секций — 64 / 56 / 48 (в макете 72 и 88); «Популярное в блоге» —
+	// общая секция «Все …»: «Все статьи» — плоская кнопка с рамкой, строка про битую ссылку — во
+	// всю ширину, в 36 px от карточек, как в макете.
+	'portfolio-blog-404/404.html': moreSectionCss( 'pop-title' ) + `
+		.dc-hero-in { padding: clamp(28px, 5vw, 56px) !important; }
+		.dc-hero-in h1 { font-size: clamp(32px, 4.2vw, 52px) !important; line-height: 1.1 !important; }
+		#go-title, #pop-title { font-size: clamp(28px, 3.4vw, 44px) !important; text-wrap: balance; }
+		section[aria-labelledby="go-title"], section[aria-labelledby="pop-title"] { padding-top: 64px !important; padding-bottom: 64px !important; }
+		section[aria-labelledby="pop-title"] > div > div:first-child > a { box-sizing: border-box; padding: 0 16px !important; border: 1.5px solid #6D28D9; border-radius: 12px; background: #FFFFFF; color: #5B21B6; line-height: 1.2; }
+		section[aria-labelledby="pop-title"] > div > p { grid-column: 1 / -1; margin-top: 4px !important; }
+		@media (max-width: 1100px) {
+			section[aria-labelledby="go-title"], section[aria-labelledby="pop-title"] { padding-top: 56px !important; padding-bottom: 56px !important; }
+		}
+		@media (max-width: 760px) {
+			section[aria-labelledby="go-title"], section[aria-labelledby="pop-title"] { padding-top: 48px !important; padding-bottom: 48px !important; }
+		}
+		@media (max-width: 640px) {
+			.dc-hero-in { padding: 28px 20px !important; }
+		}
+	`,
 	// Блоки «О компании» (шаг 4.10): шапка секции — как у всех блоков (H2 28–44 px, 16 px от
 	// надзаголовка; в макете 26–40 px и 14 px).
 	'o-nas/o-kompanii.html': HERO_SECTION_CSS + `

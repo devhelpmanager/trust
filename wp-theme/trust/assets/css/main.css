@@ -416,6 +416,14 @@ textarea {
 	justify-self: end;
 }
 
+.more-grid__note {
+	grid-column: 1 / -1;
+	margin: 4px 0 0;
+	color: var(--c-muted);
+	font-size: 15px;
+	line-height: 1.6;
+}
+
 @container more-sec (max-width: 600px) {
 	.more-grid {
 		grid-template-columns: minmax(0, 1fr);

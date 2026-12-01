@@ -215,7 +215,10 @@ final class Seo {
 				$title = self::title_for( $context['object'] );
 				break;
 			case 'search':
-				$title = self::fill( self::template( 'search' ), array( 'query' => get_search_query( false ) ) );
+				// Пустой запрос — «Поиск по сайту — Бренд» (тот же текст, что в H1 страницы).
+				$title = '' === Not_Found::query()
+					? self::fill( '{title} {sep} {site}', array( 'title' => Not_Found::search_title() ) )
+					: self::fill( self::template( 'search' ), array( 'query' => Not_Found::query() ) );
 				break;
 			case '404':
 				$title = self::fill( self::template( '404' ) );

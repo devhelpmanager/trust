@@ -27,6 +27,7 @@ final class Assets {
 	 * Регистрирует хуки.
 	 */
 	public static function register(): void {
+		add_action( 'init', array( self::class, 'register_shared' ), 5 );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
 		add_action( 'wp_head', array( self::class, 'js_class' ), 0 );
 		add_action( 'wp_head', array( self::class, 'preload_fonts' ), 1 );
@@ -39,6 +40,18 @@ final class Assets {
 	 */
 	public static function js_class(): void {
 		wp_print_inline_script_tag( "document.documentElement.classList.add('js');" );
+	}
+
+	/**
+	 * Общие стили элементов, которые выводят несколько шаблонов (регистрируются здесь один раз,
+	 * шаблоны подключают их по имени только там, где нужны): карточки статей и элементы блога
+	 * (блог, статья, рубрика, тег, автор, 404, поиск), карточка материала (тег, поиск), страницы
+	 * «404» и «Поиск».
+	 */
+	public static function register_shared(): void {
+		wp_register_style( 'trust-blog', self::url( 'assets/css/blog.css' ), array( 'trust-main' ), self::version( 'assets/css/blog.css' ) );
+		wp_register_style( 'trust-materials', self::url( 'assets/css/materials.css' ), array( 'trust-main' ), self::version( 'assets/css/materials.css' ) );
+		wp_register_style( 'trust-not-found', self::url( 'assets/css/not-found.css' ), array( 'trust-main' ), self::version( 'assets/css/not-found.css' ) );
 	}
 
 	/**

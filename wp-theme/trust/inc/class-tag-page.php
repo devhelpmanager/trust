@@ -365,8 +365,9 @@ final class Tag_Page {
 		if ( ! $term instanceof \WP_Term ) {
 			return;
 		}
-		wp_enqueue_style( 'trust-blog', Assets::url( 'assets/css/blog.css' ), array( 'trust-main', 'trust-pagination' ), Assets::version( 'assets/css/blog.css' ) );
-		wp_enqueue_style( 'trust-tag', Assets::url( 'assets/css/tag.css' ), array( 'trust-blog' ), Assets::version( 'assets/css/tag.css' ) );
+		wp_enqueue_style( 'trust-pagination' );
+		wp_enqueue_style( 'trust-blog' );
+		wp_enqueue_style( 'trust-tag', Assets::url( 'assets/css/tag.css' ), array( 'trust-blog', 'trust-materials' ), Assets::version( 'assets/css/tag.css' ) );
 		wp_enqueue_script( 'trust-tag', Assets::url( 'assets/js/tag.js' ), array(), Assets::version( 'assets/js/tag.js' ), true );
 		wp_add_inline_script(
 			'trust-tag',

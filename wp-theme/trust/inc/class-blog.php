@@ -82,7 +82,8 @@ final class Blog {
 	 */
 	public static function enqueue(): void {
 		if ( is_home() ) {
-			wp_enqueue_style( 'trust-blog', Assets::url( 'assets/css/blog.css' ), array( 'trust-main', 'trust-pagination' ), Assets::version( 'assets/css/blog.css' ) );
+			wp_enqueue_style( 'trust-pagination' );
+			wp_enqueue_style( 'trust-blog' );
 		}
 	}
 

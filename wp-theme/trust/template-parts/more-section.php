@@ -10,7 +10,8 @@
  * - title      — заголовок (H2);
  * - url, label — кнопка «Все …» (пустой адрес — без кнопки);
  * - list_class — классы списка карточек;
- * - items      — разметка карточек (<li>…</li>), уже экранированная.
+ * - items      — разметка карточек (<li>…</li>), уже экранированная;
+ * - note       — необязательная строка под карточками (уже экранированная разметка).
  *
  * @package Trust
  */
@@ -29,6 +30,7 @@ $trust_args = wp_parse_args(
 		'label'      => '',
 		'list_class' => '',
 		'items'      => '',
+		'note'       => '',
 	)
 );
 ?>
@@ -51,6 +53,9 @@ $trust_args = wp_parse_args(
 				);
 				?>
 			</a>
+		<?php endif; ?>
+		<?php if ( '' !== $trust_args['note'] ) : ?>
+			<p class="more-grid__note"><?php echo $trust_args['note']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано при сборке. ?></p>
 		<?php endif; ?>
 	</div>
 </section>
