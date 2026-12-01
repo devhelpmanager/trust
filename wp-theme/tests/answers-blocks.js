@@ -238,7 +238,8 @@ function pagesState( page ) {
 			null === arts[ 'none 1280' ][ 0 ] && false === arts[ 'none 1280' ][ 1 ] && 0 === arts[ 'none 1280' ][ 2 ], JSON.stringify( [ arts[ 'ai-data 1280' ], arts[ 'search-algorithms 1280' ], arts[ 'none 1280' ] ] ) );
 
 		// ===== Пагинация: 42 ответа по 6 — 7 страниц =====
-		const extra = JSON.parse( wp( 'eval', `$ids = array(); for ( $i = 1; $i <= 22; $i++ ) { $ids[] = wp_insert_post( array( 'post_type' => 'question', 'post_status' => 'publish', 'post_title' => '${ MARK } ' . $i, 'post_content' => '<!-- wp:paragraph --><p>Ответ ' . $i . '.</p><!-- /wp:paragraph -->', 'post_date' => sprintf( '2025-01-%02d 10:00:00', $i ) ) ); } echo wp_json_encode( $ids );` ) );
+		// Своих вопросов — столько, чтобы вместе с опубликованными демо-вопросами было 42.
+		const extra = JSON.parse( wp( 'eval', `$ids = array(); for ( $i = 1; $i <= ${ 42 - published }; $i++ ) { $ids[] = wp_insert_post( array( 'post_type' => 'question', 'post_status' => 'publish', 'post_title' => '${ MARK } ' . $i, 'post_content' => '<!-- wp:paragraph --><p>Ответ ' . $i . '.</p><!-- /wp:paragraph -->', 'post_date' => sprintf( '2025-01-%02d 10:00:00', $i ) ) ); } echo wp_json_encode( $ids );` ) );
 		created.push( ...extra );
 		const listPage = wp( 'eval', `$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => '${ MARK } по 6', 'post_content' => wp_slash( ${ block( 'answers-list', "array( 'title' => 'Ответы', 'per_page' => 6 )" ) } ) ) ); update_post_meta( $id, '_wp_page_template', 'templates/questions.php' ); echo $id;` );
 		created.push( listPage );
