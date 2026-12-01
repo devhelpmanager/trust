@@ -73,7 +73,7 @@
 
 Тесты (`wp-theme/tests/`, все сразу — `npm test`): smoke, settings, header, header-mobile, footer,
 callback, faq, content-types, blog-fields, cases-reviews, team-questions, page-types, seo,
-breadcrumbs, sitemap, schema, leads, notifications, cookie, heroes, heroes-pages, service-blocks, service-page, content-blocks, form-blocks, list-blocks, calculator, shared-blocks, about-blocks, team-blocks, reviews-blocks, career-blocks, contacts-blocks, documents, portfolio, case-blocks, answers-blocks, blog, post, comments, rubric, tag, author, answer, case, visual — 46 тестов, 2044 проверки, все проходят (полный прогон 01.12.2026, после правок крошек и значков позиций). Часть тестов: `node run-all.js smoke header faq`.
+breadcrumbs, sitemap, schema, leads, notifications, cookie, heroes, heroes-pages, service-blocks, service-page, content-blocks, form-blocks, list-blocks, calculator, shared-blocks, about-blocks, team-blocks, reviews-blocks, career-blocks, contacts-blocks, documents, portfolio, case-blocks, answers-blocks, blog, post, comments, rubric, tag, author, answer, case, notfound, search, visual — 48 тестов, 2095 проверок, все проходят (полный прогон 01.12.2026, шаг 5.9; тесты настроек, комментариев и тега перезапущены отдельно: первый не знал новую вкладку «Страница 404», у второго один раз не дождалась ответа стенда страница админки, третий ждал порядок демо-записей, зависящий от времени импорта, — исправлен). Часть тестов: `node run-all.js smoke header faq`.
 Тесты, кроме cookie, запускают браузер с уже сделанным выбором cookie (`launch()` в `lib.js`). Тесты в начале убирают остатки
 прерванного прогона; `fetch` в тестах всегда дочитывает ответ (иначе Node 22 иногда падает).
 
