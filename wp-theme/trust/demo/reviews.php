@@ -28,7 +28,8 @@ $trust_results = array(
 	'support' => array( '[N задач закрыто]', '[Работаем N лет]' ),
 );
 
-$trust_day   = static fn( int $days ): string => wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
+// Даты — N дней до постоянной даты Trust\Demo\Importer::DATE_ANCHOR (не от дня импорта).
+$trust_day   = static fn( int $days ): string => Trust\Demo\Importer::days_ago( $days );
 $trust_scan  = '{image:letter-scan.jpg|Благодарственное письмо — скан-заглушка}';
 $trust_older = 40; // Отзывы кейсов и блока «Отзывы клиентов» — старше отзывов списка.
 

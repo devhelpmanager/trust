@@ -7,7 +7,8 @@
  *
  * Поле terms — ключи демо-терминов из demo/terms.php; {post:review:ключ} — ID демо-отзыва.
  * Скриншоты сайтов трёх кейсов с позициями — из seo-bloki/images (шаг 4.7), обложки — на шаге 4.16;
- * команда проекта — {post:team:ключ} из demo/team.php.
+ * команда проекта — {post:team:ключ} из demo/team.php. Разделы страницы кейса: у «Ремонта квартир» —
+ * из макета keys.html (шаг 4.17), у остальных — те же разделы с заглушками (шаг 6.1).
  *
  * @package Trust
  */
@@ -184,6 +185,116 @@ $trust_repair_blocks = array(
 	array( 'case-team', array() ),
 );
 
+// Разделы остальных кейсов (шаг 6.1; в макетах полностью есть только кейс «Ремонт квартир»): те же
+// разделы с заглушками […]. «Результат» — таблица «до / после» без графиков. «Динамика ключевых
+// слов», «Слово клиенту» и «Кто работал над проектом» берут позиции, отзыв и команду из полей
+// кейса: нет данных — нет и раздела.
+$trust_case_blocks = array(
+	array(
+		'case-task',
+		array(
+			'eyebrow'  => 'Задача',
+			'title'    => 'С чем пришёл клиент',
+			'text'     => '<p>[Описание клиента и запроса: чем занимается компания, кто её клиенты, какую задачу поставили — 2–3 предложения.]</p>',
+			'problems' => array(
+				array( 'text' => '[Проблема 1 — одно предложение.]' ),
+				array( 'text' => '[Проблема 2 — одно предложение.]' ),
+				array( 'text' => '[Проблема 3 — одно предложение.]' ),
+			),
+		),
+	),
+	array(
+		'case-obstacles',
+		array(
+			'eyebrow' => 'Аудит',
+			'title'   => 'Что мешало росту',
+			'cards'   => array(
+				array(
+					'number' => '[N]',
+					'label'  => '[что нашли при аудите — 1]',
+				),
+				array(
+					'number' => '[N]',
+					'label'  => '[что нашли при аудите — 2]',
+				),
+				array(
+					'number' => '[N]',
+					'label'  => '[что нашли при аудите — 3]',
+				),
+				array(
+					'number' => '[N]',
+					'label'  => '[что нашли при аудите — 4]',
+				),
+			),
+		),
+	),
+	array(
+		'case-work',
+		array(
+			'eyebrow' => 'Работы',
+			'title'   => 'Что сделали',
+			'steps'   => array(
+				array(
+					'term'  => 'Месяц 1',
+					'title' => '[Этап работ 1]',
+					'text'  => '[Что сделали на этапе — 1–2 предложения.]',
+				),
+				array(
+					'term'  => 'Месяцы 2–3',
+					'title' => '[Этап работ 2]',
+					'text'  => '[Что сделали на этапе — 1–2 предложения.]',
+				),
+				array(
+					'term'  => 'Каждый месяц',
+					'title' => 'Аналитика и отчёты',
+					'text'  => 'Настроили цели в Метрике. После каждого этапа — отчёт и созвон с клиентом.',
+				),
+			),
+		),
+	),
+	array(
+		'case-results',
+		array(
+			'eyebrow'   => 'Результат',
+			'title'     => 'Что получилось за [N] месяцев',
+			'col_after' => 'Через [N] мес.',
+			'rows'      => array(
+				array(
+					'metric' => '[Показатель 1]',
+					'before' => '[N]',
+					'after'  => '[N]',
+				),
+				array(
+					'metric' => '[Показатель 2]',
+					'before' => '[N]',
+					'after'  => '[N]',
+				),
+				array(
+					'metric' => '[Показатель 3]',
+					'before' => '[N]',
+					'after'  => '[N]',
+				),
+			),
+		),
+	),
+	array( 'case-positions', array() ),
+	array( 'case-quote', array() ),
+	array( 'case-team', array() ),
+);
+
+/**
+ * Команда проекта: сотрудники из demo/team.php (должность — из карточки сотрудника).
+ *
+ * @param string ...$keys Ключи демо-сотрудников.
+ */
+$trust_case_team = static fn( string ...$keys ): array => array_map(
+	static fn( string $key ): array => array(
+		'member' => '{post:team:' . $key . '}',
+		'role'   => '',
+	),
+	$keys
+);
+
 return array(
 	array(
 		'key'       => 'repair',
@@ -279,7 +390,9 @@ return array(
 			'trust_positions_date'   => '20261101',
 			'trust_screenshot'       => '{image:project-dental.jpg|Главная страница сайта стоматологической клиники}',
 			'trust_review'           => '{post:review:case-dental}',
+			'trust_team'             => $trust_case_team( 'seo-specialist', 'content' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 	array(
 		'key'       => 'furniture',
@@ -305,7 +418,9 @@ return array(
 			'trust_positions_region' => '[Регион]',
 			'trust_positions_date'   => '20261101',
 			'trust_screenshot'       => '{image:project-shop.jpg|Главная страница сайта интернет-магазина мебели}',
+			'trust_team'             => $trust_case_team( 'designer', 'frontend', 'ppc' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 	array(
 		'key'       => 'auto',
@@ -320,7 +435,9 @@ return array(
 			'trust_client'  => '[Название проекта]',
 			'trust_niche'   => 'Автосервис',
 			'trust_results' => $trust_results( '−[N]%', 'цена заявки', '[N]', 'заявок в месяц' ),
+			'trust_team'    => $trust_case_team( 'ppc', 'analyst' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 	array(
 		'key'       => 'law',
@@ -335,7 +452,9 @@ return array(
 			'trust_client'  => '[Название проекта]',
 			'trust_niche'   => 'Юридическая компания',
 			'trust_results' => $trust_results( '+[N]%', 'трафика из поиска', '[N]', 'упоминаний в ответах ИИ' ),
+			'trust_team'    => $trust_case_team( 'seo-senior', 'content' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 	array(
 		'key'       => 'school',
@@ -350,7 +469,9 @@ return array(
 			'trust_client'  => '[Название проекта]',
 			'trust_niche'   => 'Онлайн-школа английского',
 			'trust_results' => $trust_results( '[N]%', 'конверсия в заявку', '[N] $', 'цена заявки' ),
+			'trust_team'    => $trust_case_team( 'designer', 'frontend', 'ppc' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 	array(
 		'key'       => 'factory',
@@ -365,7 +486,9 @@ return array(
 			'trust_client'  => '[Название проекта]',
 			'trust_niche'   => 'Завод металлоконструкций',
 			'trust_results' => $trust_results( '+[N]%', 'запросов на расчёт', '[N]', 'страниц в индексе' ),
+			'trust_team'    => $trust_case_team( 'designer', 'backend', 'seo-specialist-2' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 	array(
 		'key'       => 'beauty',
@@ -380,7 +503,9 @@ return array(
 			'trust_client'  => '[Название проекта]',
 			'trust_niche'   => 'Студия красоты',
 			'trust_results' => $trust_results( '[N]', 'задач в месяц', '[N] с', 'загрузка страницы' ),
+			'trust_team'    => $trust_case_team( 'frontend', 'seo-specialist-2' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 	array(
 		'key'       => 'flowers',
@@ -395,6 +520,8 @@ return array(
 			'trust_client'  => '[Название проекта]',
 			'trust_niche'   => 'Цветочный интернет-магазин',
 			'trust_results' => $trust_results( '+[N]%', 'заказов из поиска', '[N]', 'запросов в топ-10' ),
+			'trust_team'    => $trust_case_team( 'seo-specialist', 'backend' ),
 		),
+		'blocks'    => $trust_case_blocks,
 	),
 );

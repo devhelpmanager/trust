@@ -198,7 +198,7 @@ async function pick( page, field, search, option ) {
 			) );` );
 		check( 'Демо: 15 сотрудников по порядку макета, 3 руководителя', demo.team === 15 && demo.first === 'ceo' && demo.leaders === 3, JSON.stringify( demo ) );
 		check( 'Демо: 6 вакансий, у каждой три раздела', demo.vacancies === 6 && demo.sections === 6 );
-		check( 'Демо: 20 опубликованных вопросов со специалистом и 1 на утверждении', demo.questions === 20 && demo.experts === 20 && demo.pending === 1 );
+		check( 'Демо: 21 опубликованный вопрос со специалистом (20 из макета и один для пагинации) и 1 на утверждении', demo.questions === 21 && demo.experts === 21 && demo.pending === 1, JSON.stringify( [ demo.questions, demo.experts, demo.pending ] ) );
 		check( 'Демо: команда кейса «Ремонт квартир»',
 			demo.caseTeam.join() === 'seo-specialist,designer,frontend', JSON.stringify( demo.caseTeam ) );
 		const pages = [ '/komanda/seo-senior/', wp( 'post', 'list', `--post__in=${ q1 }`, '--post_type=question', '--field=url' ).replace( URL, '' ) ];

@@ -245,6 +245,201 @@ $trust_directions = array(
 	),
 );
 
+// Общие блоки страниц услуг (тексты страницы «Технический аудит», holst-stranitsy/Main): они про
+// агентство, а не про аудит, поэтому одни на всех услугах. «Этапы работы»: четыре этапа общие,
+// последний («Отчёт» на аудите) у каждой страницы свой.
+$trust_stage_rows = array(
+	array(
+		'picture' => 'application',
+		'title'   => 'Заявка',
+		'short'   => 'Оставляете заявку на сайте или звоните нам',
+		'detail'  => 'Уточняем задачу, адрес сайта и желаемые сроки. Если услуга не подходит под вашу ситуацию, скажем об этом сразу и предложим подходящую.',
+	),
+	array(
+		'picture' => 'analysis',
+		'title'   => 'Анализ и предложение',
+		'short'   => 'Изучаем сайт и готовим коммерческое предложение',
+		'detail'  => 'Смотрим сайт, нишу и конкурентов, определяем объём работ. В предложении — состав работ, сроки и фиксированная стоимость.',
+	),
+	array(
+		'picture' => 'contract',
+		'title'   => 'Договор',
+		'short'   => 'Фиксируем состав работ, сроки и стоимость',
+		'detail'  => 'Закрепляем в договоре состав работ, стоимость и даты сдачи этапов. После подписания запрашиваем доступы к сайту и сервисам аналитики.',
+	),
+	array(
+		'picture' => 'work',
+		'title'   => 'Выполнение работ',
+		'short'   => 'Специалист выполняет работы по согласованному плану',
+		'detail'  => 'Ответственный специалист на связи и сообщает о важных находках сразу, не дожидаясь финального отчёта.',
+	),
+);
+
+/**
+ * «Этапы работы»: общие этапы и последний — свой у страницы.
+ *
+ * @param string $lead Вводный текст.
+ * @param array  $last Последний этап (picture, title, short, detail, result).
+ */
+$trust_stages = static fn( string $lead, array $last ): array => array(
+	'stages',
+	array(
+		'anchor'  => 'stages',
+		'eyebrow' => 'Как мы работаем',
+		'title'   => 'Этапы работы',
+		'lead'    => $lead,
+		'stages'  => array_merge( $trust_stage_rows, array( $last ) ),
+	),
+);
+
+$trust_advantages = array(
+	'advantages',
+	array(
+		'anchor'  => 'advantages',
+		'eyebrow' => 'Почему мы',
+		'title'   => 'Наши преимущества',
+		'items'   => array(
+			array(
+				'icon'  => 'eye',
+				'title' => 'Прозрачный состав работ',
+				'text'  => 'Публикуем полный список работ по каждой услуге. Вы заранее знаете, за что платите.',
+			),
+			array(
+				'icon'  => 'tag',
+				'title' => 'Фиксированная стоимость',
+				'text'  => 'Цена закрепляется в договоре и не меняется в процессе работы.',
+			),
+			array(
+				'icon'  => 'report',
+				'title' => 'Отчёт после каждого этапа',
+				'text'  => 'Показываем, что сделано, какие проблемы найдены и что их исправление даст сайту.',
+			),
+			array(
+				'icon'  => 'headset',
+				'title' => 'Один ответственный специалист',
+				'text'  => 'Ведёт проект от брифа до финального отчёта и остаётся на связи на всех этапах.',
+			),
+			array(
+				'icon'  => 'layers',
+				'title' => 'SEO, сайты и реклама в одной команде',
+				'text'  => 'Доработки сайта, продвижение и контекстная реклама согласуются внутри команды, а не между разными подрядчиками.',
+			),
+			array(
+				'icon'  => 'shield',
+				'title' => 'Работаем по договору',
+				'text'  => 'Официальный договор, закрывающие документы и чёткие сроки по каждому этапу.',
+			),
+		),
+	),
+);
+
+$trust_contact_swipe = array(
+	'contact-swipe',
+	array(
+		'anchor'            => 'callback',
+		'eyebrow'           => 'Связаться с нами',
+		'title'             => 'Перезвоним и ответим на ваши вопросы',
+		'lead'              => 'Оставьте имя и телефон — специалист свяжется с вами и поможет выбрать услугу.',
+		'form_title'        => 'Обратный звонок',
+		'name_placeholder'  => 'Ваше имя',
+		'phone_placeholder' => '+1 000 000 00 00',
+		'swipe_label'       => 'Свайпните',
+		'sending'           => 'Отправка…',
+		'success_title'     => 'Заявка отправлена',
+		'success_text'      => 'Мы перезвоним вам в ближайшее время',
+		'again'             => 'Отправить ещё одну заявку',
+	),
+);
+
+$trust_blog = array(
+	'posts',
+	array(
+		'anchor'     => 'blog',
+		'eyebrow'    => 'Блог',
+		'title'      => 'Наш блог',
+		'view'       => 'blog',
+		'source'     => 'latest',
+		'count'      => 5,
+		'more_label' => 'Все статьи',
+	),
+);
+
+// «Не нашли ответ? Задайте вопрос» под частыми вопросами — на страницу вопросов.
+$trust_faq_more = array(
+	'title'  => 'Не нашли ответ? Задайте вопрос',
+	'url'    => '{page:seo/voprosy}',
+	'target' => '',
+);
+
+/**
+ * Страница услуги без макета (ТЗ, Приложение Б: «создаёт их как страницы типа „Услуга“ с набором
+ * блоков по умолчанию и заглушками»): блоки типа «Услуга» (Trust\Page_Types) по порядку — первый
+ * экран, «Что включает услуга» и вопросы с заглушками […], общие этапы, преимущества, «Кнопка
+ * связи» и «Наш блог».
+ *
+ * @param array $extra Свои блоки страницы — сразу после первого экрана.
+ */
+$trust_service_stub = static function ( array $extra = array() ) use ( $trust_service_hero, $trust_lines, $trust_stages, $trust_advantages, $trust_faq_more, $trust_contact_swipe, $trust_blog ): array {
+	$work = static fn( string $icon, int $n ): array => array(
+		'icon'        => $icon,
+		'title'       => '[Работа ' . $n . ']',
+		'description' => '[Что входит в работу и какой результат получит клиент — 1–2 предложения.]',
+		'price'       => 'от X XXX $',
+		'checks'      => $trust_lines( '[Что делаем — пункт 1]', '[Что делаем — пункт 2]', '[Что делаем — пункт 3]' ),
+	);
+	$qa   = static fn( string $question, string $answer ): array => array(
+		'question' => $question,
+		'answer'   => '<p>' . $answer . '</p>',
+	);
+	return array_merge(
+		array( $trust_service_hero() ),
+		$extra,
+		array(
+			array(
+				'service-includes',
+				array(
+					'anchor'       => 'includes',
+					'eyebrow'      => 'Состав услуги',
+					'title'        => 'Что входит в услугу',
+					'lead'         => 'Нажмите на работу, чтобы узнать подробности.',
+					'checks_label' => 'Что делаем',
+					'more_label'   => 'Подробнее',
+					'items'        => array( $work( 'layout', 1 ), $work( 'code', 2 ), $work( 'chart', 3 ), $work( 'support', 4 ) ),
+				),
+			),
+			$trust_stages(
+				'Пять шагов от заявки до результата. Нажмите на этап, чтобы узнать, что на нём происходит.',
+				array(
+					'picture' => 'report',
+					'title'   => 'Результат',
+					'short'   => 'Сдаём работы и показываем, что получилось',
+					'detail'  => 'Передаём отчёт: что сделано и что это даёт сайту. Разбираем его вместе и отвечаем на вопросы.',
+					'result'  => 1,
+				)
+			),
+			$trust_advantages,
+			array(
+				'faq',
+				array(
+					'anchor'    => 'faq',
+					'eyebrow'   => 'Вопрос — ответ',
+					'title'     => 'Частые вопросы',
+					'lead'      => 'Собрали ответы на вопросы, которые клиенты задают чаще всего.',
+					'more_link' => $trust_faq_more,
+					'questions' => array(
+						$qa( 'Сколько стоит услуга?', 'Стоимость зависит от объёма работ. Точную цену называем в коммерческом предложении после знакомства с задачей и фиксируем в договоре.' ),
+						$qa( 'Сколько времени занимает работа?', 'Сроки зависят от задачи. Даты каждого этапа указываем в коммерческом предложении и закрепляем в договоре до начала работ.' ),
+						$qa( 'Как вы отчитываетесь о работе?', 'После каждого этапа присылаем отчёт: что сделано и что это даёт. Разбираем его вместе и отвечаем на вопросы.' ),
+						$qa( 'Можно начать с небольшой задачи?', 'Да. Можно начать с одной работы из состава услуги, посмотреть на результат и потом решить, продолжать ли дальше.' ),
+					),
+				),
+			),
+			$trust_contact_swipe,
+			$trust_blog,
+		)
+	);
+};
+
 return array(
 	// Демо-главная (макета нет — ТЗ, раздел 20: главную собирают из блоков). Назначается
 	// «Главной страницей» в «Настройки → Чтение», блог — «Страницей записей» (шаг 5.1).
@@ -296,18 +491,7 @@ return array(
 					'more_label' => 'Все отзывы',
 				),
 			),
-			array(
-				'posts',
-				array(
-					'anchor'     => 'blog',
-					'eyebrow'    => 'Блог',
-					'title'      => 'Наш блог',
-					'view'       => 'blog',
-					'source'     => 'latest',
-					'count'      => 5,
-					'more_label' => 'Все статьи',
-				),
-			),
+			$trust_blog,
 			array( 'cta', array( 'background' => 'white' ) ),
 		),
 	),
@@ -316,13 +500,13 @@ return array(
 		'path'   => 'dizayn',
 		'title'  => 'Дизайн',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'sozdanie-saytov',
 		'title'  => 'Создание сайтов',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'site-support',
@@ -333,7 +517,7 @@ return array(
 			'path'  => 'soprovozhdenie-saytov',
 			'title' => 'Сопровождение сайтов',
 		),
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'seo',
@@ -711,88 +895,17 @@ return array(
 					),
 				),
 			),
-			array(
-				'stages',
+			$trust_stages(
+				'Пять шагов от заявки до отчёта. Нажмите на этап, чтобы узнать, что на нём происходит.',
 				array(
-					'anchor'  => 'stages',
-					'eyebrow' => 'Как мы работаем',
-					'title'   => 'Этапы работы',
-					'lead'    => 'Пять шагов от заявки до отчёта. Нажмите на этап, чтобы узнать, что на нём происходит.',
-					'stages'  => array(
-						array(
-							'picture' => 'application',
-							'title'   => 'Заявка',
-							'short'   => 'Оставляете заявку на сайте или звоните нам',
-							'detail'  => 'Уточняем задачу, адрес сайта и желаемые сроки. Если услуга не подходит под вашу ситуацию, скажем об этом сразу и предложим подходящую.',
-						),
-						array(
-							'picture' => 'analysis',
-							'title'   => 'Анализ и предложение',
-							'short'   => 'Изучаем сайт и готовим коммерческое предложение',
-							'detail'  => 'Смотрим сайт, нишу и конкурентов, определяем объём работ. В предложении — состав работ, сроки и фиксированная стоимость.',
-						),
-						array(
-							'picture' => 'contract',
-							'title'   => 'Договор',
-							'short'   => 'Фиксируем состав работ, сроки и стоимость',
-							'detail'  => 'Закрепляем в договоре состав работ, стоимость и даты сдачи этапов. После подписания запрашиваем доступы к сайту и сервисам аналитики.',
-						),
-						array(
-							'picture' => 'work',
-							'title'   => 'Выполнение работ',
-							'short'   => 'Специалист выполняет работы по согласованному плану',
-							'detail'  => 'Ответственный специалист на связи и сообщает о важных находках сразу, не дожидаясь финального отчёта.',
-						),
-						array(
-							'picture' => 'report',
-							'title'   => 'Отчёт',
-							'short'   => 'Передаём отчёт с найденными проблемами и рекомендациями',
-							'detail'  => 'В отчёте — что проверено, какие ошибки найдены, как их исправить и в каком порядке. Разбираем его вместе и отвечаем на вопросы.',
-							'result'  => 1,
-						),
-					),
-				),
+					'picture' => 'report',
+					'title'   => 'Отчёт',
+					'short'   => 'Передаём отчёт с найденными проблемами и рекомендациями',
+					'detail'  => 'В отчёте — что проверено, какие ошибки найдены, как их исправить и в каком порядке. Разбираем его вместе и отвечаем на вопросы.',
+					'result'  => 1,
+				)
 			),
-			array(
-				'advantages',
-				array(
-					'anchor'  => 'advantages',
-					'eyebrow' => 'Почему мы',
-					'title'   => 'Наши преимущества',
-					'items'   => array(
-						array(
-							'icon'  => 'eye',
-							'title' => 'Прозрачный состав работ',
-							'text'  => 'Публикуем полный список работ по каждой услуге. Вы заранее знаете, за что платите.',
-						),
-						array(
-							'icon'  => 'tag',
-							'title' => 'Фиксированная стоимость',
-							'text'  => 'Цена закрепляется в договоре и не меняется в процессе работы.',
-						),
-						array(
-							'icon'  => 'report',
-							'title' => 'Отчёт после каждого этапа',
-							'text'  => 'Показываем, что сделано, какие проблемы найдены и что их исправление даст сайту.',
-						),
-						array(
-							'icon'  => 'headset',
-							'title' => 'Один ответственный специалист',
-							'text'  => 'Ведёт проект от брифа до финального отчёта и остаётся на связи на всех этапах.',
-						),
-						array(
-							'icon'  => 'layers',
-							'title' => 'SEO, сайты и реклама в одной команде',
-							'text'  => 'Доработки сайта, продвижение и контекстная реклама согласуются внутри команды, а не между разными подрядчиками.',
-						),
-						array(
-							'icon'  => 'shield',
-							'title' => 'Работаем по договору',
-							'text'  => 'Официальный договор, закрывающие документы и чёткие сроки по каждому этапу.',
-						),
-					),
-				),
-			),
+			$trust_advantages,
 			// Калькулятор стоимости (шаг 4.8, макет seo-bloki/13): на него ведёт кнопка «Рассчитать
 			// стоимость» первого экрана (#calculator). Тексты, варианты и цены — по умолчанию из блока.
 			array(
@@ -811,11 +924,7 @@ return array(
 					'eyebrow'   => 'Вопрос — ответ',
 					'title'     => 'Частые вопросы',
 					'lead'      => 'Собрали ответы на вопросы, которые клиенты задают чаще всего.',
-					'more_link' => array(
-						'title'  => 'Не нашли ответ? Задайте вопрос',
-						'url'    => '{page:seo/voprosy}',
-						'target' => '',
-					),
+					'more_link' => $trust_faq_more,
 					'questions' => array(
 						array(
 							'question' => 'Сколько времени занимает технический аудит?',
@@ -844,35 +953,8 @@ return array(
 					),
 				),
 			),
-			array(
-				'contact-swipe',
-				array(
-					'anchor'            => 'callback',
-					'eyebrow'           => 'Связаться с нами',
-					'title'             => 'Перезвоним и ответим на ваши вопросы',
-					'lead'              => 'Оставьте имя и телефон — специалист свяжется с вами и поможет выбрать услугу.',
-					'form_title'        => 'Обратный звонок',
-					'name_placeholder'  => 'Ваше имя',
-					'phone_placeholder' => '+1 000 000 00 00',
-					'swipe_label'       => 'Свайпните',
-					'sending'           => 'Отправка…',
-					'success_title'     => 'Заявка отправлена',
-					'success_text'      => 'Мы перезвоним вам в ближайшее время',
-					'again'             => 'Отправить ещё одну заявку',
-				),
-			),
-			array(
-				'posts',
-				array(
-					'anchor'     => 'blog',
-					'eyebrow'    => 'Блог',
-					'title'      => 'Наш блог',
-					'view'       => 'blog',
-					'source'     => 'latest',
-					'count'      => 5,
-					'more_label' => 'Все статьи',
-				),
-			),
+			$trust_contact_swipe,
+			$trust_blog,
 		),
 	),
 	array(
@@ -880,13 +962,13 @@ return array(
 		'title'  => 'SEO с почасовой оплатой',
 		'type'   => 'service',
 		// «Задать вопрос SEO-специалисту» (шаг 4.9, макет seo-vopros/blok-vopros.html): ведёт на страницу вопросов.
-		'blocks' => array( $trust_service_hero(), array( 'ask', array( 'background' => 'lavender' ) ) ),
+		'blocks' => $trust_service_stub( array( array( 'ask', array( 'background' => 'lavender' ) ) ) ),
 	),
 	array(
 		'path'   => 'seo/za-obem-raboty',
 		'title'  => 'SEO за объём работы',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'seo/voprosy',
@@ -942,55 +1024,56 @@ return array(
 		'seo'    => array(
 			'trust_crumb_title' => 'GEO',
 		),
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'geo/prodvizhenie-v-ii',
 		'title'  => 'Продвижение в ИИ',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'geo/audit-vidimosti',
 		'title'  => 'Аудит видимости',
 		'type'   => 'service',
 		// Короткий бриф (макет seo-bloki/11b): «Получите бесплатный аудит сайта».
-		'blocks' => array(
-			$trust_service_hero(),
+		'blocks' => $trust_service_stub(
 			array(
-				'brief-quick',
 				array(
-					'anchor'  => 'free-audit',
-					'eyebrow' => 'Бесплатный аудит',
-					'title'   => 'Получите бесплатный аудит сайта',
-					'lead'    => 'Укажите адрес сайта — проверим его и пришлём список ключевых ошибок с рекомендациями.',
+					'brief-quick',
+					array(
+						'anchor'  => 'free-audit',
+						'eyebrow' => 'Бесплатный аудит',
+						'title'   => 'Получите бесплатный аудит сайта',
+						'lead'    => 'Укажите адрес сайта — проверим его и пришлём список ключевых ошибок с рекомендациями.',
+					),
 				),
-			),
+			)
 		),
 	),
 	array(
 		'path'   => 'kontekstnaya-reklama',
 		'title'  => 'Контекстная реклама',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'kontekstnaya-reklama/yandeks-direkt',
 		'title'  => 'Яндекс Директ',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'kontekstnaya-reklama/google-reklama',
 		'title'  => 'Google Реклама',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 	array(
 		'path'   => 'ai',
 		'title'  => 'AI-решения',
 		'type'   => 'service',
-		'blocks' => array( $trust_service_hero() ),
+		'blocks' => $trust_service_stub(),
 	),
 
 	// Разделы.

@@ -131,8 +131,9 @@ function pagesState( page ) {
 			date: [ a.querySelector( '.b-answers__date' ).textContent, a.querySelector( 'time' ).getAttribute( 'datetime' ) ],
 			more: [ a.querySelector( '.b-answers__more' ).getAttribute( 'aria-hidden' ), ...[ ...a.querySelectorAll( '.b-answers__more-v' ) ].map( ( v ) => v.textContent.trim() ), a.querySelectorAll( '.b-answers__more svg' ).length ],
 		} ) ) );
-		check( 'Все опубликованные вопросы (20, вопрос «на утверждении» не показан), новые первыми, без пагинации (одна страница)',
-			20 === published && 20 === cards.length && 'Почему Яндекс не индексирует новые страницы каталога?' === cards[ 0 ].h3 && 'Нужно ли закрывать от индексации страницы фильтров?' === cards[ 1 ].h3 && ! await page.locator( '.pager' ).count(), `${ published } / ${ cards.length }` );
+		const pagerPages = await page.locator( '.pager .pager__page' ).count();
+		check( 'Опубликованные вопросы (21, вопрос «на утверждении» не показан), новые первыми, по 20 на странице — пагинация из 2 страниц (демо: 20 вопросов макета и 21-й, шаг 6.1)',
+			21 === published && 20 === cards.length && 'Почему Яндекс не индексирует новые страницы каталога?' === cards[ 0 ].h3 && 'Нужно ли закрывать от индексации страницы фильтров?' === cards[ 1 ].h3 && 2 === pagerPages, `${ published } / ${ cards.length } / ${ pagerPages }` );
 		check( 'Карточка: тема, «Спрашивает Анна», вопрос (H3), начало ответа из «Отрывка», инициалы «ИФ» (скрыты от скринридеров), имя, «ответ от 6 ноября 2026» (datetime), «Читать ответ» / «Ответ» / стрелка (оформление, скрыто от скринридеров), ссылка на ответ',
 			'Индексация' === cards[ 0 ].topic && 'ИндексацияСпрашивает Анна' === cards[ 0 ].meta && cards[ 0 ].excerpt.startsWith( 'Начните с «Исключённых страниц»' ) && 'ИФ,true' === cards[ 0 ].avatar.join() && '[Имя Фамилия]' === cards[ 0 ].name &&
 			'ответ от 6 ноября 2026,2026-11-06' === cards[ 0 ].date.join() && JSON.stringify( cards[ 0 ].more ) === JSON.stringify( [ 'true', '', 'Ответ', 'Читать ответ', 3 ] ) && cards[ 0 ].href.endsWith( '/seo/voprosy/pochemu-yandeks-ne-indeksiruet-novye-stranicy-kataloga/' ), JSON.stringify( cards[ 0 ] ) );
@@ -144,7 +145,10 @@ function pagesState( page ) {
 			return [ list && list.numberOfItems, list && list.itemListElement[ 0 ].name, pg && pg.mainEntity[ '@id' ] === ( list && list[ '@id' ] ) ];
 		} );
 		check( 'Микроразметка: ItemList показанных ответов (20, первым — новый), главное содержимое страницы', JSON.stringify( ld ) === JSON.stringify( [ 20, 'Почему Яндекс не индексирует новые страницы каталога?', true ] ), JSON.stringify( ld ) );
-		check( 'Страница за пределами списка /seo/voprosy/page/2/ — 404', 404 === ( await page.request.get( `${ PAGE }page/2/` ) ).status() );
+		await page.goto( `${ PAGE }page/2/`, { waitUntil: 'networkidle' } );
+		const second = await page.locator( '.b-answers__card h3' ).allTextContents();
+		check( 'Страница 2 — оставшийся (самый старый) вопрос; за пределами списка /seo/voprosy/page/3/ — 404',
+			JSON.stringify( second ) === JSON.stringify( [ 'Как часто обновлять старые статьи в блоге?' ] ) && 404 === ( await page.request.get( `${ PAGE }page/3/` ) ).status(), JSON.stringify( second ) );
 
 		// ===== Раскладка =====
 		const layout = {};

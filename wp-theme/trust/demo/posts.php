@@ -10,7 +10,8 @@
  * автора» на странице «Команда»). Поле meta — служебные метаполя (лайки trust_likes,
  * просмотры trust_views).
  *
- * Даты — от дня импорта назад (в порядке макета), чтобы демо-статьи были самыми новыми.
+ * Даты — в порядке макета, N дней до постоянной даты Trust\Demo\Importer::DATE_ANCHOR (не от дня
+ * импорта — порядок записей не зависит от того, когда импортировано демо).
  * Поле terms — ключи демо-терминов из demo/terms.php.
  *
  * @package Trust
@@ -18,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$trust_day = static fn( int $days ): string => wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
+$trust_day = static fn( int $days ): string => Trust\Demo\Importer::days_ago( $days );
 
 /**
  * Текст статьи-заглушки: вступление и разделы H2.

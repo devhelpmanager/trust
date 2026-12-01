@@ -43,6 +43,26 @@ final class Importer {
 	public const MENUS_RECORD = 'trust_demo_menus';
 
 	/**
+	 * От этой даты отсчитываются даты демо-записей («N дней назад» — days_ago()). Не от дня
+	 * импорта: тогда порядок записей (статьи и ответы на вопросы в списке тега, новые сверху)
+	 * зависел бы от того, в какой день и час импортировано демо. Время — 10:00 (у демо-вопросов
+	 * своё — 12:00 их дня). Местное время сайта.
+	 */
+	public const DATE_ANCHOR = '2026-12-01 10:00:00';
+
+	/**
+	 * Дата демо-записи: за $days дней и $hours часов до DATE_ANCHOR (местное время сайта).
+	 *
+	 * @param int $days  Дней назад.
+	 * @param int $hours Часов назад.
+	 * @return string Y-m-d H:i:s.
+	 */
+	public static function days_ago( int $days, int $hours = 0 ): string {
+		$anchor = new \DateTimeImmutable( self::DATE_ANCHOR, wp_timezone() );
+		return $anchor->modify( sprintf( '-%d days -%d hours', $days, $hours ) )->format( 'Y-m-d H:i:s' );
+	}
+
+	/**
 	 * Адрес демо-страницы политики конфиденциальности.
 	 */
 	private const PRIVACY_PAGE_PATH = 'politika-konfidencialnosti';
@@ -180,7 +200,6 @@ final class Importer {
 			'skipped' => array(),
 			'forced'  => array(),
 		);
-		$now    = time();
 
 		foreach ( $items as $index => $item ) {
 			$key  = $item['key'];
@@ -223,9 +242,10 @@ final class Importer {
 				if ( isset( $item['slug'] ) ) {
 					$data['post_name'] = $item['slug'];
 				}
+				// Без своей даты — по часу назад от DATE_ANCHOR в порядке демо-данных (первая — новее).
 				if ( ! isset( $item['date'] ) ) {
-					$data['post_date_gmt'] = gmdate( 'Y-m-d H:i:s', $now - ( $index + 1 ) * HOUR_IN_SECONDS );
-					$data['post_date']     = get_date_from_gmt( $data['post_date_gmt'] );
+					$data['post_date']     = self::days_ago( 0, $index + 1 );
+					$data['post_date_gmt'] = get_gmt_from_date( $data['post_date'] );
 				}
 				$id = wp_insert_post( wp_slash( $data ), true );
 				if ( is_wp_error( $id ) ) {
