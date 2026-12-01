@@ -116,6 +116,13 @@ async function compare( page, o ) {
 				'index' => wp_parse_url( get_term_link( get_term_by( 'slug', 'indeksaciya', 'category' ) ), PHP_URL_PATH ),
 				'ask'   => Trust\\Block_Texts::page_url( 'ask_page', 'questions' ),
 				'read'  => Trust\\Blog::reading_time( get_page_by_path( 'robots-txt-proverka', OBJECT, 'post' ) ),
+				// Порядок материалов тега по дате (новые сверху): даты демо-статей считаются от дня и
+				// часа импорта, у демо-вопросов — постоянные, поэтому порядок статей и ответов
+				// между собой зависит от того, когда импортировано демо.
+				'order' => array_map(
+					static fn( $p ) => array( 'question' === $p->post_type ? 'answer' : 'post', wp_parse_url( get_permalink( $p ), PHP_URL_PATH ) ),
+					get_posts( array( 'post_type' => array( 'post', 'question' ), 'tag_id' => get_term_by( 'slug', 'robots-txt', 'post_tag' )->term_id, 'posts_per_page' => -1, 'orderby' => 'date', 'order' => 'DESC' ) )
+				),
 			) );
 		` );
 
@@ -133,8 +140,8 @@ async function compare( page, o ) {
 				JSON.stringify( s.filters ) === JSON.stringify( [ [ 'Все', '8', 'true', '/blog/teg/robots-txt/' ], [ 'Статьи', '4', null, '/blog/teg/robots-txt/?type=posts' ], [ 'Ответы на вопросы', '4', null, '/blog/teg/robots-txt/?type=answers' ] ] ),
 			JSON.stringify( s.filters ) );
 		const types = s.cards.map( ( c ) => c.type );
-		check( 'Список: статьи и ответы вместе, новые сверху (8 карточек)',
-			8 === s.cards.length && JSON.stringify( types ) === JSON.stringify( [ 'post', 'post', 'post', 'answer', 'answer', 'post', 'answer', 'answer' ] ) && '/blog/robots-txt-proverka/' === s.cards[ 0 ].href,
+		check( 'Список: статьи и ответы вместе, новые сверху (8 карточек, порядок — по дате, как в базе)',
+			8 === s.cards.length && JSON.stringify( s.cards.map( ( c ) => [ c.type, c.href ] ) ) === JSON.stringify( expect.order ) && types.includes( 'post' ) && types.includes( 'answer' ) && '/blog/robots-txt-proverka/' === s.cards[ 0 ].href,
 			JSON.stringify( s.cards.map( ( c ) => [ c.type, c.title ] ) ) );
 		const post = s.cards[ 0 ];
 		const answer = s.cards.find( ( c ) => 'answer' === c.type );
