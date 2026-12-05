@@ -58,7 +58,7 @@ final class Answer_Page {
 		if ( ! is_singular( 'question' ) ) {
 			return;
 		}
-		wp_enqueue_style( 'trust-answer', Assets::url( 'assets/css/answer.css' ), array( 'trust-main' ), Assets::version( 'assets/css/answer.css' ) );
+		wp_enqueue_style( 'trust-answer', Assets::url( 'assets/css/answer.css' ), array( 'trust-main', 'trust-content' ), Assets::version( 'assets/css/answer.css' ) );
 		// Карточки «Других ответов» — из блока «Ответы SEO-специалистов»: его стили.
 		$list = \WP_Block_Type_Registry::get_instance()->get_registered( 'trust/answers-list' );
 		foreach ( $list ? $list->style_handles : array() as $handle ) {

@@ -92,6 +92,6 @@ final class Setup {
 			)
 		);
 
-		add_editor_style( array( 'assets/css/main.css', 'assets/css/editor.css' ) );
+		add_editor_style( array( 'assets/css/main.css', 'assets/css/content.css', 'assets/css/editor.css' ) );
 	}
 }

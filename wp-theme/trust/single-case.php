@@ -20,6 +20,7 @@ use Trust\Breadcrumbs;
 use Trust\Case_Page;
 use Trust\Cases;
 use Trust\Cases_Grid;
+use Trust\Content;
 use Trust\Icons;
 use Trust\Page_Types;
 use Trust\Seo;
@@ -201,7 +202,7 @@ if ( $trust_shot ) :
 			<?php
 			while ( have_posts() ) {
 				the_post();
-				the_content();
+				Content::the_content(); // Текст между разделами — колонкой текста (.prose).
 			}
 			?>
 		</article>

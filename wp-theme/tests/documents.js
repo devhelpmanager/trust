@@ -243,15 +243,16 @@ const clauses = ( items ) => `<!-- wp:list {"ordered":true,"className":"is-style
 			return page.evaluate( () => {
 				const table = document.querySelector( '.doc-content .wp-block-table' );
 				const td = table.querySelector( 'tbody tr:not(.doc-table__group) td:nth-child(3)' );
-				return [ getComputedStyle( table.querySelector( 'thead' ) ).display, getComputedStyle( td, '::before' ).content ];
+				// Карточки: шапка скрыта (видна только программам экранного доступа), ячейки — блоками.
+				return [ getComputedStyle( table.querySelector( 'thead' ) ).position + ':' + getComputedStyle( td ).display, getComputedStyle( td, '::before' ).content ];
 			} );
 		};
 		const at1280 = await cardsAt( 1280 );
 		const at1024 = await cardsAt( 1024 );
 		const at390 = await cardsAt( 390 );
 		await page.setViewportSize( { width: 1280, height: 900 } );
-		check( 'Таблица — карточки там, где колонке текста меньше 640 px: 1024 (рядом содержание) и 390; подпись — название колонки',
-			'none' !== at1280[ 0 ] && 'none' === at1024[ 0 ] && 'none' === at390[ 0 ] && '"Зачем нужен"' === at390[ 1 ], JSON.stringify( [ at1280, at1024, at390 ] ) );
+		check( 'Таблица — карточки там, где таблице меньше 660 px (как в статье): 1024 (рядом содержание) и 390; подпись — название колонки',
+			'static:table-cell' === at1280[ 0 ] && 'absolute:block' === at1024[ 0 ] && 'absolute:block' === at390[ 0 ] && '"Зачем нужен"' === at390[ 1 ], JSON.stringify( [ at1280, at1024, at390 ] ) );
 
 		// Настройки cookie (выбор браузера теста — «только обязательные»).
 		const set = page.locator( '#cookie-settings' );

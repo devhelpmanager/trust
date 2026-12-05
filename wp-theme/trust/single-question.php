@@ -159,7 +159,7 @@ get_header();
 					</ul>
 				<?php endif; ?>
 			</div>
-			<div class="answer-text">
+			<div class="answer-text prose">
 				<?php
 				while ( have_posts() ) {
 					the_post();

@@ -27,7 +27,7 @@ while ( have_posts() ) :
 			</header>
 		<?php endif; ?>
 		<div class="page-entry__content">
-			<?php the_content(); ?>
+			<?php Trust\Content::the_content(); // Текст вне «Блока с текстом» — тоже колонкой текста. ?>
 		</div>
 	</article>
 	<?php

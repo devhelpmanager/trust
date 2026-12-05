@@ -42,7 +42,7 @@ final class Article {
 			return;
 		}
 		wp_enqueue_style( 'trust-blog' );
-		wp_enqueue_style( 'trust-post', Assets::url( 'assets/css/post.css' ), array( 'trust-blog' ), Assets::version( 'assets/css/post.css' ) );
+		wp_enqueue_style( 'trust-post', Assets::url( 'assets/css/post.css' ), array( 'trust-blog', 'trust-content' ), Assets::version( 'assets/css/post.css' ) );
 		// Обложка и картинки текста открываются на весь экран (правка заказчика).
 		wp_enqueue_script( 'trust-lightbox' );
 		wp_enqueue_script(

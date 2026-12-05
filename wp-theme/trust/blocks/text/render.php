@@ -3,8 +3,8 @@
  * Блок «Блок с текстом» (макет holst-blokov/TextBlock, seo-bloki/03-tekst.html).
  *
  * Белая секция, текст в колонке 960 px по центру. Содержимое — вложенные блоки ядра
- * (Trust\Blocks::TEXT_BLOCKS); оформление текста — класс .prose (assets/css/main.css),
- * тот же, что у текста статей.
+ * (Trust\Blocks::TEXT_BLOCKS); оформление текста — общее для всех мест с текстом: класс .prose
+ * (assets/css/content.css), размеры заголовка раздела — .prose--section.
  *
  * Переменные SCF: $block (array), $is_preview (bool), $post_id (int|string).
  *
@@ -28,5 +28,5 @@ $trust_template = array(
 );
 ?>
 <section class="b-text trust-bg-white"<?php echo $trust_anchor ? ' id="' . esc_attr( $trust_anchor ) . '"' : ''; ?>>
-	<InnerBlocks class="b-text__body prose" allowedBlocks="<?php echo esc_attr( wp_json_encode( Blocks::TEXT_BLOCKS ) ); ?>" template="<?php echo esc_attr( wp_json_encode( $trust_template ) ); ?>" />
+	<InnerBlocks class="b-text__body prose prose--section" allowedBlocks="<?php echo esc_attr( wp_json_encode( Blocks::TEXT_BLOCKS ) ); ?>" template="<?php echo esc_attr( wp_json_encode( $trust_template ) ); ?>" />
 </section>

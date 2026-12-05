@@ -245,12 +245,32 @@ const HERO_DOCUMENT_CSS = `
 	.dc-toc a > span:first-child { color: #6E6499 !important; }
 	figure.dc-noprint span[style*="#8A85A0"] { color: #6B6677 !important; }
 `;
-// Таблицы документов — блок «Таблица» WordPress: ширины колонок по тексту (заданных в макете
-// процентов у блока нет), имя cookie не переносится на широком экране.
-const DOC_TABLE_CSS = `
-	.dc-table thead th { width: auto !important; }
-	@container (min-width: 641px) {
-		.dc-table code { white-space: nowrap; overflow-wrap: normal !important; }
+// Таблицы документов — блок «Таблица» WordPress в виде таблицы статьи (шаг 8.1, решение заказчика:
+// эталон текста — статья блога, один вид для всех мест; assets/css/content.css): ширины колонок
+// по тексту (заданных в макете процентов у блока нет), рамка 16 px, шапка лавандовая, код без
+// плашки и без переноса; таблица уже 660 px — строки карточками внутри рамки, подписи — названия
+// колонок моноширинным шрифтом.
+const PROSE_TABLE_CSS = `
+	div.dc-tablewrap { overflow-x: auto !important; border: 1px solid #E0D7F5 !important; border-radius: 16px !important; container-type: inline-size; }
+	.dc-tablewrap .dc-table { min-width: 640px; font-size: 16px !important; line-height: 1.5 !important; }
+	.dc-tablewrap .dc-table :is(th, td) { padding: 14px 18px !important; border: 0 !important; border-top: 1px solid #EFE8FF !important; }
+	.dc-tablewrap .dc-table thead th { width: auto !important; border-top: 0 !important; background: #F3EEFF !important; color: #4C1D95 !important; font-size: 14px !important; }
+	.dc-tablewrap .dc-table tr.dc-tgroup th { padding: 14px 18px 10px !important; font-size: 14px !important; }
+	.dc-tablewrap .dc-table td:has(> code) { font-size: 14px !important; }
+	.dc-tablewrap .dc-table td code { padding: 0 !important; border-radius: 0 !important; background: none !important; color: inherit !important; font-size: inherit !important; white-space: nowrap; overflow-wrap: normal !important; }
+	@container (max-width: 660px) {
+		.dc-tablewrap .dc-table { display: table !important; min-width: 0; }
+		.dc-tablewrap .dc-table thead { display: none !important; }
+		.dc-tablewrap .dc-table :is(tbody, tr, th, td) { display: block !important; }
+		.dc-tablewrap .dc-table tbody tr { margin: 0 !important; padding: 14px 16px !important; border: 0 !important; border-top: 1px solid #EFE8FF !important; border-radius: 0 !important; background: none !important; }
+		.dc-tablewrap .dc-table tbody tr:first-child { border-top: 0 !important; }
+		.dc-tablewrap .dc-table tbody :is(th, td), .dc-tablewrap .dc-table td code { padding: 0 !important; border: 0 !important; white-space: normal; overflow-wrap: anywhere !important; }
+		.dc-tablewrap .dc-table tbody th { margin-bottom: 6px; font-size: 15px !important; line-height: 1.5 !important; }
+		.dc-tablewrap .dc-table td { grid-template-columns: none !important; gap: 0 !important; }
+		.dc-tablewrap .dc-table tbody td + td { margin-top: 10px; }
+		.dc-tablewrap .dc-table td[data-label]::before { display: block; margin-bottom: 2px; color: #6B6677 !important; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px !important; line-height: 1.5 !important; letter-spacing: 0.06em; text-transform: uppercase; }
+		.dc-tablewrap .dc-table tbody tr.dc-tgroup { padding: 16px 16px 10px !important; background: #FBFAFF !important; }
+		.dc-tablewrap .dc-table tbody tr.dc-tgroup th { margin: 0; padding: 0 !important; background: none !important; font-size: 15px !important; }
 	}
 `;
 // Секция «заголовок — карточки — кнопка „Все …“» (template-parts/more-section.php; правка заказчика к
@@ -547,23 +567,21 @@ const MOCKUP_CSS = {
 		section[aria-labelledby="list-title"] a[href="#portfolio"] { display: none !important; }
 	`,
 	'o-nas/oferta.html': HERO_DOCUMENT_CSS,
-	// Таблицы документов в теме одинаковые: отступы ячеек и вид карточек — как в макете согласия.
-	'o-nas/politika-cookie.html': HERO_DOCUMENT_CSS + DOC_TABLE_CSS + `
-		.dc-table th, .dc-table td { padding: 14px 16px !important; }
-		.dc-table tr.dc-tgroup th { padding: 14px 16px 10px !important; }
-		@container (max-width: 640px) {
-			.dc-table tr:not(.dc-tgroup) { margin-bottom: 12px !important; padding: 6px 0 10px !important; }
-			.dc-table tr.dc-tgroup th { padding: 0 !important; }
-			.dc-table td { grid-template-columns: 110px minmax(0, 1fr) !important; padding: 6px 16px !important; }
-		}
+	'o-nas/politika-cookie.html': HERO_DOCUMENT_CSS + PROSE_TABLE_CSS + `
 		/* «Контакты» — «Список определений» карточкой: на телефоне поля 16 px, как у остальных карточек */
 		@media (max-width: 640px) {
 			section:has(#ck-s7) dl { padding: 6px 16px !important; }
 		}
 	`,
 	// Списки определений-карточки в теме одинаковые: подписи 200 px (как «Контакты» в макете).
-	'o-nas/soglasie-pd.html': HERO_DOCUMENT_CSS + DOC_TABLE_CSS + `
+	'o-nas/soglasie-pd.html': HERO_DOCUMENT_CSS + PROSE_TABLE_CSS + `
 		.dc-req dt { flex-basis: 200px !important; }
+		/* Подписи карточек таблицы — названия колонок шапки (Trust\\Document::table()) */
+		@container (max-width: 660px) {
+			.dc-tablewrap .dc-table td:nth-child(2)::before { content: "Какие данные" !important; }
+			.dc-tablewrap .dc-table td:nth-child(3)::before { content: "Где собираем" !important; }
+			.dc-tablewrap .dc-table td:nth-child(4)::before { content: "Сколько храним" !important; }
+		}
 	`,
 	'seo-blog/blog.html': `
 		/* Список статей: отступы секций и H2 «Все статьи» — как у всех блоков (в макете 72 / 88 px
@@ -694,6 +712,18 @@ const MOCKUP_CSS = {
 		article .dc-note { display: grid !important; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px !important; align-items: center !important; }
 		article .dc-note > div { display: contents !important; }
 		article .dc-note > div > p:last-child { grid-column: 1 / -1; }
+		/* Текст ответа — как текст статьи (шаг 8.1, решение заказчика: эталон текста — статья блога;
+		   assets/css/content.css): отступы между элементами, H3 22 px, маркеры — круглые точки,
+		   «Как бы поступил я» — 52 px от текста, заголовок — размером с H2 текста (на телефоне 22 px) */
+		.dc-ans-body { display: block !important; }
+		.dc-ans-body > * { margin: 0 0 18px !important; }
+		.dc-ans-body > p:has(+ ul) { margin-bottom: 14px !important; }
+		.dc-ans-body > h3 { margin: 36px 0 14px !important; font-size: 22px !important; text-wrap: wrap !important; }
+		.dc-ans-body > ul { gap: 10px !important; margin-bottom: 22px !important; }
+		.dc-ans-body > ul > li { gap: 14px !important; }
+		.dc-ans-body > ul > li > span[aria-hidden] { margin-top: 12px !important; border-radius: 999px !important; }
+		.dc-ans-body > .dc-summary { margin: 52px 0 0 !important; }
+		.dc-ans-body > .dc-summary > h3 { font-size: clamp(22px, 2.4vw, 28px) !important; }
 	`,
 	'seo-vopros/vopros-seo.html': `
 		/* «Ответы SEO-специалистов»: отступы секции, шапка и H2 — как у всех блоков (в макете
@@ -812,6 +842,28 @@ const MOCKUP_CSS = {
 	'seo-bloki/03-tekst.html': `
 		section > article { max-width: 960px !important; }
 		section > article > h2 { text-wrap: wrap !important; }
+		/* Текст — как текст статьи (шаг 8.1, решение заказчика: эталон текста — статья блога;
+		   assets/css/content.css, набор .prose--section): отступы между элементами, H3 22 px,
+		   маркеры — круглые точки, шаги — фиолетовые круги 34 px, цитата «С автором» — как в статье */
+		section > article { display: block !important; }
+		section > article > * { margin: 0 0 18px !important; }
+		section > article > h2 { margin: 0 0 24px !important; }
+		section > article > h3 { margin: 36px 0 14px !important; font-size: 22px !important; }
+		section > article > ul { gap: 10px !important; margin-bottom: 22px !important; }
+		section > article > ul > li { gap: 14px !important; }
+		section > article > ul > li > span[aria-hidden] { margin-top: 12px !important; border-radius: 999px !important; }
+		section > article > ol { gap: 20px !important; margin-bottom: 32px !important; }
+		section > article > ol > li { min-height: 34px; }
+		section > article > ol > li > span[aria-hidden] { width: 34px !important; height: 34px !important; background: #6D28D9 !important; font-size: 14px !important; line-height: 1 !important; }
+		section > article > figure { margin-bottom: 24px !important; padding: clamp(24px, 4vw, 36px) !important; border-radius: 22px !important; gap: 18px !important; background: #F8F5FF !important; }
+		section > article > figure > svg { width: 36px; height: 36px; }
+		section > article > figure > figcaption { gap: 12px !important; }
+		section > article > figure > figcaption > span:first-child { width: 40px !important; height: 40px !important; }
+		section > article > figure > figcaption > span:first-child svg { width: 20px; height: 20px; }
+		section > article > figure > figcaption > span:last-child { line-height: 1.3 !important; }
+		section > article > figure > figcaption > span:last-child > span:first-child { font-size: 15px !important; }
+		section > article > aside { margin: 8px 0 32px !important; }
+		section > article > :last-child { margin-bottom: 0 !important; }
 	`,
 	'seo-bloki/10-vopros-otvet.html': `
 		section > div { flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; gap: 40px !important; }

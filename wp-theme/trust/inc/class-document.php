@@ -89,7 +89,7 @@ final class Document {
 		if ( ! self::is_document() ) {
 			return;
 		}
-		wp_enqueue_style( 'trust-document', Assets::url( 'assets/css/document.css' ), array( 'trust-main' ), Assets::version( 'assets/css/document.css' ) );
+		wp_enqueue_style( 'trust-document', Assets::url( 'assets/css/document.css' ), array( 'trust-main', 'trust-content' ), Assets::version( 'assets/css/document.css' ) );
 		wp_enqueue_script(
 			'trust-document',
 			Assets::url( 'assets/js/document.js' ),
@@ -247,7 +247,8 @@ final class Document {
 	 * Таблица (блок «Таблица»): у ячеек data-label — название колонки (на узком экране таблица
 	 * становится карточками, ТЗ п. 8.9); строка, где заполнена только первая ячейка, — подзаголовок
 	 * группы на всю ширину; стиль «Первая колонка — заголовки строк» — первые ячейки строк
-	 * становятся <th scope="row">.
+	 * становятся <th scope="row">, заголовок из одного слова — термин (класс is-term). Работает для
+	 * таблиц везде (статья, ответ, документ, «Блок с текстом»), вид — assets/css/content.css.
 	 *
 	 * @param string $html  Разметка блока.
 	 * @param array  $block Блок.
@@ -282,6 +283,10 @@ final class Document {
 							$attrs = preg_replace( '~\sdata-label="[^"]*"~', '', $cell[2] );
 							$label = $labels[ $i ] ?? '';
 							if ( 0 === $i && $row_headers ) {
+								// Одно слово — термин (моноширинный, без переноса), фраза — жирным текстом.
+								if ( '' !== $texts[0] && ! preg_match( '~\s~u', html_entity_decode( $texts[0], ENT_QUOTES, 'UTF-8' ) ) ) {
+									$attrs = self::add_class( (string) $attrs, 'is-term' );
+								}
 								$out .= '<th scope="row"' . $attrs . '>' . $cell[3] . '</th>';
 								continue;
 							}
@@ -311,5 +316,18 @@ final class Document {
 			'title' => '' !== $title ? $title : get_the_title( $post_id ),
 			'note'  => trim( (string) get_post_meta( $post_id, 'trust_doc_note', true ) ),
 		);
+	}
+
+	/**
+	 * Добавляет класс к атрибутам тега.
+	 *
+	 * @param string $attrs Атрибуты (с ведущим пробелом).
+	 * @param string $name  Класс.
+	 */
+	private static function add_class( string $attrs, string $name ): string {
+		if ( preg_match( '~\sclass="([^"]*)"~', $attrs ) ) {
+			return (string) preg_replace( '~\sclass="([^"]*)"~', ' class="$1 ' . $name . '"', $attrs, 1 );
+		}
+		return $attrs . ' class="' . $name . '"';
 	}
 }

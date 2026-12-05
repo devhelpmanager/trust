@@ -163,7 +163,7 @@ async function compare( page, o ) {
 			JSON.stringify( s.expert ) );
 		check( 'Правка заказчика: теги ответа (ссылки на страницы тегов) — сразу после автора и даты, перед текстом ответа',
 			4 === s.tags.length && JSON.stringify( s.tags ) === JSON.stringify( expect.tags ) &&
-				JSON.stringify( s.tagsPlace ) === JSON.stringify( [ 'answer__head', 'answer__date', 'answer-text', 'Теги ответа' ] ),
+				JSON.stringify( s.tagsPlace ) === JSON.stringify( [ 'answer__head', 'answer__date', 'answer-text prose', 'Теги ответа' ] ),
 			JSON.stringify( [ s.tags, s.tagsPlace ] ) );
 		check( 'Текст ответа: разделы H3 и итог «Как бы поступил я» (H3) — как в макете',
 			JSON.stringify( s.headings ) === JSON.stringify( [ 'H3:1. Посмотрите, что Яндекс знает о новых страницах', 'H3:2. Если страниц нет даже среди исключённых', 'H3:3. Если страницы исключены — действуйте по причине', 'H3:Как бы поступил я' ] ),
@@ -217,7 +217,7 @@ async function compare( page, o ) {
 		const b = await state( page );
 		const bareWidth = await page.evaluate( () => [ Math.round( document.querySelector( '.answer__main' ).getBoundingClientRect().width ), Math.round( document.querySelector( '.answer__inner' ).getBoundingClientRect().width ) ] );
 		check( 'Без тегов и статей — без колонки «Статьи по теме»; своё оповещение в тексте — второго нет; без специалиста и темы — без них',
-			null === b.aside && 1 === b.notices.length && 'Своё оповещение' === b.notices[ 0 ][ 0 ] && 'answer-text' === b.notices[ 0 ][ 3 ] && null === b.expert[ 0 ] && 1 === b.badges.length - 1 && 800 === bareWidth[ 0 ],
+			null === b.aside && 1 === b.notices.length && 'Своё оповещение' === b.notices[ 0 ][ 0 ] && 'answer-text prose' === b.notices[ 0 ][ 3 ] && null === b.expert[ 0 ] && 1 === b.badges.length - 1 && 800 === bareWidth[ 0 ],
 			JSON.stringify( [ b.aside, b.notices, b.expert, b.badges, bareWidth ] ) );
 
 		// ===== Тексты из настроек =====

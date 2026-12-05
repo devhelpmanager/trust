@@ -86,7 +86,7 @@ while ( have_posts() ) :
 						</details>
 					<?php endif; ?>
 
-					<div class="doc-content">
+					<div class="doc-content prose prose--compact">
 						<?php echo $trust_doc['main']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- разметка блоков (the_content). ?>
 					</div>
 				</div>

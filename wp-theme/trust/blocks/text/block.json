@@ -15,7 +15,7 @@
 		"customClassName": false,
 		"jsx": true
 	},
-	"style": "file:./style.css",
+	"style": [ "file:./style.css", "trust-content" ],
 	"viewScript": "trust-lightbox",
 	"acf": {
 		"mode": "preview",

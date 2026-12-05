@@ -41,6 +41,7 @@ final class Theme {
 		Author_Page::register();
 		Answer_Page::register();
 		Case_Page::register();
+		Content::register();
 		Not_Found::register();
 		Team::register();
 		Vacancies::register();

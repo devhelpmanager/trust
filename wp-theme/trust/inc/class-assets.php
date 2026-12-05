@@ -46,9 +46,11 @@ final class Assets {
 	 * Общие стили элементов, которые выводят несколько шаблонов (регистрируются здесь один раз,
 	 * шаблоны подключают их по имени только там, где нужны): карточки статей и элементы блога
 	 * (блог, статья, рубрика, тег, автор, 404, поиск), карточка материала (тег, поиск), страницы
-	 * «404» и «Поиск».
+	 * «404» и «Поиск», оформление текста из редактора (.prose — статья, ответ, документ, «Блок с
+	 * текстом», текст на обычной странице и в кейсе; шаг 8.1).
 	 */
 	public static function register_shared(): void {
+		wp_register_style( 'trust-content', self::url( 'assets/css/content.css' ), array(), self::version( 'assets/css/content.css' ) );
 		wp_register_style( 'trust-blog', self::url( 'assets/css/blog.css' ), array( 'trust-main' ), self::version( 'assets/css/blog.css' ) );
 		wp_register_style( 'trust-materials', self::url( 'assets/css/materials.css' ), array( 'trust-main' ), self::version( 'assets/css/materials.css' ) );
 		wp_register_style( 'trust-not-found', self::url( 'assets/css/not-found.css' ), array( 'trust-main' ), self::version( 'assets/css/not-found.css' ) );

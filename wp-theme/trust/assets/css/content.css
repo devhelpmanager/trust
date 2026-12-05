@@ -1,0 +1,657 @@
+/*
+ * Текст из редактора — один источник оформления для всех мест (ТЗ, раздел 3, п. 9; шаг 8.1 плана):
+ * статья блога (эталон, макет seo-blog/statya.html), ответ на вопрос, документ, «Блок с текстом»,
+ * текст на обычной странице и в кейсе. Контейнер текста — класс .prose. Правила — только для
+ * элементов самого текста (прямые потомки .prose): абзацы и списки внутри блоков темы сохраняют
+ * свои стили.
+ *
+ * Место текста меняет только размеры и отступы — переменными --prose-* (наборы ниже):
+ * .prose--compact — документы (текст 16 px, H2 24 px, как в их макете),
+ * .prose--section — «Блок с текстом» и текст на обычной странице (H2 — как заголовок раздела).
+ * Вид элементов (списки, цитаты, таблицы, картинки, код) — один на всех.
+ *
+ * Стили, которые редактор выбирает у блока («С автором», «Важно», «Пункты документа»,
+ * «Вступление», «Примечание», «Первая колонка — заголовки строк»), тоже здесь: работают везде.
+ */
+
+/* ===== Размеры и отступы ===== */
+
+.prose {
+	--prose-size: 18px;
+	--prose-lh: 1.7;
+	--prose-gap: 18px; /* после абзаца, картинки, блока */
+	--prose-h2: clamp(22px, 2.4vw, 28px);
+	--prose-h2-lh: 1.25;
+	--prose-h2-before: 52px;
+	--prose-h2-after: 18px;
+	--prose-h3: 22px;
+	--prose-h3-lh: 1.3;
+	--prose-h3-before: 36px;
+	--prose-h3-after: 14px;
+	--prose-h4: 19px;
+	--prose-h4-before: 28px;
+	--prose-h4-after: 12px;
+	--prose-list-after: 22px; /* после маркированного списка */
+	--prose-steps-after: 32px; /* после нумерованного списка-шагов */
+	--prose-table-after: 22px;
+	--prose-quote-after: 24px;
+	--prose-before-list: 14px; /* абзац перед списком — ближе */
+	--prose-before-table: 20px; /* абзац перед таблицей и видео */
+	--prose-before-quote: 22px; /* абзац перед цитатой */
+	--prose-h2-before-steps: 22px; /* заголовок перед нумерованным списком */
+	--prose-anchor: calc(var(--sticky-top) + 24px); /* заголовок по якорю — под шапкой (страница с
+	                                                   закреплённой полосой над текстом задаёт свой) */
+	--prose-dot-top: 12px; /* точка маркера — на середине первой строки */
+
+	font-size: var(--prose-size);
+	line-height: var(--prose-lh);
+	color: var(--c-text-2);
+	overflow-wrap: break-word;
+}
+
+/* Документы: компактные размеры, как в их макете (o-nas/*.html) */
+.prose--compact {
+	--prose-size: 16px;
+	--prose-lh: 1.65;
+	--prose-gap: 16px;
+	--prose-h2: clamp(20px, 2.1vw, 24px);
+	--prose-h2-lh: 1.3;
+	--prose-h2-before: 40px;
+	--prose-h2-after: 16px;
+	--prose-h3: 19px;
+	--prose-h3-lh: 1.35;
+	--prose-h3-before: 24px;
+	--prose-h3-after: 16px;
+	--prose-h4: 17px;
+	--prose-h4-before: 20px;
+	--prose-h4-after: 12px;
+	--prose-list-after: 16px;
+	--prose-steps-after: 16px;
+	--prose-table-after: 16px;
+	--prose-quote-after: 16px;
+	--prose-before-list: 16px;
+	--prose-before-table: 16px;
+	--prose-before-quote: 16px;
+	--prose-h2-before-steps: 16px;
+	--prose-dot-top: 9px;
+}
+
+/* «Блок с текстом» и текст на обычной странице: H2 — заголовок раздела страницы */
+.prose--section {
+	--prose-h2: clamp(26px, 3vw, 36px);
+	--prose-h2-lh: 1.2;
+	--prose-h2-after: 24px;
+}
+
+/* ===== Абзацы, ссылки, заголовки ===== */
+
+.prose > :first-child {
+	margin-top: 0;
+}
+
+.prose > :last-child {
+	margin-bottom: 0;
+}
+
+.prose > p {
+	margin: 0 0 var(--prose-gap);
+	text-wrap: pretty;
+}
+
+/* Перед списком — ближе, перед таблицей, цитатой и видео — чуть дальше (как в макете статьи) */
+.prose > p:has(+ :is(ul, ol)) {
+	margin-bottom: var(--prose-before-list);
+}
+
+.prose > p:has(+ :is(.wp-block-table, .b-video)) {
+	margin-bottom: var(--prose-before-table);
+}
+
+.prose > p:has(+ :is(.wp-block-quote, .b-quote)) {
+	margin-bottom: var(--prose-before-quote);
+}
+
+.prose > h2:has(+ ol:not(.is-style-clauses)) {
+	margin-bottom: var(--prose-h2-before-steps);
+}
+
+.prose a:not([class]) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+}
+
+.prose > h2 {
+	margin: var(--prose-h2-before) 0 var(--prose-h2-after);
+	font-family: var(--f-display);
+	font-size: var(--prose-h2);
+	font-weight: 600;
+	line-height: var(--prose-h2-lh);
+	letter-spacing: -0.01em;
+	color: var(--c-text);
+	scroll-margin-top: var(--prose-anchor);
+}
+
+.prose > h3 {
+	margin: var(--prose-h3-before) 0 var(--prose-h3-after);
+	font-size: var(--prose-h3);
+	font-weight: 600;
+	line-height: var(--prose-h3-lh);
+	color: var(--c-text);
+	scroll-margin-top: var(--prose-anchor);
+}
+
+.prose > h4 {
+	margin: var(--prose-h4-before) 0 var(--prose-h4-after);
+	font-size: var(--prose-h4);
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--c-text);
+}
+
+.prose code {
+	padding: 2px 6px;
+	border-radius: 6px;
+	background: var(--c-lavender-2);
+	color: var(--c-violet-dark);
+	font-family: var(--f-mono);
+	font-size: 0.86em;
+}
+
+.prose > :is(p, ul, ol, h3, h4) strong {
+	font-weight: 600;
+	color: var(--c-text);
+}
+
+/* ===== Списки ===== */
+
+/* Маркированный — фиолетовые точки */
+.prose > ul,
+.prose li > ul {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0 0 var(--prose-list-after);
+	padding: 0;
+	list-style: none;
+}
+
+.prose > ul > li,
+.prose li > ul > li {
+	position: relative;
+	padding-left: 22px;
+}
+
+.prose > ul > li::before,
+.prose li > ul > li::before {
+	position: absolute;
+	top: var(--prose-dot-top);
+	left: 0;
+	width: 8px;
+	height: 8px;
+	border-radius: var(--r-pill);
+	background: var(--c-violet);
+	content: "";
+}
+
+/* Нумерованный — шаги: номер в фиолетовом круге, жирное начало пункта — заголовок шага */
+.prose > ol:not(.is-style-clauses),
+.prose li > ol:not(.is-style-clauses) {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	margin: 0 0 var(--prose-steps-after);
+	padding: 0;
+	list-style: none;
+	counter-reset: prose-step;
+}
+
+.prose > ol:not(.is-style-clauses) > li,
+.prose li > ol:not(.is-style-clauses) > li {
+	position: relative;
+	min-height: 34px;
+	padding-left: 50px;
+	counter-increment: prose-step;
+}
+
+.prose > ol:not(.is-style-clauses) > li::before,
+.prose li > ol:not(.is-style-clauses) > li::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: var(--r-pill);
+	background: var(--c-violet);
+	color: var(--c-white);
+	font-family: var(--f-mono);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+	content: counter(prose-step);
+}
+
+.prose > ol:not(.is-style-clauses) > li > strong:first-child {
+	display: block;
+	margin-bottom: 4px;
+	font-size: var(--prose-size);
+}
+
+.prose li > :is(ul, ol) {
+	margin: 10px 0 0;
+}
+
+/* «Пункты документа»: номера «1.», «2.»; в документе с нумерацией разделов — «1.1.», «1.2.» по
+   разделу (H2, document.css) */
+.prose ol.is-style-clauses {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0 0 var(--prose-list-after);
+	padding: 0;
+	list-style: none;
+	counter-reset: doc-point;
+}
+
+.prose ol.is-style-clauses > li {
+	position: relative;
+	min-width: 0;
+	padding-left: 52px;
+	counter-increment: doc-point;
+}
+
+.prose ol.is-style-clauses > li::before {
+	position: absolute;
+	top: 0;
+	left: 0;
+	font-family: var(--f-mono);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: calc(var(--prose-size) * var(--prose-lh));
+	color: var(--c-violet);
+	content: counter(doc-point) ".";
+}
+
+/* ===== Абзацы со стилем ===== */
+
+/* «Вступление»: абзац с полосой слева (макет согласия) */
+.prose .is-style-doc-intro {
+	padding: 24px 26px;
+	border-left: 4px solid var(--c-violet);
+	border-radius: 4px 18px 18px 4px;
+	background: #FBFAFF;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+/* «Примечание»: мелкий серый текст (под таблицей и т. п.) */
+.prose .is-style-doc-note {
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--c-muted);
+}
+
+.prose .is-style-doc-note a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ===== Картинка с подписью ===== */
+
+.prose > figure:where(:not(.b-quote)) {
+	margin: 0 0 var(--prose-gap);
+}
+
+.prose .wp-block-image.aligncenter img {
+	margin-inline: auto;
+}
+
+.prose .wp-block-image.alignright img {
+	margin-left: auto;
+}
+
+/* Рамка — тенью: border увеличил бы высоту картинки. Ширина — своя (маленькая картинка не
+   растягивается, правка заказчика), не больше колонки текста */
+.prose .wp-block-image img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 18px;
+	box-shadow: 0 0 0 1px var(--c-border);
+}
+
+.prose > figure:where(:not(.b-quote)) > figcaption,
+.prose .wp-element-caption {
+	margin: 12px 0 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--c-muted-2);
+	text-align: left;
+}
+
+/* ===== Таблица: рамка со скруглением, шапка лавандовая; узкая колонка — строки карточками ===== */
+
+.prose .wp-block-table {
+	overflow-x: auto;
+	margin: 0 0 var(--prose-table-after);
+	border: 1px solid var(--c-border);
+	border-radius: 16px;
+	container-type: inline-size;
+}
+
+.prose .wp-block-table table {
+	width: 100%;
+	min-width: 640px;
+	border-collapse: collapse;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.prose .wp-block-table :is(th, td) {
+	padding: 14px 18px;
+	border: 0;
+	border-top: 1px solid var(--c-divider);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose .wp-block-table thead {
+	border: 0;
+}
+
+.prose .wp-block-table thead th {
+	border-top: 0;
+	background: var(--c-lavender-2);
+	color: var(--c-violet-deep);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Код в ячейке (пример) — моноширинный текст 14 px без плашки, в одну строку */
+.prose .wp-block-table td:has(> code) {
+	font-size: 14px;
+}
+
+.prose .wp-block-table td code {
+	padding: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	white-space: nowrap;
+}
+
+/* Первая колонка — заголовки строк (стиль «Первая колонка — заголовки строк»): фраза — жирным
+   текстом с переносом; одно слово — термин (класс is-term, Trust\Document::table()) —
+   моноширинным, в одну строку. td:first-child — в редакторе, где ячейки не переделаны в th
+   (на сайте первая ячейка строки — всегда th) */
+.prose .wp-block-table tbody th,
+.prose .wp-block-table.is-style-row-headers tbody td:first-child {
+	color: var(--c-text);
+	font-weight: 600;
+}
+
+.prose .wp-block-table tbody th.is-term {
+	color: var(--c-violet-dark);
+	font-family: var(--f-mono);
+	font-size: 14px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+/* Строка-группа («Необходимые», «Аналитические» — таблицы документов, Trust\Document) */
+.prose .wp-block-table tbody tr.doc-table__group th {
+	padding: 14px 18px 10px;
+	background: #FBFAFF;
+	color: var(--c-violet-dark);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	white-space: normal;
+}
+
+.prose .wp-block-table figcaption,
+.prose .wp-block-table .wp-element-caption {
+	margin: 0;
+	padding: 12px 18px;
+	border-top: 1px solid var(--c-divider);
+}
+
+@container (max-width: 660px) {
+	.prose .wp-block-table table {
+		min-width: 0;
+	}
+
+	.prose .wp-block-table thead {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.prose .wp-block-table :is(tbody, tr, th, td) {
+		display: block;
+	}
+
+	.prose .wp-block-table tbody tr {
+		padding: 14px 16px;
+		border-top: 1px solid var(--c-divider);
+	}
+
+	.prose .wp-block-table tbody tr:first-child {
+		border-top: 0;
+	}
+
+	.prose .wp-block-table tbody :is(th, th.is-term, td),
+	.prose .wp-block-table td code {
+		padding: 0;
+		border-top: 0;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.prose .wp-block-table tbody :is(th, th.is-term) {
+		margin-bottom: 6px;
+		font-size: 15px;
+	}
+
+	.prose .wp-block-table tbody td + td {
+		margin-top: 10px;
+	}
+
+	.prose .wp-block-table td[data-label]::before {
+		display: block;
+		margin-bottom: 2px;
+		color: var(--c-muted-2);
+		font-family: var(--f-mono);
+		font-size: 12px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		content: attr(data-label);
+	}
+
+	.prose .wp-block-table tbody tr.doc-table__group {
+		padding: 16px 16px 10px;
+		background: #FBFAFF;
+	}
+
+	.prose .wp-block-table tbody tr.doc-table__group th {
+		margin: 0;
+		padding: 0;
+		background: none;
+		font-size: 15px;
+	}
+}
+
+/* ===== Цитаты ===== */
+
+/* Цитата по умолчанию */
+.prose > blockquote {
+	margin: 0 0 var(--prose-quote-after);
+	padding-left: 20px;
+	border-left: 3px solid var(--c-violet);
+}
+
+.prose > blockquote p {
+	margin: 0;
+}
+
+.prose > blockquote cite {
+	display: block;
+	margin-top: 8px;
+	font-size: 15px;
+	font-style: normal;
+	color: var(--c-muted);
+}
+
+/* Цитата «С автором»: лавандовая плашка, знак цитаты, автор — инициалы в круге, имя и должность */
+.prose .wp-block-quote.is-style-author {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: clamp(24px, 4vw, 36px);
+	border: 0;
+	border-radius: 22px;
+	background: var(--c-lavender);
+}
+
+.prose .wp-block-quote.is-style-author::before {
+	width: 36px;
+	height: 36px;
+	background: var(--c-violet);
+	content: "";
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 18v-5.5C4 8.4 6.2 6 9.8 5.2l.7 1.6C8.4 7.6 7.4 9 7.3 11H10v7H4zm10 0v-5.5c0-4.1 2.2-6.5 5.8-7.3l.7 1.6c-2.1.8-3.1 2.2-3.2 4.2H20v7h-6z'/%3E%3C/svg%3E") no-repeat center / contain;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 18v-5.5C4 8.4 6.2 6 9.8 5.2l.7 1.6C8.4 7.6 7.4 9 7.3 11H10v7H4zm10 0v-5.5c0-4.1 2.2-6.5 5.8-7.3l.7 1.6c-2.1.8-3.1 2.2-3.2 4.2H20v7h-6z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.prose .wp-block-quote.is-style-author p {
+	font-size: clamp(19px, 2vw, 22px);
+	font-weight: 500;
+	line-height: 1.55;
+	color: var(--c-text);
+	text-wrap: pretty;
+}
+
+/* Подпись — блок (у flex не работает ::first-line): имя первой строкой, ниже должность */
+.prose .wp-block-quote.is-style-author cite {
+	position: relative;
+	display: block;
+	min-height: 40px;
+	margin: 0;
+	padding: 1px 0 0 52px;
+	font-size: 14px;
+	line-height: 1.3;
+	color: var(--c-muted);
+}
+
+.prose .wp-block-quote.is-style-author cite::first-line {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--c-text);
+}
+
+/* Инициалы автора (Trust\Article::quote_initials()); без них — силуэт */
+.prose .wp-block-quote.is-style-author cite::before {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--r-pill);
+	background: #D9CAFC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236D28D9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center / 20px no-repeat;
+	content: "";
+	transform: translateY(-50%);
+}
+
+.prose .wp-block-quote.is-style-author cite[data-initials]::before {
+	background: var(--c-violet);
+	color: var(--c-white);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	content: attr(data-initials);
+}
+
+/* «Важно»: выделенная мысль между двумя линиями (на сайте — <aside> с подписью, Trust\Blocks) */
+.prose .is-style-important {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 8px 0 32px;
+	padding: 28px 0;
+	border: 0;
+	border-top: 2px solid var(--c-text);
+	border-bottom: 2px solid var(--c-text);
+}
+
+.prose .is-style-important p {
+	margin: 0;
+	font-family: var(--f-display);
+	font-size: clamp(20px, 2.2vw, 26px);
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--c-text);
+}
+
+.prose__label {
+	font-family: var(--f-mono);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--c-violet);
+}
+
+/* В редакторе у «Важно» подпись — тоже над текстом */
+.editor-styles-wrapper .prose .wp-block-quote.is-style-important::before {
+	font-family: var(--f-mono);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--c-violet);
+	content: "Важно";
+}
+
+.prose > hr {
+	margin: 40px 0;
+	border: 0;
+	border-top: 1px solid var(--c-border);
+}
+
+/* ===== Блоки темы в тексте (до шага 8.1, этап 2 — общий вид «внутри текста» у самих блоков) ===== */
+
+.prose > :is(.b-video, .b-image, .b-notice) {
+	margin-top: 0;
+	margin-bottom: var(--prose-gap);
+}
+
+.prose > .b-how {
+	margin: var(--prose-h2-before) 0 0;
+}
+
+/* «Коротко: чек-лист» — заголовок размером с H2 текста */
+.prose > .b-how .b-how__title {
+	font-size: var(--prose-h2);
+	scroll-margin-top: var(--prose-anchor);
+}
+
+/* ===== Телефон ===== */
+
+@media (max-width: 640px) {
+	.prose ol.is-style-clauses > li {
+		padding-left: 42px;
+		font-size: 15px;
+	}
+
+	.prose .is-style-doc-intro {
+		padding: 20px 18px;
+	}
+}
