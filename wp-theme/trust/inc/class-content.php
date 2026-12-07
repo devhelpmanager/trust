@@ -1,11 +1,16 @@
 <?php
 /**
- * Текст из редактора на обычной странице и в кейсе (шаг 8.1: один источник оформления текста).
+ * Текст из редактора — один источник для всех мест с текстом (шаг 8.1): статья, ответ, кейс,
+ * документ, «Блок с текстом», текст на странице.
  *
- * Блоки темы на странице — разделы во всю ширину, а блоки ядра (абзац, заголовок, список, цитата,
- * картинка, таблица…), поставленные прямо на страницу, оформления не получали: стояли у края
- * экрана без стилей текста. Теперь каждая такая группа блоков ядра подряд выводится как «Блок с
- * текстом» (та же разметка и те же стили — один источник), в кейсе — колонкой текста .prose.
+ * - Место блока: текст записи (блоки темы — колонкой текста) или страница (разделы во всю ширину).
+ * - На обычной странице и в кейсе блоки ядра (абзац, заголовок, список, цитата, картинка,
+ *   таблица…), поставленные прямо на страницу, выводятся как «Блок с текстом», в кейсе — колонкой
+ *   текста .prose (без этого стояли у края экрана без стилей текста).
+ * - Обработка текста: стили блоков ядра («С автором», «Важно», «Пункты документа», «Вступление»,
+ *   «Примечание», заголовки строк таблицы), таблица-карточки (подписи колонок), цитаты.
+ * - Просмотр картинок на весь экран подключает сама картинка (zoom()).
+ *
  * Оформление текста — assets/css/content.css.
  *
  * @package Trust
@@ -16,7 +21,7 @@ namespace Trust;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Текст из редактора вне «Блока с текстом».
+ * Текст из редактора: место, обёртки, обработка, просмотр картинок.
  */
 final class Content {
 
@@ -38,6 +43,69 @@ final class Content {
 		// Блоки собирает do_blocks (the_content, приоритет 9): до него — место открывается, после — закрывается.
 		add_filter( 'the_content', array( self::class, 'open_place' ), 8 );
 		add_filter( 'the_content', array( self::class, 'close_place' ), 9 );
+		// Просмотр на весь экран подключает сама картинка, а не список страниц (шаг 8.1, этап 3).
+		add_filter( 'render_block', array( self::class, 'zoom_images' ), 10, 2 );
+		// Обработка текста — одна для всех мест с текстом (шаг 8.1, этап 3).
+		add_action( 'init', array( self::class, 'register_styles' ) );
+		add_filter( 'render_block_core/table', array( self::class, 'table' ), 10, 2 );
+		add_filter( 'render_block_core/quote', array( self::class, 'quote' ), 10, 2 );
+	}
+
+	/**
+	 * Стили блоков ядра для текста (панель «Стили» в редакторе), доступны во всех местах с текстом:
+	 * цитата «С автором» — лавандовая плашка со знаком цитаты, текстом и подписью (имя первой
+	 * строкой, ниже должность), «Важно» — выделенная мысль (ТЗ, п. 8.3, № 3); «Пункты документа»,
+	 * «Вступление», «Примечание», таблица «Первая колонка — заголовки строк» (макеты документов).
+	 * Вид — assets/css/content.css.
+	 */
+	public static function register_styles(): void {
+		$styles = array(
+			'core/quote'     => array(
+				'author'    => __( 'С автором', 'trust' ),
+				'important' => __( 'Важно', 'trust' ),
+			),
+			'core/list'      => array( 'clauses' => __( 'Пункты документа', 'trust' ) ),
+			'core/paragraph' => array(
+				'doc-intro' => __( 'Вступление', 'trust' ),
+				'doc-note'  => __( 'Примечание', 'trust' ),
+			),
+			'core/table'     => array( 'row-headers' => __( 'Первая колонка — заголовки строк', 'trust' ) ),
+		);
+		foreach ( $styles as $block => $list ) {
+			foreach ( $list as $name => $label ) {
+				register_block_style(
+					$block,
+					array(
+						'name'  => $name,
+						'label' => $label,
+					)
+				);
+			}
+		}
+	}
+
+	/**
+	 * Просмотр картинок на весь экран нужен на этой странице (assets/js/lightbox.js): есть картинка
+	 * текста или ссылка data-trust-lightbox. Блоки ядра с картинкой подключают его сами
+	 * (zoom_images()), блоки темы — в block.json ("trust-lightbox"), шаблоны — вызовом рядом с
+	 * картинкой (обложка статьи, скриншот кейса). Какие картинки открываются, решает скрипт.
+	 */
+	public static function zoom(): void {
+		wp_enqueue_script( 'trust-lightbox' );
+	}
+
+	/**
+	 * Блок ядра с картинкой (картинка, абзац или таблица с картинкой) — на любой странице.
+	 *
+	 * @param string $html  Разметка блока.
+	 * @param array  $block Блок.
+	 * @return string Разметка без изменений.
+	 */
+	public static function zoom_images( $html, $block ) {
+		if ( str_starts_with( (string) ( $block['blockName'] ?? '' ), 'core/' ) && str_contains( (string) $html, '<img' ) ) {
+			self::zoom();
+		}
+		return $html;
 	}
 
 	/**
@@ -54,6 +122,96 @@ final class Content {
 			return Page_Types::template( 'document' ) === get_page_template_slug( $post );
 		}
 		return in_array( $post->post_type, array( 'post', 'question', 'case' ), true );
+	}
+
+	/**
+	 * Таблица (блок «Таблица»): у ячеек data-label — название колонки (на узком экране таблица
+	 * становится карточками, ТЗ п. 8.9); строка, где заполнена только первая ячейка, — подзаголовок
+	 * группы на всю ширину; стиль «Первая колонка — заголовки строк» — первые ячейки строк
+	 * становятся <th scope="row">, заголовок из одного слова — термин (класс is-term). Работает для
+	 * таблиц везде (статья, ответ, кейс, документ, «Блок с текстом», текст на странице), вид —
+	 * assets/css/content.css.
+	 *
+	 * @param string $html  Разметка блока.
+	 * @param array  $block Блок.
+	 */
+	public static function table( string $html, array $block ): string {
+		if ( ! str_contains( $html, '<table' ) ) {
+			return $html;
+		}
+		$row_headers = (bool) preg_match( '/(^|\s)is-style-row-headers(\s|$)/', (string) ( $block['attrs']['className'] ?? '' ) );
+
+		$labels = array();
+		if ( preg_match( '~<thead\b[^>]*>(.*?)</thead>~s', $html, $head ) && preg_match_all( '~<th\b[^>]*>(.*?)</th>~s', $head[1], $cells ) ) {
+			$labels = array_map( static fn( string $cell ): string => trim( html_entity_decode( wp_strip_all_tags( $cell ), ENT_QUOTES, 'UTF-8' ) ), $cells[1] );
+		}
+		return (string) preg_replace_callback(
+			'~<tbody\b[^>]*>(.*?)</tbody>~s',
+			static function ( array $body ) use ( $labels, $row_headers ): string {
+				$rows = preg_replace_callback(
+					'~<tr\b([^>]*)>(.*?)</tr>~s',
+					static function ( array $row ) use ( $labels, $row_headers ): string {
+						preg_match_all( '~<(td|th)\b([^>]*)>(.*?)</\1>~s', $row[2], $cells, PREG_SET_ORDER );
+						if ( ! $cells ) {
+							return $row[0];
+						}
+						$texts = array_map( static fn( array $cell ): string => trim( wp_strip_all_tags( $cell[3] ) ), $cells );
+						// Подзаголовок группы: текст только в первой ячейке.
+						if ( count( $cells ) > 1 && '' !== $texts[0] && '' === implode( '', array_slice( $texts, 1 ) ) ) {
+							return '<tr class="doc-table__group"><th colspan="' . count( $cells ) . '" scope="colgroup">' . $cells[0][3] . '</th></tr>';
+						}
+						$out = '';
+						foreach ( $cells as $i => $cell ) {
+							$attrs = preg_replace( '~\sdata-label="[^"]*"~', '', $cell[2] );
+							$label = $labels[ $i ] ?? '';
+							if ( 0 === $i && $row_headers ) {
+								// Одно слово — термин (моноширинный, без переноса), фраза — жирным текстом.
+								if ( '' !== $texts[0] && ! preg_match( '~\s~u', html_entity_decode( $texts[0], ENT_QUOTES, 'UTF-8' ) ) ) {
+									$attrs = self::add_class( (string) $attrs, 'is-term' );
+								}
+								$out .= '<th scope="row"' . $attrs . '>' . $cell[3] . '</th>';
+								continue;
+							}
+							$out .= '<' . $cell[1] . $attrs . ( '' !== $label ? ' data-label="' . esc_attr( $label ) . '"' : '' ) . '>' . $cell[3] . '</' . $cell[1] . '>';
+						}
+						return '<tr' . $row[1] . '>' . $out . '</tr>';
+					},
+					$body[1]
+				);
+				return str_replace( $body[1], (string) $rows, $body[0] );
+			},
+			$html
+		);
+	}
+
+	/**
+	 * Цитата со стилем: «Важно» — не цитата, а выделенная мысль: выводится боковой плашкой <aside>
+	 * с подписью «Важно» (как в макете), а не <blockquote>; «С автором» — инициалы автора (первая
+	 * строка подписи) в data-initials у подписи, стили текста показывают их в круге вместо значка.
+	 *
+	 * @param string $html  Разметка блока.
+	 * @param array  $block Блок.
+	 */
+	public static function quote( string $html, array $block ): string {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( preg_match( '/(^|\s)is-style-important(\s|$)/', $class ) ) {
+			$html = (string) preg_replace( '~<blockquote\b([^>]*)>~', '<aside$1><span class="prose__label">' . esc_html__( 'Важно', 'trust' ) . '</span>', $html, 1 );
+			$html = (string) preg_replace( '~<cite>.*?</cite>~s', '', $html );
+			return (string) preg_replace( '~</blockquote>\s*$~', '</aside>', $html );
+		}
+		if ( ! preg_match( '/(^|\s)is-style-author(\s|$)/', $class ) || ! preg_match( '~<cite\b[^>]*>(.*?)</cite>~is', $html, $m ) ) {
+			return $html;
+		}
+		$name     = trim( (string) preg_split( '~<br\s*/?>~i', $m[1] )[0] );
+		$initials = Answers_List::initials( wp_strip_all_tags( $name ) );
+		if ( '' === $initials ) {
+			return $html;
+		}
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		if ( $tags->next_tag( 'cite' ) ) {
+			$tags->set_attribute( 'data-initials', $initials );
+		}
+		return $tags->get_updated_html();
 	}
 
 	/**
@@ -223,5 +381,18 @@ final class Content {
 			return '<div class="prose">' . $run . '</div>';
 		}
 		return '<section class="b-text trust-bg-white"><div class="b-text__body prose prose--section">' . $run . '</div></section>';
+	}
+
+	/**
+	 * Добавляет класс к атрибутам тега.
+	 *
+	 * @param string $attrs Атрибуты (с ведущим пробелом).
+	 * @param string $name  Класс.
+	 */
+	private static function add_class( string $attrs, string $name ): string {
+		if ( preg_match( '~\sclass="([^"]*)"~', $attrs ) ) {
+			return (string) preg_replace( '~\sclass="([^"]*)"~', ' class="$1 ' . $name . '"', $attrs, 1 );
+		}
+		return $attrs . ' class="' . $name . '"';
 	}
 }

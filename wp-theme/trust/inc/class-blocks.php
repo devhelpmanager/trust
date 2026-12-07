@@ -69,6 +69,30 @@ final class Blocks {
 	private static array $places = array();
 
 	/**
+	 * Сколько раз на странице выведен блок с этим id. Id блока SCF считает из его данных, поэтому у
+	 * одинаковых копий (тот же блок дважды, синхронизированный паттерн) он совпадает — вторая копия
+	 * получает окончание «-2», третья «-3» (Blocks::uid()).
+	 *
+	 * @var array<string, int>
+	 */
+	private static array $seen = array();
+
+	/**
+	 * Выводимые сейчас блоки: id и окончание копии.
+	 *
+	 * @var array<int, array{0: string, 1: string}>
+	 */
+	private static array $copies = array();
+
+	/**
+	 * Якоря разделов (id корня блока), уже выведенные на странице: у копии блока с тем же якорем
+	 * id получает номер копии, чтобы id на странице не повторялся.
+	 *
+	 * @var array<string, int>
+	 */
+	private static array $anchors = array();
+
+	/**
 	 * Регистрирует хуки.
 	 */
 	public static function register(): void {
@@ -78,8 +102,6 @@ final class Blocks {
 		add_action( 'acf/blocks/post_block_template_render', array( self::class, 'place_close' ), 10, 4 );
 		add_action( 'init', array( self::class, 'register_blocks' ) );
 		add_action( 'acf/init', array( self::class, 'register_fields' ) );
-		add_action( 'init', array( self::class, 'register_styles' ) );
-		add_filter( 'render_block_core/quote', array( self::class, 'quote_important' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'editor_assets' ) );
 	}
 
@@ -96,15 +118,19 @@ final class Blocks {
 	 * @param int|string $post_id    Запись.
 	 */
 	public static function place_open( $block, $content, $is_preview, $post_id ): void {
-		$name           = (string) ( $block['name'] ?? '' );
-		$text           = ! str_starts_with( $name, 'trust/hero-' )
+		$name              = (string) ( $block['name'] ?? '' );
+		$text              = ! str_starts_with( $name, 'trust/hero-' )
 			&& ( $is_preview ? Content::is_text_post( get_post( (int) $post_id ) ) : Content::in_text() );
-		self::$places[] = $text;
+		self::$places[]    = $text;
+		$id                = (string) ( $block['id'] ?? '' );
+		self::$seen[ $id ] = ( self::$seen[ $id ] ?? 0 ) + 1;
+		self::$copies[]    = array( $id, self::$seen[ $id ] > 1 ? '-' . self::$seen[ $id ] : '' );
 		ob_start();
 	}
 
 	/**
-	 * Конец вывода блока: в тексте — класс is-in-text у корневого элемента.
+	 * Конец вывода блока: в тексте — класс is-in-text у корневого элемента; якорь копии блока — с
+	 * номером копии.
 	 *
 	 * @param array      $block      Блок SCF.
 	 * @param string     $content    Вложенные блоки.
@@ -113,9 +139,8 @@ final class Blocks {
 	 */
 	public static function place_close( $block, $content, $is_preview, $post_id ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- параметры хука SCF.
 		$html = (string) ob_get_clean();
-		if ( array_pop( self::$places ) ) {
-			$html = self::add_root_class( $html, 'is-in-text' );
-		}
+		array_pop( self::$copies );
+		$html = self::root( $html, (bool) array_pop( self::$places ), (bool) $is_preview );
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- вывод шаблона блока.
 	}
 
@@ -127,61 +152,32 @@ final class Blocks {
 	}
 
 	/**
-	 * Класс у корневого элемента разметки блока (первый тег, кроме служебных и предупреждения
-	 * редактора).
+	 * Корневой элемент разметки блока (первый тег, кроме служебных и предупреждения редактора): в
+	 * тексте — класс is-in-text; якорь (id), который на странице уже есть, — с номером копии.
 	 *
-	 * @param string $html Разметка.
-	 * @param string $name Класс.
+	 * @param string $html    Разметка.
+	 * @param bool   $in_text Блок в колонке текста.
+	 * @param bool   $preview Превью в редакторе (каждый блок — отдельно, якоря не считаются).
 	 */
-	private static function add_root_class( string $html, string $name ): string {
+	private static function root( string $html, bool $in_text, bool $preview ): string {
 		$tags = new \WP_HTML_Tag_Processor( $html );
 		while ( $tags->next_tag() ) {
 			if ( in_array( $tags->get_tag(), array( 'SCRIPT', 'STYLE', 'LINK', 'TEMPLATE', 'NOSCRIPT' ), true ) || $tags->has_class( 'trust-block-warning' ) ) {
 				continue;
 			}
-			$tags->add_class( $name );
+			if ( $in_text ) {
+				$tags->add_class( 'is-in-text' );
+			}
+			$id = $tags->get_attribute( 'id' );
+			if ( ! $preview && is_string( $id ) && '' !== $id ) {
+				self::$anchors[ $id ] = ( self::$anchors[ $id ] ?? 0 ) + 1;
+				if ( self::$anchors[ $id ] > 1 ) {
+					$tags->set_attribute( 'id', $id . '-' . self::$anchors[ $id ] );
+				}
+			}
 			return $tags->get_updated_html();
 		}
 		return $html;
-	}
-
-	/**
-	 * Стили цитаты из макетов (ТЗ, п. 8.3, № 3): «С автором» — лавандовая плашка со знаком
-	 * цитаты, текстом и подписью (имя первой строкой, ниже должность); «Важно» — крупный текст
-	 * между двумя линиями.
-	 */
-	public static function register_styles(): void {
-		register_block_style(
-			'core/quote',
-			array(
-				'name'  => 'author',
-				'label' => __( 'С автором', 'trust' ),
-			)
-		);
-		register_block_style(
-			'core/quote',
-			array(
-				'name'  => 'important',
-				'label' => __( 'Важно', 'trust' ),
-			)
-		);
-	}
-
-	/**
-	 * Цитата «Важно» — не цитата, а выделенная мысль: на сайте выводится боковой плашкой
-	 * <aside> с подписью «Важно» (как в макете), а не <blockquote>.
-	 *
-	 * @param string $html  Разметка блока.
-	 * @param array  $block Блок.
-	 */
-	public static function quote_important( string $html, array $block ): string {
-		$class = (string) ( $block['attrs']['className'] ?? '' );
-		if ( ! preg_match( '/(^|\s)is-style-important(\s|$)/', $class ) ) {
-			return $html;
-		}
-		$html = (string) preg_replace( '~<blockquote\b([^>]*)>~', '<aside$1><span class="prose__label">' . esc_html__( 'Важно', 'trust' ) . '</span>', $html, 1 );
-		$html = (string) preg_replace( '~<cite>.*?</cite>~s', '', $html );
-		return (string) preg_replace( '~</blockquote>\s*$~', '</aside>', $html );
 	}
 
 	/**
@@ -909,7 +905,8 @@ final class Blocks {
 	}
 
 	/**
-	 * Уникальный id элемента внутри блока (для aria-labelledby и aria-controls).
+	 * Уникальный id элемента внутри блока (для aria-labelledby, aria-controls, полей форм): id блока
+	 * и окончание; у второй и следующих одинаковых копий блока на странице — свой номер копии.
 	 *
 	 * @param array  $block  Блок SCF.
 	 * @param string $suffix Окончание.
@@ -918,6 +915,12 @@ final class Blocks {
 		$id = (string) ( $block['id'] ?? ( $block['anchor'] ?? '' ) );
 		if ( '' === $id ) {
 			$id = 'b' . wp_unique_id();
+		}
+		foreach ( array_reverse( self::$copies ) as $copy ) {
+			if ( $copy[0] === $id ) {
+				$id .= $copy[1];
+				break;
+			}
 		}
 		return sanitize_html_class( $id ) . '-' . $suffix;
 	}

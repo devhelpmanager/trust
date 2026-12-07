@@ -17,6 +17,7 @@
 use Trust\Article;
 use Trust\Breadcrumbs;
 use Trust\Comments;
+use Trust\Content;
 use Trust\Template_Texts;
 
 defined( 'ABSPATH' ) || exit;
@@ -84,6 +85,7 @@ get_template_part(
 				<?php if ( has_post_thumbnail( $trust_post ) ) : ?>
 					<figure class="post-text__cover">
 						<?php
+						Content::zoom(); // Обложка — картинка текста: открывается на весь экран.
 						the_post_thumbnail(
 							'trust-cover-lg',
 							array(

@@ -576,7 +576,7 @@ const MOCKUP_CSS = {
 	// Списки определений-карточки в теме одинаковые: подписи 200 px (как «Контакты» в макете).
 	'o-nas/soglasie-pd.html': HERO_DOCUMENT_CSS + PROSE_TABLE_CSS + `
 		.dc-req dt { flex-basis: 200px !important; }
-		/* Подписи карточек таблицы — названия колонок шапки (Trust\\Document::table()) */
+		/* Подписи карточек таблицы — названия колонок шапки (Trust\\Content::table()) */
 		@container (max-width: 660px) {
 			.dc-tablewrap .dc-table td:nth-child(2)::before { content: "Какие данные" !important; }
 			.dc-tablewrap .dc-table td:nth-child(3)::before { content: "Где собираем" !important; }

@@ -80,14 +80,15 @@ $trust_cards = static function ( string $name, string $legend, array $options, s
 	foreach ( $options as $i => $option ) {
 		$id = "{$trust_uid}-{$name}-{$i}";
 		printf(
-			'<label class="b-calc__option" for="%1$s"><input class="b-calc__radio" type="radio" id="%1$s" name="step_%2$s" value="%3$s" data-price="%4$s" data-title="%5$s"%6$s><span class="b-calc__option-body"><span class="b-calc__option-title">%5$s</span>%7$s</span></label>',
+			'<label class="b-calc__option" for="%1$s"><input class="b-calc__radio" type="radio" id="%1$s" name="step_%2$s" form="%8$s" value="%3$s" data-price="%4$s" data-title="%5$s"%6$s><span class="b-calc__option-body"><span class="b-calc__option-title">%5$s</span>%7$s</span></label>',
 			esc_attr( $id ),
 			esc_attr( $name ),
 			esc_attr( $option['value'] ?? $option['title'] ),
 			esc_attr( (string) $option['price'] ),
 			esc_html( $option['title'] ),
 			$option['selected'] ? ' checked' : '',
-			'' !== $option['text'] ? '<span class="b-calc__option-text">' . esc_html( $option['text'] ) . '</span>' : ''
+			'' !== $option['text'] ? '<span class="b-calc__option-text">' . esc_html( $option['text'] ) . '</span>' : '',
+			esc_attr( "{$trust_uid}-steps" )
 		);
 	}
 	echo '</fieldset>';
@@ -124,10 +125,11 @@ $trust_pills = static function ( string $name, string $legend, array $options ) 
 	printf( '<div class="b-calc__pills" role="radiogroup" aria-labelledby="%1$s"><span class="b-calc__legend" id="%1$s">%2$s</span><div class="b-calc__pill-list">', esc_attr( "{$trust_uid}-{$name}-label" ), esc_html( $legend ) );
 	foreach ( $options as $i => $option ) {
 		printf(
-			'<label class="b-calc__pill" for="%1$s"><input class="b-calc__pill-input" type="radio" id="%1$s" name="step_%2$s" value="%3$s"><span>%3$s</span></label>',
+			'<label class="b-calc__pill" for="%1$s"><input class="b-calc__pill-input" type="radio" id="%1$s" name="step_%2$s" form="%4$s" value="%3$s"><span>%3$s</span></label>',
 			esc_attr( "{$trust_uid}-{$name}-{$i}" ),
 			esc_attr( $name ),
-			esc_html( $option )
+			esc_html( $option ),
+			esc_attr( "{$trust_uid}-steps" )
 		);
 	}
 	echo '</div></div>';
@@ -162,6 +164,9 @@ $trust_parts    = explode( ' / ', $trust_template, 2 );
 			data-progress="<?php echo esc_attr( Blocks::text( 'progress_label', __( 'Шаг {n} из {total} · {name}', 'trust' ) ) ); ?>"
 			data-estimate="<?php echo esc_url( rest_url( 'trust/v1/estimates' ) ); ?>"
 			data-token="<?php echo esc_url( rest_url( 'trust/v1/forms/token' ) ); ?>">
+
+			<?php // Переключатели шагов — в своей пустой форме (атрибут form): у двух калькуляторов на странице группы не смешиваются. ?>
+			<form id="<?php echo esc_attr( $trust_uid ); ?>-steps" hidden></form>
 
 			<div class="b-calc__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Этапы расчёта', 'trust' ); ?>">
 				<?php foreach ( $trust_steps as $trust_n => $trust_step ) : ?>

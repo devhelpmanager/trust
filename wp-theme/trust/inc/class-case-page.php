@@ -38,7 +38,8 @@ final class Case_Page {
 
 	/**
 	 * Стили: тёмная карточка первого экрана (trust-hero), страница и разделы кейса (trust-case),
-	 * карточки похожих кейсов и «Обсудим ваш проект» — стили их блоков; просмотр на весь экран.
+	 * карточки похожих кейсов и «Обсудим ваш проект» — стили их блоков (просмотр на весь экран
+	 * подключают сами картинки, Content::zoom()).
 	 */
 	public static function enqueue(): void {
 		if ( ! is_singular( 'case' ) ) {
@@ -52,7 +53,6 @@ final class Case_Page {
 				wp_enqueue_style( $handle );
 			}
 		}
-		wp_enqueue_script( 'trust-lightbox' );
 	}
 
 	/**

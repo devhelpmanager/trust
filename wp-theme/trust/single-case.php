@@ -94,6 +94,7 @@ if ( $trust_shot ) :
 	$trust_alt     = trim( (string) get_post_meta( $trust_shot, '_wp_attachment_image_alt', true ) );
 	$trust_caption = trim( (string) wp_get_attachment_caption( $trust_shot ) );
 	$trust_full    = (string) wp_get_attachment_image_url( $trust_shot, 'full' );
+	Content::zoom(); // Скриншот открывается на весь экран.
 	?>
 	<div class="case-shot">
 		<figure class="case-shot__figure">

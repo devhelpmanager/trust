@@ -1,9 +1,9 @@
 /**
- * Просмотр картинок на весь экран (правка заказчика): блок «Картинка» (ссылка
- * a[data-trust-lightbox] на оригинал), скан письма в «Отзывах клиентов» и картинки в тексте
- * без ссылки — «Блок с текстом» (.prose img), статья блога (.post-text img: обложка и картинки
- * текста; обложка видео не открывается — у неё своя кнопка) и текст ответа на вопрос
- * (.answer-text img: блок «Изображение»).
+ * Просмотр картинок на весь экран (правка заказчика): ссылки a[data-trust-lightbox] на оригинал
+ * (блок «Картинка», скан письма, скриншот кейса, графики…) и картинки текста без ссылки — любая
+ * картинка в .prose (текст статьи с обложкой, ответа, кейса, документа, «Блок с текстом», текст на
+ * странице), кроме картинок внутри блоков темы: у них своё поведение (обложка видео — своя кнопка).
+ * Скрипт подключают сами картинки, а не список страниц (Trust\Content::zoom()).
  *
  * Окно — <dialog> поверх страницы: картинка целиком по размеру экрана, подпись, кнопка
  * «Закрыть». Закрывается кнопкой, Esc, нажатием мимо картинки; фокус возвращается на
@@ -141,10 +141,11 @@
 		open( mobile ? link.dataset.fullMobile : link.href, picture ? picture.alt : '', link );
 	} );
 
-	// Картинки в тексте (блок «Блок с текстом», текст статей и ответов) без своей ссылки.
+	// Картинки текста без своей ссылки: ближайший к картинке — текст (.prose), а не блок темы (.b-…).
 	function initProse() {
-		document.querySelectorAll( '.prose img, .post-text img, .answer-text img' ).forEach( ( image ) => {
-			if ( image.closest( 'a, button, [data-trust-lightbox], .b-video, .b-quote' ) || image.classList.contains( 'is-zoomable' ) ) {
+		document.querySelectorAll( '.prose img' ).forEach( ( image ) => {
+			const owner = image.closest( '.prose, [class^="b-"], [class*=" b-"]' );
+			if ( ! owner.classList.contains( 'prose' ) || image.closest( 'a, button' ) || image.classList.contains( 'is-zoomable' ) ) {
 				return;
 			}
 			image.classList.add( 'is-zoomable' );

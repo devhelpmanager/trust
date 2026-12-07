@@ -52,7 +52,8 @@ final class Answer_Page {
 	}
 
 	/**
-	 * Стили страницы ответа, карточек «Других ответов» и просмотр картинок на весь экран.
+	 * Стили страницы ответа и карточек «Других ответов» (просмотр картинок на весь экран
+	 * подключают сами картинки, Content::zoom()).
 	 */
 	public static function enqueue(): void {
 		if ( ! is_singular( 'question' ) ) {
@@ -64,7 +65,6 @@ final class Answer_Page {
 		foreach ( $list ? $list->style_handles : array() as $handle ) {
 			wp_enqueue_style( $handle );
 		}
-		wp_enqueue_script( 'trust-lightbox' );
 	}
 
 	/**

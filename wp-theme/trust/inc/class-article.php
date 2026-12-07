@@ -30,12 +30,11 @@ final class Article {
 	 */
 	public static function register(): void {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
-		add_filter( 'render_block_core/quote', array( self::class, 'quote_initials' ), 10, 2 );
 	}
 
 	/**
-	 * Стили (статья, карточки «Читайте также»), скрипт (содержание, лайки, просмотры) и просмотр
-	 * картинок на весь экран.
+	 * Стили (статья, карточки «Читайте также») и скрипт (содержание, лайки, просмотры). Просмотр
+	 * картинок на весь экран подключают сами картинки (Content::zoom()).
 	 */
 	public static function enqueue(): void {
 		if ( ! is_singular( 'post' ) ) {
@@ -43,8 +42,6 @@ final class Article {
 		}
 		wp_enqueue_style( 'trust-blog' );
 		wp_enqueue_style( 'trust-post', Assets::url( 'assets/css/post.css' ), array( 'trust-blog', 'trust-content' ), Assets::version( 'assets/css/post.css' ) );
-		// Обложка и картинки текста открываются на весь экран (правка заказчика).
-		wp_enqueue_script( 'trust-lightbox' );
 		wp_enqueue_script(
 			'trust-post',
 			Assets::url( 'assets/js/post.js' ),
@@ -235,28 +232,5 @@ final class Article {
 	 */
 	public static function number( int $n ): string {
 		return number_format( $n, 0, ',', "\u{00A0}" );
-	}
-
-	/**
-	 * Цитата «С автором»: инициалы автора (первая строка подписи) — в data-initials у подписи,
-	 * стили статьи показывают их в круге вместо значка.
-	 *
-	 * @param string $html  Разметка блока.
-	 * @param array  $block Блок.
-	 */
-	public static function quote_initials( string $html, array $block ): string {
-		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'is-style-author' ) || ! preg_match( '~<cite\b[^>]*>(.*?)</cite>~is', $html, $m ) ) {
-			return $html;
-		}
-		$name     = trim( (string) preg_split( '~<br\s*/?>~i', $m[1] )[0] );
-		$initials = Answers_List::initials( wp_strip_all_tags( $name ) );
-		if ( '' === $initials ) {
-			return $html;
-		}
-		$tags = new \WP_HTML_Tag_Processor( $html );
-		if ( $tags->next_tag( 'cite' ) ) {
-			$tags->set_attribute( 'data-initials', $initials );
-		}
-		return $tags->get_updated_html();
 	}
 }
