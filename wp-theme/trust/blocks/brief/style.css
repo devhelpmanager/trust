@@ -40,7 +40,7 @@
 
 .b-brief__card {
 	position: relative; /* экран «Бриф отправлен» — поверх формы */
-	padding: clamp(20px, 4vw, 40px);
+	padding: clamp(20px, 4cqi, 40px);
 	border: 1px solid var(--c-border);
 	border-radius: var(--r-form);
 	background: var(--c-white);
@@ -218,7 +218,7 @@
 	font-size: 17px;
 }
 
-@media (max-width: 760px) {
+@container place (max-width: 760px) {
 	.b-brief__inner {
 		gap: 24px;
 	}

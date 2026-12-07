@@ -252,7 +252,7 @@
 	margin: 0;
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-carousel__track {
 		--slide-w: 86%;
 		--slide-gap: 16px;

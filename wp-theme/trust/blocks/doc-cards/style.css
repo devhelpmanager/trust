@@ -55,7 +55,7 @@
 	}
 }
 
-@media (max-width: 600px) {
+@container place (max-width: 600px) {
 	.b-doc-cards__list {
 		grid-template-columns: minmax(0, 1fr);
 	}

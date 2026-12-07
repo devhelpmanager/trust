@@ -19,7 +19,7 @@
 	gap: 28px 48px;
 	max-width: var(--content);
 	margin: 0 auto;
-	padding: clamp(28px, 4vw, 48px);
+	padding: clamp(28px, 4cqi, 48px);
 	box-sizing: border-box;
 	border-radius: 24px;
 	background: var(--c-violet-dark);
@@ -63,7 +63,7 @@
 .b-intern__title {
 	margin: 0;
 	font-family: var(--f-display);
-	font-size: clamp(24px, 2.8vw, 34px);
+	font-size: clamp(24px, 2.8cqi, 34px);
 	font-weight: 600;
 	line-height: 1.2;
 	letter-spacing: -0.01em;
@@ -118,7 +118,7 @@
 	outline-offset: 3px;
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-intern__card {
 		padding: 26px 20px;
 	}

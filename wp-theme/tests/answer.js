@@ -74,7 +74,7 @@ function state( page ) {
 				current: body.querySelector( '.b-image img' ).currentSrc,
 			} : null,
 			links: body ? [ ...body.querySelectorAll( 'a:not([class])' ) ].map( ( a ) => [ text( a ), path( a ) ] ) : [],
-			notices: [ ...document.querySelectorAll( '.answer .b-notice' ) ].map( ( n ) => [ text( n.querySelector( '.b-notice__title' ) ), text( n.querySelector( '.b-notice__text' ) ), !! n.querySelector( '.b-notice__more' ), n.parentElement.className ] ),
+			notices: [ ...document.querySelectorAll( '.answer .b-notice' ) ].map( ( n ) => [ text( n.querySelector( '.b-notice__title' ) ), text( n.querySelector( '.b-notice__text' ) ), !! n.querySelector( '.b-notice__more' ), n.parentElement.classList[ 0 ], n.classList.contains( 'is-in-text' ) ] ),
 			aside: document.querySelector( '.answer-aside' ) ? {
 				title: text( document.querySelector( '.answer-aside__title' ) ),
 				labelled: document.querySelector( '.answer-aside' ).getAttribute( 'aria-labelledby' ),
@@ -174,8 +174,8 @@ async function compare( page, o ) {
 		check( 'Ссылки из ответа ведут на статьи блога',
 			JSON.stringify( s.links ) === JSON.stringify( [ [ '«Robots.txt: как проверить файл и не закрыть сайт от поиска»', expect.related[ 0 ] ], [ '«Почему страницы выпадают из индекса и как это исправить»', expect.related[ 1 ] ] ] ),
 			JSON.stringify( s.links ) );
-		check( 'После ответа — оповещение «Ответ — личное мнение автора, а не аудит сайта» (тексты «Блоков по умолчанию», без ссылки; текст — правка заказчика)',
-			1 === s.notices.length && 'Ответ — личное мнение автора, а не аудит сайта' === s.notices[ 0 ][ 0 ] && /^Ответ — это не полноценный аудит сайта, это взгляд на ситуацию в вакууме/.test( s.notices[ 0 ][ 1 ] ) && /как совет специалиста\.$/.test( s.notices[ 0 ][ 1 ] ) && ! s.notices[ 0 ][ 2 ] && 'answer__main' === s.notices[ 0 ][ 3 ],
+		check( 'После ответа — оповещение «Ответ — личное мнение автора, а не аудит сайта» (тексты «Блоков по умолчанию», без ссылки; текст — правка заказчика); стоит в колонке текста (is-in-text)',
+			1 === s.notices.length && 'Ответ — личное мнение автора, а не аудит сайта' === s.notices[ 0 ][ 0 ] && /^Ответ — это не полноценный аудит сайта, это взгляд на ситуацию в вакууме/.test( s.notices[ 0 ][ 1 ] ) && /как совет специалиста\.$/.test( s.notices[ 0 ][ 1 ] ) && ! s.notices[ 0 ][ 2 ] && 'answer__main' === s.notices[ 0 ][ 3 ] && s.notices[ 0 ][ 4 ],
 			JSON.stringify( s.notices ) );
 
 		// ===== Статьи по теме, другие ответы, «Задать вопрос» =====
@@ -217,7 +217,7 @@ async function compare( page, o ) {
 		const b = await state( page );
 		const bareWidth = await page.evaluate( () => [ Math.round( document.querySelector( '.answer__main' ).getBoundingClientRect().width ), Math.round( document.querySelector( '.answer__inner' ).getBoundingClientRect().width ) ] );
 		check( 'Без тегов и статей — без колонки «Статьи по теме»; своё оповещение в тексте — второго нет; без специалиста и темы — без них',
-			null === b.aside && 1 === b.notices.length && 'Своё оповещение' === b.notices[ 0 ][ 0 ] && 'answer-text prose' === b.notices[ 0 ][ 3 ] && null === b.expert[ 0 ] && 1 === b.badges.length - 1 && 800 === bareWidth[ 0 ],
+			null === b.aside && 1 === b.notices.length && 'Своё оповещение' === b.notices[ 0 ][ 0 ] && 'answer-text' === b.notices[ 0 ][ 3 ] && b.notices[ 0 ][ 4 ] && null === b.expert[ 0 ] && 1 === b.badges.length - 1 && 800 === bareWidth[ 0 ],
 			JSON.stringify( [ b.aside, b.notices, b.expert, b.badges, bareWidth ] ) );
 
 		// ===== Тексты из настроек =====

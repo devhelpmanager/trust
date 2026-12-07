@@ -20,7 +20,7 @@
 	--prose-size: 18px;
 	--prose-lh: 1.7;
 	--prose-gap: 18px; /* после абзаца, картинки, блока */
-	--prose-h2: clamp(22px, 2.4vw, 28px);
+	--prose-h2: var(--fs-h2-text);
 	--prose-h2-lh: 1.25;
 	--prose-h2-before: 52px;
 	--prose-h2-after: 18px;
@@ -624,23 +624,6 @@
 	margin: 40px 0;
 	border: 0;
 	border-top: 1px solid var(--c-border);
-}
-
-/* ===== Блоки темы в тексте (до шага 8.1, этап 2 — общий вид «внутри текста» у самих блоков) ===== */
-
-.prose > :is(.b-video, .b-image, .b-notice) {
-	margin-top: 0;
-	margin-bottom: var(--prose-gap);
-}
-
-.prose > .b-how {
-	margin: var(--prose-h2-before) 0 0;
-}
-
-/* «Коротко: чек-лист» — заголовок размером с H2 текста */
-.prose > .b-how .b-how__title {
-	font-size: var(--prose-h2);
-	scroll-margin-top: var(--prose-anchor);
 }
 
 /* ===== Телефон ===== */

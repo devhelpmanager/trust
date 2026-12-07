@@ -57,6 +57,7 @@
 	/* Размеры заголовков */
 	--fs-h1: clamp(32px, 4.6vw, 60px);
 	--fs-h2: clamp(28px, 3.4vw, 44px);
+	--fs-h2-text: clamp(22px, 2.4vw, 28px); /* H2 в тексте статьи (content.css) и заголовок блока в тексте (place.css) */
 
 	/* Сетка */
 	--content: 1200px;
@@ -375,7 +376,7 @@ textarea {
 	height: auto;
 }
 
-@media (max-width: 900px) {
+@container place (max-width: 900px) {
 	.section-art {
 		display: none;
 	}

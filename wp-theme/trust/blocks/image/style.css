@@ -21,6 +21,27 @@
 	max-width: var(--text-block);
 }
 
+/* В колонке текста — как картинка текста (assets/css/content.css): по ширине колонки, подпись
+   ближе и мельче; среди абзацев — отступ снизу */
+.prose > :where(.b-image.is-in-text) {
+	margin: 0 0 var(--prose-gap);
+}
+
+.b-image.is-in-text .b-image__figure {
+	gap: 12px;
+	max-width: none;
+}
+
+.b-image.is-in-text .b-image__frame {
+	border-radius: 18px;
+}
+
+.b-image.is-in-text .b-image__caption {
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--c-muted);
+}
+
 /* Рамка — по размеру картинки: маленькая картинка не растягивается на всю ширину (правка
    заказчика), большая уменьшается до ширины блока */
 .b-image__frame {

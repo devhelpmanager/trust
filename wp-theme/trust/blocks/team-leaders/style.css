@@ -123,7 +123,7 @@
 }
 
 /* Планшет и телефон — одна колонка, фото 150 px слева */
-@media (max-width: 720px) {
+@container place (max-width: 720px) {
 	.b-leaders__list {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
@@ -142,7 +142,7 @@
 }
 
 /* Узкий телефон — фото сверху 4:3 */
-@media (max-width: 440px) {
+@container place (max-width: 440px) {
 	.b-leaders__card {
 		flex-direction: column;
 	}

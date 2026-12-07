@@ -5,7 +5,8 @@
  * Лавандовая плашка: значок и справа от него заголовок, под ними во всю ширину — текст и строка со
  * ссылкой. Заголовок — выделенная строка, не H2 (правка заказчика; в статье не ломает оглавление).
  * На странице — секция («Вопросы SEO»: под первым экраном, ссылка «Закажите технический аудит»,
- * название секции — заголовок плашки); в статье и ответе — плашка в тексте. Пустые поля — из
+ * название секции — заголовок плашки); в колонке текста (статья, ответ, кейс, документ —
+ * Trust\Blocks::in_text()) — плашка в тексте. Пустые поля — из
  * «Настроек сайта → Блоки по умолчанию» (Trust\Block_Texts).
  *
  * Переменные SCF: $block (array), $is_preview (bool), $post_id (int|string).
@@ -24,7 +25,7 @@ $trust_icon     = (string) get_field( 'icon' );
 $trust_icon     = Icons::exists( $trust_icon ) ? $trust_icon : 'info';
 $trust_title    = Block_Texts::field( 'title', 'notice_title' );
 $trust_text     = Block_Texts::field( 'text', 'notice_text' );
-$trust_inline   = 'page' !== get_post_type( (int) $post_id );
+$trust_inline   = Blocks::in_text();
 $trust_title_id = Blocks::uid( $block, 'title' );
 
 // Строка со ссылкой: ссылка блока, иначе из настроек; без адреса строки нет.

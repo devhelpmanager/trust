@@ -41,7 +41,7 @@
 	flex-direction: column;
 	gap: 12px;
 	min-width: 0;
-	padding: clamp(20px, 3vw, 28px);
+	padding: clamp(20px, 3cqi, 28px);
 	border-radius: var(--r-form);
 	background: var(--c-white);
 	color: var(--c-text);

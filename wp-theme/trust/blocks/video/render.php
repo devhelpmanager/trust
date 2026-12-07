@@ -7,8 +7,8 @@
  * (youtube-nocookie.com), Rutube, VK Видео — встроенный плеер, MP4 — <video>. Без JavaScript
  * кнопка — ссылка на видео (или файл). Микроразметка VideoObject (Trust\Schema\Graph::video()).
  *
- * На странице — белая секция (по ширине текста 960 px или во всю ширину 1200 px), в статье
- * и ответе — рисунок в тексте.
+ * На странице — белая секция (по ширине текста 960 px или во всю ширину 1200 px), в колонке
+ * текста (статья, ответ, кейс, документ — Trust\Blocks::in_text()) — рисунок в тексте.
  *
  * Переменные SCF: $block (array), $is_preview (bool), $post_id (int|string).
  *
@@ -33,7 +33,7 @@ $trust_duration = trim( (string) get_field( 'duration' ) );
 $trust_iso      = Video::duration( $trust_duration );
 $trust_embed    = '' !== $trust_url ? Video::embed( $trust_url ) : null;
 $trust_href     = $trust_is_file ? $trust_file_url : $trust_url;
-$trust_inline   = 'page' !== get_post_type( (int) $post_id );
+$trust_inline   = Blocks::in_text();
 $trust_wide     = ! $trust_inline && 'wide' === get_field( 'width' );
 $trust_img      = Blocks::image(
 	$trust_poster,

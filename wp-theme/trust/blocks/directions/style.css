@@ -106,7 +106,7 @@ a.b-dirs__card:hover .b-dirs__more svg {
 	transform: translateX(3px);
 }
 
-@media (max-width: 560px) {
+@container place (max-width: 560px) {
 	.b-dirs__card {
 		gap: 8px 14px;
 		padding: 20px;

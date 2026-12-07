@@ -18,7 +18,7 @@
 	flex-direction: column;
 	gap: 14px;
 	max-width: var(--content);
-	margin: 0 auto;
+	margin-inline: auto; /* по высоте в колонке текста — отступы места блока (assets/css/place.css) */
 	padding: clamp(22px, 3vw, 32px);
 	box-sizing: border-box;
 	border: 1px solid var(--c-border);
@@ -78,11 +78,14 @@
 	text-underline-offset: 3px;
 }
 
-/* В статье и ответе — плашка в тексте (otvet.html) */
+/* В колонке текста — плашка в тексте (otvet.html); среди абзацев — отступ снизу, как у картинки */
+.prose > :where(.b-notice--inline) {
+	margin: 0 0 var(--prose-gap);
+}
+
 .b-notice--inline {
 	gap: 12px;
 	max-width: none;
-	margin: 40px 0;
 	padding: clamp(20px, 3vw, 28px);
 	border-radius: 20px;
 }
@@ -107,7 +110,7 @@
 	line-height: 1.6;
 }
 
-@media (max-width: 420px) {
+@container place (max-width: 420px) {
 	.b-notice__head {
 		gap: 14px;
 	}

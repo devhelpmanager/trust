@@ -61,7 +61,7 @@
 	color: var(--c-muted);
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-summary {
 		padding: 20px 18px;
 	}

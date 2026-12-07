@@ -18,6 +18,7 @@ use Trust\Answer_Page;
 use Trust\Answers_List;
 use Trust\Blocks;
 use Trust\Breadcrumbs;
+use Trust\Content;
 use Trust\Icons;
 use Trust\Page_Types;
 use Trust\Seo;
@@ -104,7 +105,7 @@ get_header();
 
 <section class="answer" aria-labelledby="answer-title">
 	<div class="answer__inner">
-		<article class="answer__main">
+		<article class="answer__main text-place">
 			<h2 class="answer__label" id="answer-title"><?php echo esc_html( Template_Texts::get( 'answer_title' ) ); ?></h2>
 			<div class="answer__head">
 				<?php if ( $trust_expert ) : ?>
@@ -171,7 +172,7 @@ get_header();
 			// Оповещение «Ответ — личное мнение автора…» (тексты — «Блоки по умолчанию»), если в
 			// тексте ответа нет своего.
 			if ( ! has_block( 'trust/notice', $trust_post ) ) {
-				echo do_blocks( Blocks::serialize( 'notice', array( 'show_link' => 0 ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- разметка блока.
+				echo Content::blocks( Blocks::serialize( 'notice', array( 'show_link' => 0 ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- разметка блока; в колонке текста.
 			}
 			?>
 		</article>

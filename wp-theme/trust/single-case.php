@@ -198,7 +198,7 @@ if ( $trust_shot ) :
 				<?php endif; ?>
 			</div>
 		</aside>
-		<article class="case-main">
+		<article class="case-main text-place">
 			<?php
 			while ( have_posts() ) {
 				the_post();

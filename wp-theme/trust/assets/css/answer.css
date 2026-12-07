@@ -318,32 +318,6 @@ a.answer__name:hover {
 	padding-top: 28px;
 }
 
-/* Блок «Картинка» в тексте: без отступов секции, подпись под картинкой */
-.answer-text .b-image {
-	padding: 0;
-	background: none;
-}
-
-.answer-text .b-image__figure {
-	gap: 12px;
-	max-width: none;
-}
-
-.answer-text .b-image__frame {
-	border-radius: 18px;
-}
-
-.answer-text .b-image__caption {
-	color: var(--c-muted);
-	font-size: 14px;
-	line-height: 1.5;
-}
-
-/* Оповещение «Ответ — личное мнение автора…» после текста */
-.answer__main > .b-notice {
-	margin: 40px 0 0;
-}
-
 /* Статьи по теме */
 .answer-aside {
 	display: flex;

@@ -99,7 +99,7 @@
 
 /* Офис. Заголовок — как в макете (26–36 px): колонка узкая, крупный H2 рвал бы «Приезжайте» */
 .b-omap .section-title {
-	font-size: clamp(26px, 3vw, 36px);
+	font-size: clamp(26px, 3cqi, 36px);
 	line-height: 1.2;
 }
 
@@ -176,7 +176,7 @@
 	flex-basis: 200px;
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	/* «Показать на карте» — у правого края (правка заказчика) */
 	.b-omap .b-omap__show {
 		right: 14px;

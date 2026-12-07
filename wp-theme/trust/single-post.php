@@ -80,7 +80,7 @@ get_template_part(
 				)
 			);
 			?>
-			<article class="post-text prose" id="post-article" aria-labelledby="post-title">
+			<article class="post-text prose text-place" id="post-article" aria-labelledby="post-title">
 				<?php if ( has_post_thumbnail( $trust_post ) ) : ?>
 					<figure class="post-text__cover">
 						<?php

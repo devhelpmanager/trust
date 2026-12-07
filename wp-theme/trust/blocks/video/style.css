@@ -10,17 +10,24 @@
 
 .b-video {
 	max-width: 960px;
-	margin: 0 auto;
+	margin-inline: auto; /* по высоте в колонке текста — отступы места блока (assets/css/place.css) */
+}
+
+.b-video-sec > .b-video {
+	margin-block: 0;
 }
 
 .b-video--wide {
 	max-width: var(--content);
 }
 
-/* В статье и ответе — по ширине текста, отступ снизу как в макете */
+/* В колонке текста — по ширине текста; среди абзацев — отступ снизу, как у картинки текста */
 .b-video--inline {
 	max-width: none;
-	margin: 0 0 18px;
+}
+
+.prose > :where(.b-video--inline) {
+	margin: 0 0 var(--prose-gap);
 }
 
 .b-video__frame {

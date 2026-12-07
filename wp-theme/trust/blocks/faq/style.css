@@ -68,7 +68,7 @@
 	justify-content: space-between;
 	gap: 16px;
 	width: 100%;
-	padding: 20px clamp(16px, 2.5vw, 24px);
+	padding: 20px clamp(16px, 2.5cqi, 24px);
 	border: 0;
 	background: transparent;
 	color: var(--c-text);
@@ -125,7 +125,7 @@
 /* Ответ не шире ~90 знаков в строке: карточка на всю ширину, текст — для чтения */
 .b-faq__answer {
 	max-width: 860px;
-	padding: 0 clamp(16px, 2.5vw, 24px) 22px calc(clamp(16px, 2.5vw, 24px) + 40px);
+	padding: 0 clamp(16px, 2.5cqi, 24px) 22px calc(clamp(16px, 2.5cqi, 24px) + 40px);
 	font-size: 16px;
 	line-height: 1.65;
 	color: var(--c-text-2);

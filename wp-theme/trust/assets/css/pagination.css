@@ -86,7 +86,7 @@ a.pager__arrow:hover {
 	display: none;
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.pager__page.is-extra {
 		display: none;
 	}
@@ -96,7 +96,7 @@ a.pager__arrow:hover {
 	}
 }
 
-@media (max-width: 600px) {
+@container place (max-width: 600px) {
 	.pager {
 		gap: 6px;
 	}
@@ -125,7 +125,7 @@ a.pager__arrow:hover {
 	}
 }
 
-@media (max-width: 340px) {
+@container place (max-width: 340px) {
 	.pager__page.is-near {
 		display: none;
 	}

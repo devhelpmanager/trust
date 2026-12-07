@@ -179,7 +179,7 @@ html:not(.js) .b-cookie-set__nojs {
 	display: block;
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-cookie-set {
 		padding: 20px 16px;
 	}

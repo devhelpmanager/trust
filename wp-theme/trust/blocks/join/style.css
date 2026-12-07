@@ -51,7 +51,7 @@
 }
 
 /* Телефон: обе кнопки в одной строке, делят ширину; на совсем узком экране текст кнопки переносится */
-@media (max-width: 560px) {
+@container place (max-width: 560px) {
 	.b-join__buttons {
 		flex: 1 1 100%;
 		flex-wrap: nowrap;

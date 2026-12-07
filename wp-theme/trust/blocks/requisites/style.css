@@ -60,7 +60,7 @@ html:not(.js) .b-req__copy {
 	grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
 	gap: 0 48px;
 	margin: 0;
-	padding: clamp(20px, 3vw, 32px);
+	padding: clamp(20px, 3cqi, 32px);
 	border: 1px solid var(--c-border);
 	border-radius: 22px;
 	background: var(--c-white);
@@ -93,7 +93,7 @@ html:not(.js) .b-req__copy {
 
 /* Уже 600 px кнопки рядом с заголовком не помещаются — они под таблицей, в одну строку,
    поровну (правка заказчика) */
-@media (max-width: 599px) {
+@container place (max-width: 599px) {
 	.b-req__inner {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas:
@@ -115,14 +115,14 @@ html:not(.js) .b-req__copy {
 	}
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-req__list {
 		padding: 20px 18px;
 	}
 }
 
 /* Совсем узкий экран: без значков, чтобы обе кнопки остались в строке */
-@media (max-width: 359px) {
+@container place (max-width: 359px) {
 	.b-req .b-req__copy svg,
 	.b-req .b-req__card svg {
 		display: none;
@@ -175,7 +175,7 @@ html:not(.js) .b-req__copy {
 	text-underline-offset: 3px;
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-req .b-req__list--doc {
 		padding: 6px 16px;
 	}

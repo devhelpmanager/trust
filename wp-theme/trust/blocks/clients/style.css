@@ -95,7 +95,7 @@ a.b-clients__tile:hover {
 	overflow-wrap: anywhere;
 }
 
-@media (max-width: 560px) {
+@container place (max-width: 560px) {
 	.b-clients__tile {
 		height: 74px;
 	}

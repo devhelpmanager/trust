@@ -59,7 +59,7 @@
 .b-leader__quote {
 	margin: 0;
 	font-family: var(--f-display);
-	font-size: clamp(20px, 2.3vw, 28px);
+	font-size: clamp(20px, 2.3cqi, 28px);
 	font-weight: 500;
 	line-height: 1.4;
 	letter-spacing: -0.01em;

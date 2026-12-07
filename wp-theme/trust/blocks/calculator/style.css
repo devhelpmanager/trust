@@ -128,7 +128,7 @@
 	flex-direction: column;
 	gap: 20px;
 	min-height: 400px;
-	padding: clamp(20px, 4vw, 36px);
+	padding: clamp(20px, 4cqi, 36px);
 }
 
 .b-calc__panel[hidden] {
@@ -382,7 +382,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px 24px;
-	padding: 18px clamp(20px, 4vw, 36px);
+	padding: 18px clamp(20px, 4cqi, 36px);
 	border-top: 1px solid var(--c-divider);
 	container: calc-nav / inline-size;
 }
@@ -486,7 +486,7 @@
 	justify-content: center;
 	gap: 16px;
 	min-height: 400px;
-	padding: clamp(24px, 5vw, 56px);
+	padding: clamp(24px, 5cqi, 56px);
 	text-align: center;
 }
 
@@ -510,7 +510,7 @@
 .b-calc__price {
 	margin: 0;
 	font-family: var(--f-display);
-	font-size: clamp(32px, 4vw, 52px);
+	font-size: clamp(32px, 4cqi, 52px);
 	font-weight: 600;
 	line-height: 1.2;
 	letter-spacing: -0.02em;
@@ -598,7 +598,7 @@
 .b-calc__nojs {
 	display: none;
 	margin: 0;
-	padding: 18px clamp(20px, 4vw, 36px);
+	padding: 18px clamp(20px, 4cqi, 36px);
 	border-top: 1px solid var(--c-divider);
 	font-size: 15px;
 	line-height: 1.5;
@@ -625,7 +625,7 @@ html:not(.js) .b-calc__panel + .b-calc__panel {
 	border-top: 1px solid var(--c-divider);
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-calc__progress {
 		flex: 1 0 100%;
 		order: -1;

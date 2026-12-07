@@ -86,7 +86,7 @@ a.b-certs__card:hover {
 }
 
 /* Телефон: компактные строки — картинка слева, название и строка справа (как в макете) */
-@media (max-width: 560px) {
+@container place (max-width: 560px) {
 	.b-certs__card {
 		display: grid;
 		grid-template-columns: 76px minmax(0, 1fr);

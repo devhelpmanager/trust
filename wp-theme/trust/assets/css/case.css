@@ -9,6 +9,16 @@ body {
 	counter-reset: case-section;
 }
 
+/* В редакторе каждый блок — в своей обёртке-месте (assets/css/place.css): её контейнер не
+   выпускает наружу счётчик, поставленный внутри. Номер считают сами обёртки разделов. */
+.editor-styles-wrapper .wp-block[data-type^="trust/case-"] {
+	counter-increment: case-section;
+}
+
+.editor-styles-wrapper .b-case {
+	counter-increment: none;
+}
+
 .b-case {
 	display: flex;
 	flex-direction: column;
@@ -125,7 +135,7 @@ body {
 	line-height: 1.5;
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.case-table th,
 	.case-table td {
 		padding: 11px 12px;

@@ -253,7 +253,7 @@
 	color: var(--c-violet-deep);
 }
 
-@media (max-width: 640px) {
+@container place (max-width: 640px) {
 	.b-rlist__card {
 		padding: 20px 18px;
 	}

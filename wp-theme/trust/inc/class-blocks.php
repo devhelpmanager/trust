@@ -62,16 +62,87 @@ final class Blocks {
 	private static array $fields = array();
 
 	/**
+	 * Места выводимых сейчас блоков (вложенные блоки — глубже): true — в колонке текста.
+	 *
+	 * @var bool[]
+	 */
+	private static array $places = array();
+
+	/**
 	 * Регистрирует хуки.
 	 */
 	public static function register(): void {
 		add_filter( 'block_categories_all', array( self::class, 'categories' ) );
 		add_filter( 'block_type_metadata', array( self::class, 'metadata' ) );
+		add_action( 'acf/blocks/pre_block_template_render', array( self::class, 'place_open' ), 10, 4 );
+		add_action( 'acf/blocks/post_block_template_render', array( self::class, 'place_close' ), 10, 4 );
 		add_action( 'init', array( self::class, 'register_blocks' ) );
 		add_action( 'acf/init', array( self::class, 'register_fields' ) );
 		add_action( 'init', array( self::class, 'register_styles' ) );
 		add_filter( 'render_block_core/quote', array( self::class, 'quote_important' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'editor_assets' ) );
+	}
+
+	/**
+	 * Место блока (шаг 8.1, этап 2; одно решение для всех блоков): в колонке текста записи
+	 * (статья, ответ, кейс, документ — Trust\Content::in_text()) или разделом страницы. Первые
+	 * экраны — всегда разделы страницы. В редакторе — по записи, которую редактируют.
+	 * Вывод блока в тексте получает класс is-in-text (общий вид — assets/css/place.css, свой вид
+	 * блока в тексте — в его style.css); render.php узнаёт место через Blocks::in_text().
+	 *
+	 * @param array      $block      Блок SCF.
+	 * @param string     $content    Вложенные блоки.
+	 * @param bool       $is_preview Превью в редакторе.
+	 * @param int|string $post_id    Запись.
+	 */
+	public static function place_open( $block, $content, $is_preview, $post_id ): void {
+		$name           = (string) ( $block['name'] ?? '' );
+		$text           = ! str_starts_with( $name, 'trust/hero-' )
+			&& ( $is_preview ? Content::is_text_post( get_post( (int) $post_id ) ) : Content::in_text() );
+		self::$places[] = $text;
+		ob_start();
+	}
+
+	/**
+	 * Конец вывода блока: в тексте — класс is-in-text у корневого элемента.
+	 *
+	 * @param array      $block      Блок SCF.
+	 * @param string     $content    Вложенные блоки.
+	 * @param bool       $is_preview Превью в редакторе.
+	 * @param int|string $post_id    Запись.
+	 */
+	public static function place_close( $block, $content, $is_preview, $post_id ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- параметры хука SCF.
+		$html = (string) ob_get_clean();
+		if ( array_pop( self::$places ) ) {
+			$html = self::add_root_class( $html, 'is-in-text' );
+		}
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- вывод шаблона блока.
+	}
+
+	/**
+	 * Стоит ли выводимый сейчас блок в колонке текста (для render.php).
+	 */
+	public static function in_text(): bool {
+		return (bool) end( self::$places );
+	}
+
+	/**
+	 * Класс у корневого элемента разметки блока (первый тег, кроме служебных и предупреждения
+	 * редактора).
+	 *
+	 * @param string $html Разметка.
+	 * @param string $name Класс.
+	 */
+	private static function add_root_class( string $html, string $name ): string {
+		$tags = new \WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag() ) {
+			if ( in_array( $tags->get_tag(), array( 'SCRIPT', 'STYLE', 'LINK', 'TEMPLATE', 'NOSCRIPT' ), true ) || $tags->has_class( 'trust-block-warning' ) ) {
+				continue;
+			}
+			$tags->add_class( $name );
+			return $tags->get_updated_html();
+		}
+		return $html;
 	}
 
 	/**
@@ -140,6 +211,8 @@ final class Blocks {
 		if ( ! Dependencies::has_scf() ) {
 			return;
 		}
+		// Место блока — раздел страницы или колонка текста (шаг 8.1): у всех блоков темы (metadata()).
+		wp_register_style( 'trust-place', Assets::url( 'assets/css/place.css' ), array(), Assets::version( 'assets/css/place.css' ) );
 		// Общие стили тёмной карточки первых экранов: блоки указывают "trust-hero" в block.json.
 		wp_register_style( 'trust-hero', Assets::url( 'assets/css/hero.css' ), array(), Assets::version( 'assets/css/hero.css' ) );
 		// Разделы кейса (номер «01 · Задача», H2, отступы): блоки кейса указывают "trust-case".
@@ -227,8 +300,8 @@ final class Blocks {
 	}
 
 	/**
-	 * Описание блока темы: версия файлов (сброс кеша браузера и CDN после обновления)
-	 * и пример для превью из example.php.
+	 * Описание блока темы: версия файлов (сброс кеша браузера и CDN после обновления), общий
+	 * стиль места блока и пример для превью из example.php.
 	 *
 	 * @param array $metadata Данные block.json.
 	 * @return array
@@ -244,6 +317,11 @@ final class Blocks {
 			$times[] = (int) filemtime( $file );
 		}
 		$metadata['version'] = $times ? (string) max( $times ) : TRUST_VERSION;
+
+		// Общий вид места блока (assets/css/place.css) — у каждого блока темы. В конце списка: имена
+		// файлов стилей блока (trust-…-style) не меняются. Порядок файлов на странице не важен —
+		// общие правила места слабее своих правил блока (:where).
+		$metadata['style'] = array_merge( (array) ( $metadata['style'] ?? array() ), array( 'trust-place' ) );
 
 		if ( is_readable( $dir . '/example.php' ) ) {
 			$values = require $dir . '/example.php';

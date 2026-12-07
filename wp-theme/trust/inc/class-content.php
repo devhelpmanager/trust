@@ -21,11 +21,79 @@ defined( 'ABSPATH' ) || exit;
 final class Content {
 
 	/**
+	 * Стек вывода the_content (шаг 8.1, этап 2): true — выводится текст записи, где блоки темы
+	 * стоят в колонке текста (статья, ответ, кейс, документ), false — страница (блоки — разделы во
+	 * всю ширину). Вложенные the_content (например, отрывок записи внутри блока) кладут своё.
+	 *
+	 * @var bool[]
+	 */
+	private static array $text = array();
+
+	/**
 	 * Регистрирует хуки.
 	 */
 	public static function register(): void {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
 		add_filter( 'block_editor_settings_all', array( self::class, 'editor_styles' ), 10, 2 );
+		// Блоки собирает do_blocks (the_content, приоритет 9): до него — место открывается, после — закрывается.
+		add_filter( 'the_content', array( self::class, 'open_place' ), 8 );
+		add_filter( 'the_content', array( self::class, 'close_place' ), 9 );
+	}
+
+	/**
+	 * Запись, чьё содержимое — колонка текста: статья, ответ на вопрос, кейс, документ. У обычной
+	 * страницы содержимое — разделы во всю ширину.
+	 *
+	 * @param \WP_Post|null $post Запись.
+	 */
+	public static function is_text_post( ?\WP_Post $post ): bool {
+		if ( ! $post ) {
+			return false;
+		}
+		if ( 'page' === $post->post_type ) {
+			return Page_Types::template( 'document' ) === get_page_template_slug( $post );
+		}
+		return in_array( $post->post_type, array( 'post', 'question', 'case' ), true );
+	}
+
+	/**
+	 * Начало вывода the_content: место — текст записи или страница.
+	 *
+	 * @param string $content Содержимое.
+	 */
+	public static function open_place( $content ) {
+		self::$text[] = self::is_text_post( get_post() );
+		return $content;
+	}
+
+	/**
+	 * Конец вывода the_content.
+	 *
+	 * @param string $content Содержимое.
+	 */
+	public static function close_place( $content ) {
+		array_pop( self::$text );
+		return $content;
+	}
+
+	/**
+	 * Выводятся ли сейчас блоки в колонке текста записи.
+	 */
+	public static function in_text(): bool {
+		return (bool) end( self::$text );
+	}
+
+	/**
+	 * Собирает блоки, которые шаблон ставит в колонку текста сам (не из содержимого записи):
+	 * например, «Оповещение» под ответом на вопрос.
+	 *
+	 * @param string $markup Разметка блоков.
+	 */
+	public static function blocks( string $markup ): string {
+		self::$text[] = true;
+		$html         = do_blocks( $markup );
+		array_pop( self::$text );
+		return $html;
 	}
 
 	/**
