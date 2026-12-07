@@ -85,7 +85,8 @@ final class Article {
 	 * Текст статьи и содержание: у каждого H2 текста (в том числе H2 блоков, например «Коротко:
 	 * чек-лист») — id транслитом из заголовка; свой «HTML-якорь» сохраняется, служебный id блока
 	 * (block_…) заменяется читаемым вместе со ссылками на него (aria-labelledby). Пункты
-	 * содержания — эти H2 по порядку.
+	 * содержания — эти H2 по порядку. Заголовки окон блоков (<dialog>, например «Написать
+	 * руководителю» и «Сообщение отправлено» у «Слова руководителя») — не разделы статьи.
 	 *
 	 * @param \WP_Post $post Статья.
 	 * @return array{html: string, toc: array<int, array{id: string, title: string}>}
@@ -96,8 +97,11 @@ final class Article {
 		$used    = array();
 		$renamed = array();
 		$html    = (string) preg_replace_callback(
-			'~<h2\b([^>]*)>(.*?)</h2>~is',
+			'~<dialog\b.*?</dialog>|<h2\b([^>]*)>(.*?)</h2>~is',
 			static function ( array $m ) use ( &$toc, &$used, &$renamed ): string {
+				if ( ! isset( $m[2] ) ) {
+					return $m[0]; // Окно целиком — без изменений.
+				}
 				$title = trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $m[2] ), ENT_QUOTES, 'UTF-8' ) ) );
 				if ( '' === $title ) {
 					return $m[0];

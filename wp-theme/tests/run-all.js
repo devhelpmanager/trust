@@ -9,7 +9,7 @@
 const { spawnSync } = require( 'child_process' );
 const path = require( 'path' );
 
-const TESTS = [ 'smoke', 'demo', 'settings', 'header', 'header-mobile', 'footer', 'callback', 'faq', 'content-types', 'blog-fields', 'cases-reviews', 'team-questions', 'page-types', 'seo', 'breadcrumbs', 'sitemap', 'schema', 'leads', 'notifications', 'cookie', 'heroes', 'heroes-pages', 'service-blocks', 'service-page', 'content-blocks', 'form-blocks', 'list-blocks', 'calculator', 'shared-blocks', 'about-blocks', 'team-blocks', 'reviews-blocks', 'career-blocks', 'contacts-blocks', 'documents', 'portfolio', 'case-blocks', 'answers-blocks', 'blog', 'post', 'comments', 'rubric', 'tag', 'author', 'answer', 'case', 'notfound', 'search', 'prose', 'visual' ];
+const TESTS = [ 'smoke', 'demo', 'settings', 'header', 'header-mobile', 'footer', 'callback', 'faq', 'content-types', 'blog-fields', 'cases-reviews', 'team-questions', 'page-types', 'seo', 'breadcrumbs', 'sitemap', 'schema', 'leads', 'notifications', 'cookie', 'heroes', 'heroes-pages', 'service-blocks', 'service-page', 'content-blocks', 'form-blocks', 'list-blocks', 'calculator', 'shared-blocks', 'about-blocks', 'team-blocks', 'reviews-blocks', 'career-blocks', 'contacts-blocks', 'documents', 'portfolio', 'case-blocks', 'answers-blocks', 'blog', 'post', 'comments', 'rubric', 'tag', 'author', 'answer', 'case', 'notfound', 'search', 'prose', 'places', 'visual' ];
 
 let failed = 0;
 
