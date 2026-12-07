@@ -135,7 +135,7 @@ async function compare( page, o ) {
 			about: [ ...el.querySelectorAll( '.b-calc__about .field__label' ) ].map( ( l ) => l.textContent.trim() + ( document.getElementById( l.htmlFor ) ? '' : '!' ) ),
 			ages: [ ...el.querySelectorAll( 'input[name="step_age"]' ) ].map( ( i ) => i.value ),
 			traffic: [ ...el.querySelectorAll( 'input[name="step_traffic"]' ) ].map( ( i ) => i.value ),
-			form: !! el.querySelector( 'form' ),
+			form: !! el.querySelector( '.b-calc__form' ),
 			cta: el.querySelector( '.b-calc__cta' ).getAttribute( 'href' ),
 		} ) );
 		check( 'Калькулятор: якорь #calculator, надзаголовок «Калькулятор», H2, лавандовый фон',
