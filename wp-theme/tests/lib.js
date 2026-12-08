@@ -829,6 +829,9 @@ const MOCKUP_CSS = {
 	'seo-bloki/12-proekty-v-tope.html': `
 		section > div > header { max-width: none !important; }
 		section > div > header h2 { text-wrap: wrap !important; }
+		/* Шапка таблицы — 12 px, подпись «Позиция в» без разрядки (ТЗ: текст не мельче 12 px; шаг 7.1) */
+		thead th:first-child { font-size: 12px !important; }
+		thead th > span { font-size: 12px !important; letter-spacing: 0 !important; }
 	`,
 	// «Карусель кейсов»: счётчик крупнее — 20 px (правка заказчика, в макете 14); на телефоне счётчика и стрелок нет.
 	'seo-bloki/14-karusel-keysov.html': `
