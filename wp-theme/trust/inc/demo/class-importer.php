@@ -181,16 +181,15 @@ final class Importer {
 
 	/**
 	 * Скрытые записи «Проверка оформления» и «Все блоки» (demo/checks.php, шаг 8.1) этого типа —
-	 * импортируются и удаляются вместе с остальными демо-записями типа.
+	 * импортируются и удаляются вместе с остальными демо-записями типа. Файл читается при каждом
+	 * вызове: данные превью блоков ссылаются на записи сайта (сотрудники), которых при первом
+	 * импорте ещё нет — статьи импортируются уже после сотрудников.
 	 *
 	 * @param string $type Тип записи.
 	 * @return array[]
 	 */
 	private static function checks( string $type ): array {
-		static $checks = null;
-		if ( null === $checks ) {
-			$checks = require TRUST_DIR . '/demo/checks.php';
-		}
+		$checks = require TRUST_DIR . '/demo/checks.php';
 		return $checks[ $type ] ?? array();
 	}
 
