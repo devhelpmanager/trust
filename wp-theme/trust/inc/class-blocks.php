@@ -351,6 +351,11 @@ final class Blocks {
 		// общие правила места слабее своих правил блока (:where).
 		$metadata['style'] = array_merge( (array) ( $metadata['style'] ?? array() ), array( 'trust-place' ) );
 
+		// Свой файл стилей блока — сжатая копия style.min.css, как у общих стилей (Assets::file()).
+		if ( Assets::minified() && is_readable( $dir . '/style.min.css' ) ) {
+			$metadata['style'] = array_map( static fn( $style ) => 'file:./style.css' === $style ? 'file:./style.min.css' : $style, $metadata['style'] );
+		}
+
 		if ( is_readable( $dir . '/example.php' ) ) {
 			$values = require $dir . '/example.php';
 			// Вложенные блоки превью (блоки с InnerBlocks): 'inner_blocks' => array( array( имя, атрибуты, вложенные ) ).

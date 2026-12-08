@@ -82,6 +82,8 @@ final class Setup {
 		load_theme_textdomain( 'trust', TRUST_DIR . '/languages' );
 
 		add_theme_support( 'title-tag' );
+		// Ссылки на RSS-ленты записей и комментариев в <head>.
+		add_theme_support( 'automatic-feed-links' );
 		add_theme_support( 'post-thumbnails' );
 		foreach ( self::IMAGE_SIZES as $name => list( $width, $height, $crop ) ) {
 			add_image_size( $name, $width, $height, $crop );

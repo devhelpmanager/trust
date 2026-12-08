@@ -260,8 +260,22 @@ cd wp-theme/tests && npm install
 ```
 
 Composer берёт пакеты через `git clone` (`preferred-install: source`), npm ставит `axe-core`,
-`pixelmatch` и `pngjs` (сравнение снимков с макетами).
+`pixelmatch` и `pngjs` (сравнение снимков с макетами) и `lighthouse` (замер скорости).
 Playwright не ставится: используется установленный в системе (`require('playwright')`).
+
+### Сжатые стили
+
+На сайте подключаются сжатые копии стилей — `*.min.css` рядом с исходником (`assets/css/*.css` и
+`blocks/<блок>/style.css`): без комментариев и лишних пробелов, общий `main.min.css` — около 36 КБ
+(ТЗ, раздел 15: не больше ~40 КБ). При `SCRIPT_DEBUG` (как на стенде) — исходники. Сжатые копии
+лежат в репозитории, на сервере сборки нет. **После любой правки CSS:**
+
+```bash
+node wp-theme/bin/build-css.js
+```
+
+Тест `tests/min.js` (в общем прогоне) проверяет, что копии свежие и что со сжатыми стилями у всех
+элементов основных страниц те же вычисленные стили, что с исходниками.
 
 ## Как устроена тема
 
@@ -1463,6 +1477,32 @@ node wp-theme/tests/report.js
 содержание статьи и документа — `post.js`, `documents.js`; лайки и просмотры — `post.js`,
 `comments.js`; плашка и настройки cookie — `cookie.js`, `documents.js`; печать документа —
 `documents.js`; блоки в любом месте — `behavior.js`.
+
+#### Скорость и проверка темы (шаг 7.2)
+
+Lighthouse, мобильный профиль — главная, услуга, статья, портфолио, кейс (ТЗ, раздел 15:
+Performance ≥ 90, LCP < 2,5 с, CLS < 0,1; INP в лабораторном замере заменяет TBT < 200 мс):
+
+```bash
+node wp-theme/tests/lighthouse.js
+```
+
+На время замера на стенде выключается `SCRIPT_DEBUG` (сжатые файлы, как на сервере). Отчёты —
+`tests/output/lighthouse/*.html`.
+
+Проверка темы плагином Theme Check (на стенде, один раз поставить плагин):
+
+```bash
+git clone --depth 1 https://github.com/WordPress/theme-check.git ~/wp-dev/wordpress/wp-content/plugins/theme-check
+```
+
+```bash
+wp-theme/bin/local.sh wp plugin activate theme-check && wp-theme/bin/local.sh wp theme-check run trust
+```
+
+Замечания «REQUIRED» о «территории плагинов» (типы записей и таксономии, регистрация блоков,
+очистка `<head>`, свой canonical) — требования ТЗ: тема работает с единственным плагином SCF.
+Предупреждения о `fopen('php://output')` — выгрузка заявок в CSV.
 
 Все тесты по очереди с итоговой сводкой:
 

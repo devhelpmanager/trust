@@ -261,6 +261,20 @@ final class Content {
 	public static function the_content(): void {
 		$content = self::wrap_text_runs( (string) get_the_content(), is_singular( 'case' ) ? 'column' : 'section' );
 		echo apply_filters( 'the_content', $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- фильтр ядра, как в the_content().
+		self::page_links();
+	}
+
+	/**
+	 * Ссылки на страницы записи, разбитой разрывом «<!--nextpage-->» (блок «Разрыв страницы»):
+	 * «Страницы: 1 2 3». Нет разрыва — ничего не выводится. Стили — content.css (.page-links).
+	 */
+	public static function page_links(): void {
+		wp_link_pages(
+			array(
+				'before' => '<nav class="page-links" aria-label="' . esc_attr__( 'Страницы записи', 'trust' ) . '">',
+				'after'  => '</nav>',
+			)
+		);
 	}
 
 	/**

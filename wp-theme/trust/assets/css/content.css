@@ -626,9 +626,78 @@
 	border-top: 1px solid var(--c-border);
 }
 
+/* ===== Разбивка записи на страницы (<!--nextpage-->, Trust\Content::page_links()) ===== */
+
+.page-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 32px 0 0;
+	font-weight: 600;
+}
+
+.page-links a,
+.page-links .post-page-numbers.current {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	border: 1.5px solid var(--c-border-strong);
+	border-radius: 12px;
+	color: var(--c-text-2);
+	text-decoration: none;
+}
+
+.page-links .post-page-numbers.current {
+	border-color: var(--c-violet);
+	background: var(--c-violet);
+	color: var(--c-white);
+}
+
+/* ===== Стандартные классы WordPress: выравнивание, подписи старого редактора, галереи, автор ===== */
+
+.prose .alignleft {
+	float: left;
+	margin: 0 24px 16px 0;
+}
+
+.prose .alignright {
+	float: right;
+	margin: 0 0 16px 24px;
+}
+
+.prose .aligncenter {
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.prose .wp-caption {
+	max-width: 100%;
+}
+
+.prose .wp-caption-text,
+.prose .gallery-caption {
+	margin-top: 10px;
+	font-size: 14px;
+	color: var(--c-muted);
+}
+
+/* Комментарий автора статьи — оформление задаёт список комментариев (comments.php) */
+.bypostauthor {
+	position: relative;
+}
+
 /* ===== Телефон ===== */
 
 @media (max-width: 640px) {
+	.prose .alignleft,
+	.prose .alignright {
+		float: none;
+		margin: 0 0 16px;
+	}
+
 	.prose ol.is-style-clauses > li {
 		padding-left: 42px;
 		font-size: 15px;

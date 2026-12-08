@@ -24,6 +24,8 @@ final class Cleanup {
 
 		// Стили ядра — только для блоков, которые есть на странице.
 		add_filter( 'should_load_separate_core_block_assets', '__return_true' );
+		// Встроенные стили ядра (global-styles) — без стандартных пресетов ядра, которыми тема не пользуется.
+		add_filter( 'wp_theme_json_data_default', array( self::class, 'core_defaults' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'dequeue_core_styles' ), 20 );
 
 		// Редактор: без каталога блоков, удалённых паттернов и библиотеки шрифтов.
@@ -62,6 +64,35 @@ final class Cleanup {
 		remove_action( 'wp_head', 'wp_shortlink_wp_head' );
 		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 		remove_action( 'wp_head', 'wp_oembed_add_host_js' );
+	}
+
+	/**
+	 * Стандартные пресеты ядра — палитра, градиенты, дуотоны, размеры шрифтов и отступов, тени,
+	 * пропорции — не нужны: у темы свои цвета (theme.json), выбор цвета, размера и тени в редакторе
+	 * выключен. Без них встроенные стили global-styles на каждой странице в 2–3 раза меньше
+	 * (переменные --wp--preset--… и классы .has-…-color ядра больше не выводятся).
+	 *
+	 * @param \WP_Theme_JSON_Data $theme_json Данные theme.json ядра.
+	 * @return \WP_Theme_JSON_Data
+	 */
+	public static function core_defaults( $theme_json ) {
+		$data = $theme_json->get_data();
+		$drop = array(
+			array( 'color', 'palette' ),
+			array( 'color', 'gradients' ),
+			array( 'color', 'duotone' ),
+			array( 'typography', 'fontSizes' ),
+			array( 'spacing', 'spacingSizes' ),
+			array( 'spacing', 'spacingScale' ),
+			array( 'shadow', 'presets' ),
+			array( 'dimensions', 'aspectRatios' ),
+		);
+		foreach ( $drop as list( $group, $key ) ) {
+			unset( $data['settings'][ $group ][ $key ] );
+		}
+		// Пресеты отдельных блоков ядра (ширины кнопки и т. п.).
+		unset( $data['settings']['blocks'] );
+		return new \WP_Theme_JSON_Data( $data, 'default' );
 	}
 
 	/**

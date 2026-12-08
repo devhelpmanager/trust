@@ -116,7 +116,31 @@ final class Assets {
 	 * @param string $path Путь от корня темы.
 	 */
 	public static function url( string $path ): string {
-		return TRUST_URI . '/' . ltrim( $path, '/' );
+		return TRUST_URI . '/' . self::file( $path );
+	}
+
+	/**
+	 * Сжатые стили на сайте (шаг 7.2): рядом с исходником лежит *.min.css (wp-theme/bin/build-css.js).
+	 * При SCRIPT_DEBUG — исходники, как у ядра WordPress. Фильтр trust_minified_css меняет выбор.
+	 */
+	public static function minified(): bool {
+		return (bool) apply_filters( 'trust_minified_css', ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) );
+	}
+
+	/**
+	 * Файл, который подключается: для стилей — сжатая копия, если она есть и нужна (minified()).
+	 *
+	 * @param string $path Путь от корня темы.
+	 */
+	public static function file( string $path ): string {
+		$path = ltrim( $path, '/' );
+		if ( str_ends_with( $path, '.css' ) && ! str_ends_with( $path, '.min.css' ) && self::minified() ) {
+			$min = substr( $path, 0, -4 ) . '.min.css';
+			if ( is_readable( TRUST_DIR . '/' . $min ) ) {
+				return $min;
+			}
+		}
+		return $path;
 	}
 
 	/**
@@ -125,7 +149,7 @@ final class Assets {
 	 * @param string $path Путь от корня темы.
 	 */
 	public static function version( string $path ): string {
-		$file = TRUST_DIR . '/' . ltrim( $path, '/' );
+		$file = TRUST_DIR . '/' . self::file( $path );
 		return is_readable( $file ) ? (string) filemtime( $file ) : TRUST_VERSION;
 	}
 }

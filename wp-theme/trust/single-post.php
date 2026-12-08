@@ -103,6 +103,7 @@ get_template_part(
 					<p class="post-text__lead"><?php echo esc_html( get_the_excerpt( $trust_post ) ); ?></p>
 				<?php endif; ?>
 				<?php echo $trust_content['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- текст статьи после фильтра the_content. ?>
+				<?php Content::page_links(); ?>
 			</article>
 
 			<?php
