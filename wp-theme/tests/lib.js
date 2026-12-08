@@ -710,6 +710,12 @@ const MOCKUP_CSS = {
 			.dc-tag-side .dc-side-card > div:has(> .dc-tagl) { flex-wrap: nowrap !important; margin: 0 -18px; padding: 0 18px; overflow-x: auto; scrollbar-width: none; }
 			.dc-tag-side .dc-tagl { flex: none; white-space: nowrap; }
 		}
+		/* Фильтр «Все / Статьи / Ответы» на телефоне — ближе к началу блока и одной строкой (правка заказчика, 7.1) */
+		@media (max-width: 640px) {
+			main > div { padding-top: 24px !important; }
+			div[aria-label="Тип материалов"] { flex-wrap: nowrap !important; gap: 6px !important; }
+			div[aria-label="Тип материалов"] > :is(a, button) { flex: none; gap: 6px !important; padding-left: 11px !important; padding-right: 11px !important; white-space: nowrap; }
+		}
 	`,
 	'seo-vopros/otvet.html': moreSectionCss( 'more-title' ) + `
 		/* Отступы секций и H2 — как у всех блоков (в макете у ответа снизу 88 px, у «Других ответов»

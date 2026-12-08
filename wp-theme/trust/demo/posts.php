@@ -292,7 +292,10 @@ return array(
 		'excerpt'   => 'Что влияет на то, упоминают ли ChatGPT, Алиса и другие нейросети ваш сайт в своих ответах.',
 		'date'      => $trust_day( 8 ),
 		'meta'      => array( 'trust_likes' => 118 ),
-		'terms'     => array( 'category' => array( 'geo' ) ),
+		'terms'     => array(
+			'category' => array( 'geo' ),
+			'post_tag' => array( 'neural', 'ai-search', 'brand' ),
+		),
 		'thumbnail' => 'blog-geo.jpg',
 		'content'   => $trust_text(
 			'Нейросети отвечают на вопросы пользователей сами и всё чаще ссылаются на источники. Чтобы среди них оказался ваш сайт, ему нужны понятная структура и экспертные тексты.',
@@ -311,7 +314,10 @@ return array(
 		'date'      => $trust_day( 10 ),
 		'thumbnail' => 'blog-balance.jpg',
 		'meta'      => array( 'trust_likes' => 52 ),
-		'terms'     => array( 'category' => array( 'ppc' ) ),
+		'terms'     => array(
+			'category' => array( 'ppc' ),
+			'post_tag' => array( 'direct' ),
+		),
 		'content'   => $trust_text(
 			'Новому сайту нужны первые клиенты как можно скорее, а поисковое продвижение даёт результат через несколько месяцев. Поэтому вопрос обычно не «или», а «в каком порядке».',
 			array(
@@ -351,7 +357,10 @@ return array(
 		'date'      => $trust_day( 55 ),
 		'thumbnail' => 'blog-local.jpg',
 		'meta'      => array( 'trust_likes' => 49 ),
-		'terms'     => array( 'category' => array( 'seo' ) ),
+		'terms'     => array(
+			'category' => array( 'seo' ),
+			'post_tag' => array( 'semantic', 'schema' ),
+		),
 		'content'   => $trust_text(
 			'Для компании с офисом или точкой продаж карты приводят клиентов не меньше, чем обычный поиск. Разберём, с чего начать.',
 			array(
@@ -369,7 +378,10 @@ return array(
 		'date'      => $trust_day( 34 ),
 		'thumbnail' => 'blog-semantic.jpg',
 		'meta'      => array( 'trust_likes' => 66 ),
-		'terms'     => array( 'category' => array( 'seo' ) ),
+		'terms'     => array(
+			'category' => array( 'seo' ),
+			'post_tag' => array( 'semantic' ),
+		),
 		'content'   => $trust_text(
 			'Семантическое ядро — список запросов, по которым клиенты ищут ваши услуги. От него зависят структура раздела и тексты страниц.',
 			array(
@@ -387,7 +399,10 @@ return array(
 		'date'      => $trust_day( 37 ),
 		'thumbnail' => 'blog-sources.jpg',
 		'meta'      => array( 'trust_likes' => 94 ),
-		'terms'     => array( 'category' => array( 'geo' ) ),
+		'terms'     => array(
+			'category' => array( 'geo' ),
+			'post_tag' => array( 'neural', 'ai-search' ),
+		),
 		'content'   => $trust_text(
 			'Нейросетевые ответы опираются на страницы, которые легко прочитать и которым можно доверять. Разберём, что на это влияет.',
 			array(
@@ -405,7 +420,10 @@ return array(
 		'date'      => $trust_day( 62 ),
 		'thumbnail' => 'blog-assistant.jpg',
 		'meta'      => array( 'trust_likes' => 62 ),
-		'terms'     => array( 'category' => array( 'ai' ) ),
+		'terms'     => array(
+			'category' => array( 'ai' ),
+			'post_tag' => array( 'assistant', 'chatbot', 'automation' ),
+		),
 		'content'   => $trust_text(
 			'AI-ассистент отвечает на типовые вопросы круглосуточно и передаёт менеджеру готовую заявку. Но подходит он не каждому сайту.',
 			array(
@@ -423,7 +441,10 @@ return array(
 		'date'      => $trust_day( 69 ),
 		'thumbnail' => 'blog-analytics.jpg',
 		'meta'      => array( 'trust_likes' => 39 ),
-		'terms'     => array( 'category' => array( 'ppc' ) ),
+		'terms'     => array(
+			'category' => array( 'ppc' ),
+			'post_tag' => array( 'direct', 'google-ads' ),
+		),
 		'content'   => $trust_text(
 			'Сквозная аналитика соединяет данные рекламы, сайта и CRM: видно, сколько стоил каждый клиент и откуда он пришёл.',
 			array(
@@ -463,7 +484,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 71 ),
 		'terms'     => array(
 			'category' => array( 'sites' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'speed', 'mobile' ),
 		),
 		'thumbnail' => 'blog-speed.jpg',
 		'content'   => $trust_text(
@@ -484,7 +505,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 58 ),
 		'terms'     => array(
 			'category' => array( 'sites' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'mobile' ),
 		),
 		'thumbnail' => 'blog-mobile.jpg',
 		'content'   => $trust_text(
@@ -526,7 +547,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 33 ),
 		'terms'     => array(
 			'category' => array( 'seo' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'schema' ),
 		),
 		'thumbnail' => 'blog-schema.jpg',
 		'content'   => $trust_text(
@@ -547,7 +568,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 41 ),
 		'terms'     => array(
 			'category' => array( 'ppc' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'direct', 'minus' ),
 		),
 		'thumbnail' => 'blog-minus.jpg',
 		'content'   => $trust_text(
@@ -568,7 +589,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 28 ),
 		'terms'     => array(
 			'category' => array( 'ppc' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'google-ads', 'minus' ),
 		),
 		'thumbnail' => 'blog-google-search.jpg',
 		'content'   => $trust_text(
@@ -589,7 +610,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 77 ),
 		'terms'     => array(
 			'category' => array( 'sites' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'redesign', 'speed' ),
 		),
 		'thumbnail' => 'blog-redesign.jpg',
 		'content'   => $trust_text(
@@ -631,7 +652,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 37 ),
 		'terms'     => array(
 			'category' => array( 'seo' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'linking' ),
 		),
 		'thumbnail' => 'blog-linking.jpg',
 		'content'   => $trust_text(
@@ -652,7 +673,7 @@ return array(
 		'meta'      => array( 'trust_likes' => 44 ),
 		'terms'     => array(
 			'category' => array( 'seo' ),
-			'post_tag' => array(),
+			'post_tag' => array( 'schema', 'linking' ),
 		),
 		'thumbnail' => 'blog-eeat.jpg',
 		'content'   => $trust_text(

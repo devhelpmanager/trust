@@ -64,7 +64,7 @@ get_header();
 			<?php /* translators: %s: название тега. */ ?>
 			<h2 class="screen-reader-text" id="tag-list-title"><?php echo esc_html( sprintf( __( 'Материалы с тегом %s', 'trust' ), $trust_term->name ) ); ?></h2>
 			<?php if ( $trust_counts['posts'] && $trust_counts['answers'] ) : ?>
-				<div class="tag-filter" role="group" aria-label="<?php esc_attr_e( 'Тип материалов', 'trust' ); ?>">
+				<div class="tag-filter swipe-row" role="group" aria-label="<?php esc_attr_e( 'Тип материалов', 'trust' ); ?>">
 					<?php
 					foreach ( array(
 						'all'     => array( 'tag_all', $trust_total ),

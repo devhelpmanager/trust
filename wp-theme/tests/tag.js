@@ -288,6 +288,11 @@ async function compare( page, o ) {
 					full: Math.round( r( '.tag-hero__inner' ).width - r( '.tag-hero__lead' ).width ),
 					overflow: document.documentElement.scrollWidth > innerWidth,
 					// Похожие теги: одной строкой; на телефоне не помещаются — листаются вбок до краёв карточки.
+					// Фильтр «Все / Статьи / Ответы»: одной строкой, отступ от начала блока материалов.
+					filter: ( () => {
+						const f = document.querySelector( '.tag-filter' );
+						return { rows: new Set( [ ...f.children ].map( ( a ) => Math.round( a.getBoundingClientRect().top ) ) ).size, top: Math.round( f.getBoundingClientRect().top - r( '.tag-body' ).top ) };
+					} )(),
 					tags: ( () => {
 						const list = document.querySelector( '.tag-side__tags' );
 						const card = list.closest( '.tag-side__card' ).getBoundingClientRect();
@@ -303,6 +308,9 @@ async function compare( page, o ) {
 		check( 'Телефон 390: боковая колонка под материалами, обложка сверху, без знака «?» (как в макете); без прокрутки вбок',
 			'below' === layout[ 390 ].side && 'static' === layout[ 390 ].sticky && 'top' === layout[ 390 ].cover && ! layout[ 390 ].icon && 0 === layout[ 390 ].full && ! layout[ 390 ].overflow,
 			JSON.stringify( layout[ 390 ] ) );
+		check( 'Телефон 390: фильтр «Все / Статьи / Ответы» одной строкой, 24 px от начала блока (правка заказчика; на компьютере — 48 px, как в макете)',
+			1 === layout[ 390 ].filter.rows && 24 === layout[ 390 ].filter.top && 48 === layout[ 1280 ].filter.top,
+			JSON.stringify( [ layout[ 390 ].filter, layout[ 1280 ].filter ] ) );
 		check( 'Телефон 390: похожие теги одной строкой со свайпом до краёв карточки, как полоса рубрик (правка заказчика); на компьютере — в несколько строк',
 			1 === layout[ 390 ].tags.rows && layout[ 390 ].tags.scroll && Math.abs( layout[ 390 ].tags.edges ) <= 2 && layout[ 1280 ].tags.rows > 1 && ! layout[ 1280 ].tags.scroll,
 			JSON.stringify( [ layout[ 390 ].tags, layout[ 1280 ].tags ] ) );

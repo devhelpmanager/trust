@@ -340,4 +340,19 @@
 	.tag-side__tags {
 		--swipe-edge: 18px;
 	}
+
+	/* Правка заказчика: фильтр «Все / Статьи / Ответы» — ближе к началу блока и одной строкой
+	   (кнопки компактнее; не помещается — листается вбок, .swipe-row) */
+	.tag-body {
+		padding-top: 24px;
+	}
+
+	.tag-filter {
+		gap: 6px;
+	}
+
+	.tag-filter__item {
+		gap: 6px;
+		padding: 0 11px;
+	}
 }
