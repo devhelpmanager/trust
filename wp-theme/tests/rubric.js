@@ -136,7 +136,7 @@ async function compare( page, o ) {
 		const expect = evalJson( `
 			$robots = get_post( ${ robots } );
 			echo wp_json_encode( array(
-				'updated' => Trust\\Blog::date( $robots ),
+				'updated' => Trust\\Ru::date( get_post_timestamp( $robots ) ),
 				'all'     => (int) wp_count_posts( 'post' )->publish,
 				'blog'    => wp_parse_url( Trust\\Blog::index_url(), PHP_URL_PATH ),
 				'ask'     => Trust\\Block_Texts::page_url( 'ask_page', 'questions' ),
