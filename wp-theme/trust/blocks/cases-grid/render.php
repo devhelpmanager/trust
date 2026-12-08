@@ -105,7 +105,7 @@ $trust_cases       = array_map(
 		<div class="b-cases__filters">
 			<div class="b-cases__services">
 				<span class="b-cases__label" id="<?php echo esc_attr( $trust_uid ); ?>-svc"><?php echo esc_html( Blocks::text( 'service_label', __( 'Услуга', 'trust' ) ) ); ?></span>
-				<div class="filter-chips b-cases__chips" role="group" aria-labelledby="<?php echo esc_attr( $trust_uid ); ?>-svc" aria-controls="<?php echo esc_attr( $trust_uid ); ?>-list">
+				<div class="filter-chips b-cases__chips swipe-row" role="group" aria-labelledby="<?php echo esc_attr( $trust_uid ); ?>-svc" aria-controls="<?php echo esc_attr( $trust_uid ); ?>-list">
 					<button type="button" class="filter-chip" data-service="" aria-pressed="<?php echo '' === $trust_service ? 'true' : 'false'; ?>"<?php echo $is_preview ? ' tabindex="-1"' : ''; ?>><?php echo esc_html( Blocks::text( 'all_label', __( 'Все', 'trust' ) ) ); ?><span class="filter-chip__count" data-count><?php echo esc_html( (string) $trust_count( '', $trust_industry ) ); ?></span></button>
 					<?php foreach ( $trust_index['services'] as $trust_slug => $trust_name ) : ?>
 						<button type="button" class="filter-chip" data-service="<?php echo esc_attr( $trust_slug ); ?>" aria-pressed="<?php echo $trust_slug === $trust_service ? 'true' : 'false'; ?>"<?php echo $is_preview ? ' tabindex="-1"' : ''; ?>><?php echo esc_html( $trust_name ); ?><span class="filter-chip__count" data-count><?php echo esc_html( (string) $trust_count( $trust_slug, $trust_industry ) ); ?></span></button>

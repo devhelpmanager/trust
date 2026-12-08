@@ -2,7 +2,7 @@
 /**
  * Боковая колонка тега (макет portfolio-blog-404/teg.html): «Тег в рубриках:» — рубрики, где есть
  * статьи с тегом (до трёх, ссылки, «N статей с тегом»; правка заказчика — в макете «Рубрика» и одна
- * рубрика), похожие теги, тёмная карточка «Остался вопрос про …?» с кнопкой в правом нижнем углу
+ * рубрика), похожие теги (на телефоне — одной строкой со свайпом, правка заказчика), тёмная карточка «Остался вопрос про …?» с кнопкой в правом нижнем углу
  * (правка заказчика) на страницу вопросов. Пустые части не выводятся. Подписи — «Настройки сайта →
  * Тексты шаблонов» ({tag} — название тега).
  *
@@ -52,7 +52,7 @@ $trust_arrow   = static fn( int $size ): string => Icons::svg(
 	<?php if ( $trust_similar ) : ?>
 		<div class="tag-side__card">
 			<span class="tag-side__label" id="tag-similar-label"><?php echo esc_html( Template_Texts::get( 'tag_similar' ) ); ?></span>
-			<ul class="tag-side__tags" role="list" aria-labelledby="tag-similar-label">
+			<ul class="tag-side__tags swipe-row" role="list" aria-labelledby="tag-similar-label">
 				<?php foreach ( $trust_similar as $trust_tag ) : ?>
 					<li><a class="tag-side__tag" href="<?php echo esc_url( get_term_link( $trust_tag ) ); ?>">#<?php echo esc_html( $trust_tag->name ); ?></a></li>
 				<?php endforeach; ?>

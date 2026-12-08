@@ -287,6 +287,13 @@ async function compare( page, o ) {
 					icon: null !== icon.offsetParent,
 					full: Math.round( r( '.tag-hero__inner' ).width - r( '.tag-hero__lead' ).width ),
 					overflow: document.documentElement.scrollWidth > innerWidth,
+					// Похожие теги: одной строкой; на телефоне не помещаются — листаются вбок до краёв карточки.
+					tags: ( () => {
+						const list = document.querySelector( '.tag-side__tags' );
+						const card = list.closest( '.tag-side__card' ).getBoundingClientRect();
+						const items = [ ...list.children ].map( ( li ) => Math.round( li.getBoundingClientRect().top ) );
+						return { rows: new Set( items ).size, scroll: list.scrollWidth > list.clientWidth, edges: Math.round( list.getBoundingClientRect().width - card.width ) };
+					} )(),
 				};
 			} );
 		}
@@ -296,6 +303,9 @@ async function compare( page, o ) {
 		check( 'Телефон 390: боковая колонка под материалами, обложка сверху, без знака «?» (как в макете); без прокрутки вбок',
 			'below' === layout[ 390 ].side && 'static' === layout[ 390 ].sticky && 'top' === layout[ 390 ].cover && ! layout[ 390 ].icon && 0 === layout[ 390 ].full && ! layout[ 390 ].overflow,
 			JSON.stringify( layout[ 390 ] ) );
+		check( 'Телефон 390: похожие теги одной строкой со свайпом до краёв карточки, как полоса рубрик (правка заказчика); на компьютере — в несколько строк',
+			1 === layout[ 390 ].tags.rows && layout[ 390 ].tags.scroll && Math.abs( layout[ 390 ].tags.edges ) <= 2 && layout[ 1280 ].tags.rows > 1 && ! layout[ 1280 ].tags.scroll,
+			JSON.stringify( [ layout[ 390 ].tags, layout[ 1280 ].tags ] ) );
 
 		// ===== Сверка с макетом =====
 		// В демо у тега 4 ответа (в макете 3), другие даты, анонсы, время чтения и похожие теги, у

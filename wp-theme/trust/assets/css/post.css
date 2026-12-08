@@ -146,7 +146,7 @@
 	display: inline-flex;
 	align-items: center;
 	box-sizing: border-box;
-	min-height: 40px;
+	min-height: max(40px, var(--tap, 0px));
 	padding: 0 14px;
 	border: 1px solid #4B4690;
 	border-radius: var(--r-pill);
@@ -558,7 +558,7 @@
 	display: inline-flex;
 	align-items: center;
 	box-sizing: border-box;
-	min-height: 40px;
+	min-height: max(40px, var(--tap, 0px));
 	padding: 0 14px;
 	border-radius: var(--r-pill);
 	background: var(--c-lavender-2);

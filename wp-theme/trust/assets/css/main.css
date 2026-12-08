@@ -150,6 +150,18 @@
 	}
 }
 
+/* Наименьшая зона нажатия: на сенсорных экранах — 44 px (ТЗ, раздел 2), на компьютере — как в
+   макетах. Низкие кнопки и теги берут min-height: max(<высота из макета>, var(--tap, 0px)). */
+:root {
+	--tap: 0px;
+}
+
+@media (pointer: coarse) {
+	:root {
+		--tap: 44px;
+	}
+}
+
 /* ===== 2. Шрифты (локальные, OFL — лицензии в assets/fonts/) ===== */
 
 /* Onest 400–700 */
@@ -486,6 +498,33 @@ textarea {
 	color: var(--c-on-violet);
 }
 
+/*
+ * Ряд «таблеток» со свайпом: на телефоне — одной строкой с прокруткой вбок до краёв родителя,
+ * полоса прокрутки скрыта (правка заказчика). Полоса рубрик, похожие теги, услуги в портфолио.
+ * Края — --swipe-edge: внутренний отступ карточки, в которой стоит ряд (по умолчанию — боковой
+ * отступ страницы --gutter). Класс повторён дважды: правило должно перекрыть flex-wrap компонента,
+ * а файлы компонентов подключаются после main.css.
+ */
+@container place (max-width: 760px) {
+	.swipe-row.swipe-row {
+		flex-wrap: nowrap;
+		margin-inline: calc(-1 * var(--swipe-edge, var(--gutter)));
+		padding-inline: var(--swipe-edge, var(--gutter));
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+	}
+
+	.swipe-row.swipe-row::-webkit-scrollbar {
+		display: none;
+	}
+
+	.swipe-row.swipe-row > * {
+		flex: none;
+		white-space: nowrap;
+	}
+}
+
 /* ===== 5. Кнопки ===== */
 
 .btn {
@@ -602,29 +641,21 @@ textarea {
 
 /* Плоская кнопка: «Все кейсы», «Все вопросы и ответы» (правка заказчика) */
 .btn--flat {
-	min-height: 40px;
+	min-height: max(40px, var(--tap, 0px));
 	padding: 0 16px;
 	font-size: 14px;
 }
 
 /*
- * Зоны нажатия на сенсорных экранах — не меньше 44 px (ТЗ, раздел 2). На компьютере вид как в
- * макетах; на телефоне и планшете низкие кнопки выше, а у ссылок в строке (число комментариев,
- * имя автора ответа) — невидимое поле сверху и снизу, вёрстка не сдвигается.
+ * Ссылка в строке .tap-line (число комментариев, имя автора ответа, название кейса в карусели):
+ * невидимое поле сверху и снизу — зона нажатия 44 px, вёрстка не сдвигается (ТЗ, раздел 2).
+ * Низкие кнопки и теги — через --tap (раздел «Токены»).
  */
-@media (pointer: coarse) {
-	.btn--flat {
-		min-height: 44px;
-	}
-}
-
-.post-hero__link,
-a.answer__name {
+.tap-line {
 	position: relative;
 }
 
-.post-hero__link::after,
-a.answer__name::after {
+.tap-line::after {
 	content: "";
 	position: absolute;
 	inset: min(0px, calc(50% - 22px)) 0;

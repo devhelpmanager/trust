@@ -149,7 +149,7 @@ $trust_engines  = array(
 										<?php foreach ( $trust_engines as $trust_engine => list( $trust_letter, $trust_engine_name ) ) : ?>
 											<th scope="col" class="b-projects__th-pos">
 												<span class="b-projects__th-label">
-													<?php echo esc_html( $trust_p_label ); ?>
+													<span class="b-projects__th-text"><?php echo esc_html( $trust_p_label ); ?></span>
 													<span class="b-projects__engine b-projects__engine--<?php echo esc_attr( $trust_engine ); ?>" role="img" aria-label="<?php echo esc_attr( $trust_engine_name ); ?>"><?php echo esc_html( $trust_letter ); ?></span>
 												</span>
 											</th>

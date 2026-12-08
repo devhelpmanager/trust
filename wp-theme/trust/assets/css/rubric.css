@@ -106,7 +106,7 @@
 	justify-content: center;
 	box-sizing: border-box;
 	min-width: 132px;
-	min-height: 34px;
+	min-height: max(34px, var(--tap, 0px));
 	padding: 0 28px;
 	border-radius: 9px;
 	color: var(--c-text-2);

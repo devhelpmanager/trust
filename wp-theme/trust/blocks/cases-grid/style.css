@@ -45,6 +45,10 @@ html:not(.js) .b-cases__reset {
 	min-width: 0;
 }
 
+.b-cases__chips {
+	--swipe-edge: 22px; /* отступ панели фильтров: на телефоне ряд листается до её краёв (.swipe-row) */
+}
+
 .b-cases__industry {
 	display: flex;
 	flex: 0 1 280px;
@@ -537,38 +541,15 @@ html:not(.js) .b-cases__reset {
 		padding: 16px;
 	}
 
-	/* Кнопки услуг листаются одной строкой */
+	/* Кнопки услуг листаются одной строкой (.swipe-row, main.css) до краёв панели */
 	.b-cases .b-cases__chips {
-		flex-wrap: nowrap;
-		margin: 0 -16px;
-		padding: 2px 16px 4px;
-		overflow-x: auto;
-		scrollbar-width: none;
+		--swipe-edge: 16px;
+		padding-block: 2px 4px;
 	}
 
-	.b-cases .b-cases__chips::-webkit-scrollbar {
-		display: none;
-	}
-
-	.b-cases .b-cases__chips .filter-chip {
-		flex: none;
-		white-space: nowrap;
-	}
-
+	/* Список «Отрасль» — во всю ширину панели (правка заказчика) */
 	.b-cases__industry {
 		flex: 1 1 100%;
-	}
-
-	/* Список «Отрасль» — по ширине самого длинного варианта, а не всей панели (правка заказчика) */
-	.b-cases__industry > .dropdown,
-	.b-cases__industry > .b-cases__select {
-		align-self: flex-start;
-		width: fit-content;
-		max-width: 100%;
-	}
-
-	.b-cases__select {
-		width: auto;
 	}
 }
 

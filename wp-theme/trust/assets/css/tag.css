@@ -228,6 +228,7 @@
 }
 
 .tag-side__tags {
+	--swipe-edge: 22px; /* отступ карточки: на телефоне ряд листается до её краёв (.swipe-row) */
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -334,5 +335,9 @@
 	.tag-side__card,
 	.tag-side__ask {
 		padding: 20px 18px;
+	}
+
+	.tag-side__tags {
+		--swipe-edge: 18px;
 	}
 }

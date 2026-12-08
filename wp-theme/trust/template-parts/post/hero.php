@@ -73,7 +73,7 @@ $trust_art  = TRUST_DIR . '/assets/art/post-hero.svg';
 					<li class="post-hero__count post-hero__count--<?php echo esc_attr( $trust_kind ); ?>">
 						<?php echo $trust_icon( $trust_name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG из Icons::svg(). ?>
 						<?php if ( 'comments' === $trust_kind && null !== ( $args['comments'] ?? null ) ) : ?>
-							<a class="post-hero__link" href="#comments"><?php echo esc_html( Article::count( $trust_value, $trust_kind ) ); ?></a>
+							<a class="post-hero__link tap-line" href="#comments"><?php echo esc_html( Article::count( $trust_value, $trust_kind ) ); ?></a>
 						<?php else : ?>
 							<span data-post-count="<?php echo esc_attr( $trust_kind ); ?>" data-forms="<?php echo esc_attr( implode( '|', Article::FORMS[ $trust_kind ] ) ); ?>"><?php echo esc_html( Article::count( $trust_value, $trust_kind ) ); ?></span>
 						<?php endif; ?>

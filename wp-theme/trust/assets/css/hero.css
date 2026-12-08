@@ -71,6 +71,8 @@
 	font-weight: 600;
 	line-height: 1.1;
 	letter-spacing: -0.015em;
+	/* Слово длиннее строки («использования» на 280 px) переносится, а не обрезается карточкой */
+	overflow-wrap: anywhere;
 }
 
 .hero-lead {

@@ -50,6 +50,9 @@ final class Assets {
 	 * текстом», текст на обычной странице и в кейсе; шаг 8.1).
 	 */
 	public static function register_shared(): void {
+		// Место (раздел страницы или колонка текста, шаг 8.1): контейнер для @container place — на
+		// всех страницах (правила «по ширине места» есть и у шаблонов: полоса рубрик, пагинация).
+		wp_register_style( 'trust-place', self::url( 'assets/css/place.css' ), array(), self::version( 'assets/css/place.css' ) );
 		wp_register_style( 'trust-content', self::url( 'assets/css/content.css' ), array(), self::version( 'assets/css/content.css' ) );
 		wp_register_style( 'trust-blog', self::url( 'assets/css/blog.css' ), array( 'trust-main' ), self::version( 'assets/css/blog.css' ) );
 		wp_register_style( 'trust-materials', self::url( 'assets/css/materials.css' ), array( 'trust-main' ), self::version( 'assets/css/materials.css' ) );
@@ -72,6 +75,7 @@ final class Assets {
 	 */
 	public static function enqueue(): void {
 		wp_enqueue_style( 'trust-main', self::url( 'assets/css/main.css' ), array(), self::version( 'assets/css/main.css' ) );
+		wp_enqueue_style( 'trust-place' );
 
 		// Шапка, модуль форм и окно звонка (оно есть на каждой странице и использует модуль форм).
 		$scripts = array(

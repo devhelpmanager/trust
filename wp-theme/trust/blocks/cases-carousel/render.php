@@ -150,7 +150,7 @@ $trust_pad      = static fn( int $n ): string => str_pad( (string) $n, 2, '0', S
 							<?php endif; ?>
 							<h3 class="b-carousel__title">
 								<?php if ( '' !== $trust_slide['url'] ) : ?>
-									<a class="b-carousel__link" href="<?php echo esc_url( $trust_slide['url'] ); ?>"><?php echo esc_html( $trust_slide['title'] ); ?></a>
+									<a class="b-carousel__link tap-line" href="<?php echo esc_url( $trust_slide['url'] ); ?>"><?php echo esc_html( $trust_slide['title'] ); ?></a>
 								<?php else : ?>
 									<?php echo esc_html( $trust_slide['title'] ); ?>
 								<?php endif; ?>

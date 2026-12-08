@@ -34,7 +34,7 @@
 .b-defs--card dd a {
 	display: inline-flex;
 	align-items: center;
-	min-height: 32px;
+	min-height: max(32px, var(--tap, 0px));
 }
 
 /* Линии: название жирным */

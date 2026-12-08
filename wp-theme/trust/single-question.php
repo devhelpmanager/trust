@@ -129,7 +129,7 @@ get_header();
 					<?php endif; ?>
 					<span class="answer__who">
 						<?php if ( '' !== $trust_expert['url'] ) : ?>
-							<a class="answer__name" href="<?php echo esc_url( $trust_expert['url'] ); ?>"><?php echo esc_html( $trust_expert['name'] ); ?></a>
+							<a class="answer__name tap-line" href="<?php echo esc_url( $trust_expert['url'] ); ?>"><?php echo esc_html( $trust_expert['name'] ); ?></a>
 						<?php else : ?>
 							<span class="answer__name"><?php echo esc_html( $trust_expert['name'] ); ?></span>
 						<?php endif; ?>

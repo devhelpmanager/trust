@@ -706,6 +706,9 @@ const MOCKUP_CSS = {
 		}
 		@media (max-width: 760px) {
 			main > div { padding-bottom: 48px !important; }
+			/* Похожие теги на телефоне — одной строкой со свайпом до краёв карточки (правка заказчика, 7.1) */
+			.dc-tag-side .dc-side-card > div:has(> .dc-tagl) { flex-wrap: nowrap !important; margin: 0 -18px; padding: 0 18px; overflow-x: auto; scrollbar-width: none; }
+			.dc-tag-side .dc-tagl { flex: none; white-space: nowrap; }
 		}
 	`,
 	'seo-vopros/otvet.html': moreSectionCss( 'more-title' ) + `

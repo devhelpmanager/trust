@@ -243,8 +243,11 @@ function audit( { touch } ) {
 		if ( ! visibleSet.has( img ) || 'fill' !== C( img ).objectFit ) {
 			return;
 		}
-		const nw = img.naturalWidth || +img.getAttribute( 'width' );
-		const nh = img.naturalHeight || +img.getAttribute( 'height' );
+		// Пропорции файла: загруженного — по нему (у <picture> — выбранного источника), ещё не
+		// загруженного — по aspect-ratio из width/height выбранного <source> или самой картинки.
+		const ratio = C( img ).aspectRatio.match( /([\d.]+)\s*\/\s*([\d.]+)/ );
+		const nw = img.naturalWidth || ( ratio ? +ratio[ 1 ] : +img.getAttribute( 'width' ) );
+		const nh = img.naturalHeight || ( ratio ? +ratio[ 2 ] : +img.getAttribute( 'height' ) );
 		const r = R( img );
 		if ( ! nw || ! nh || r.width < 4 || r.height < 4 ) {
 			return;

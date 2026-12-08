@@ -256,7 +256,7 @@ a.answer__name:hover {
 	display: inline-flex;
 	align-items: center;
 	box-sizing: border-box;
-	min-height: 40px;
+	min-height: max(40px, var(--tap, 0px));
 	padding: 0 14px;
 	border-radius: var(--r-pill);
 	background: var(--c-lavender-2);

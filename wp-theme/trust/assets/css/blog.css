@@ -469,22 +469,10 @@
 	}
 }
 
-/* Телефон: полоса рубрик — одной строкой с прокруткой до краёв экрана */
-@media (max-width: 760px) {
+/* Телефон: полоса рубрик — одной строкой с прокруткой до краёв экрана (.swipe-row, main.css) */
+@container place (max-width: 760px) {
 	.rubric-strip {
-		flex-wrap: nowrap;
-		margin: 0 calc(-1 * var(--gutter));
-		padding: 2px var(--gutter) 8px;
-		overflow-x: auto;
-		scrollbar-width: none;
-	}
-
-	.rubric-strip::-webkit-scrollbar {
-		display: none;
-	}
-
-	.rubric-strip__item {
-		flex: none;
+		padding-block: 2px 8px;
 	}
 }
 

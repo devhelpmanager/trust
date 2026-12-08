@@ -233,8 +233,8 @@ final class Blocks {
 		if ( ! Dependencies::has_scf() ) {
 			return;
 		}
-		// Место блока — раздел страницы или колонка текста (шаг 8.1): у всех блоков темы (metadata()).
-		wp_register_style( 'trust-place', Assets::url( 'assets/css/place.css' ), array(), Assets::version( 'assets/css/place.css' ) );
+		// Место блока (trust-place, assets/css/place.css) регистрирует Assets::register_shared() — оно
+		// нужно и шаблонам; у всех блоков темы оно в стилях (metadata()), в редакторе тоже.
 		// Общие стили тёмной карточки первых экранов: блоки указывают "trust-hero" в block.json.
 		wp_register_style( 'trust-hero', Assets::url( 'assets/css/hero.css' ), array(), Assets::version( 'assets/css/hero.css' ) );
 		// Разделы кейса (номер «01 · Задача», H2, отступы): блоки кейса указывают "trust-case".

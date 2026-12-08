@@ -35,6 +35,7 @@
 
 .b-projects__card {
 	position: relative;
+	container: projects-card / inline-size;
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
@@ -147,7 +148,7 @@
 
 .b-projects__table .b-projects__th-query {
 	padding: 0 8px 8px 0;
-	font-size: 11px;
+	font-size: 12px; /* текст не мельче 12 px (ТЗ; в макете 11) */
 	letter-spacing: 0.08em;
 	text-align: left;
 }
@@ -162,9 +163,26 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 5px;
-	font-size: 10px;
-	letter-spacing: 0.06em;
+	font-size: 12px; /* текст не мельче 12 px (ТЗ; в макете 10 и разрядка — в ту же ширину колонки) */
+	letter-spacing: 0;
 	white-space: nowrap;
+}
+
+/* Узкая карточка (блок в колонке текста на экране 280 px): в шапке таблицы — только значки «Я» и
+   «G», подпись «Позиция в» — для скринридеров, колонки позиций — по ширине значка */
+@container projects-card (max-width: 230px) {
+	.b-projects__th-pos {
+		width: auto;
+	}
+
+	.b-projects__th-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 }
 
 .b-projects__engine {
