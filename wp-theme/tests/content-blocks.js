@@ -346,7 +346,7 @@ async function compare( page, o ) {
 		await page.keyboard.press( 'Escape' );
 		await page.waitForTimeout( 300 );
 		lb = await lbState();
-		check( 'На весь экран: Esc закрывает, фокус возвращается на картинку', ! lb.open && 'b-image__open' === lb.focus && ! lb.lock, JSON.stringify( lb ) );
+		check( 'На весь экран: Esc закрывает, фокус возвращается на картинку', ! lb.open && lb.focus.split( ' ' ).includes( 'b-image__open' ) && ! lb.lock, JSON.stringify( lb ) );
 		await zoom.click();
 		await page.waitForTimeout( 400 );
 		await page.mouse.click( 20, 880 );
