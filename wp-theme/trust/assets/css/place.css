@@ -36,6 +36,12 @@
 	--gutter: 0px;
 }
 
+/* Цвет — как у текста (.prose, content.css): в кейсе блок стоит рядом с колонкой .prose, а не
+   внутри неё, и без этого правила брал бы цвет страницы */
+:where(.is-in-text) {
+	color: var(--c-text-2);
+}
+
 /* Разделы страницы (у них фон trust-bg-*) — шрифт страницы, а не крупный шрифт текста */
 :where(.is-in-text:is(.trust-bg-white, .trust-bg-lavender, .trust-bg-violet, .trust-bg-indigo)) {
 	font-size: 16px;

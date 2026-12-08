@@ -86,7 +86,7 @@ final class Importer {
 	 * @return array{created: string[], updated: string[], skipped: string[], forced: string[]}
 	 */
 	public static function import_pages( $force = array() ): array {
-		$pages  = require TRUST_DIR . '/demo/pages.php';
+		$pages  = array_merge( require TRUST_DIR . '/demo/pages.php', self::checks( 'page' ) );
 		$result = array(
 			'created' => array(),
 			'updated' => array(),
@@ -124,7 +124,7 @@ final class Importer {
 				wp_slash(
 					array(
 						'post_type'   => 'page',
-						'post_status' => 'publish',
+						'post_status' => $page['status'] ?? 'publish',
 						'post_title'  => $page['title'],
 						'post_name'   => basename( $path ),
 						'post_parent' => $parent ? $parent->ID : 0,
@@ -180,6 +180,21 @@ final class Importer {
 	}
 
 	/**
+	 * Скрытые записи «Проверка оформления» и «Все блоки» (demo/checks.php, шаг 8.1) этого типа —
+	 * импортируются и удаляются вместе с остальными демо-записями типа.
+	 *
+	 * @param string $type Тип записи.
+	 * @return array[]
+	 */
+	private static function checks( string $type ): array {
+		static $checks = null;
+		if ( null === $checks ) {
+			$checks = require TRUST_DIR . '/demo/checks.php';
+		}
+		return $checks[ $type ] ?? array();
+	}
+
+	/**
 	 * Создаёт демо-записи типа из demo/<файл>.php: заголовок, анонс, текст, поля темы, термины;
 	 * необязательно — slug (адрес), date (дата публикации), menu_order (порядок), status.
 	 *
@@ -193,7 +208,7 @@ final class Importer {
 	 * @return array{created: string[], updated: string[], skipped: string[], forced: string[]}
 	 */
 	public static function import_posts( string $type, string $file, $force = array() ): array {
-		$items  = require TRUST_DIR . '/demo/' . $file . '.php';
+		$items  = array_merge( require TRUST_DIR . '/demo/' . $file . '.php', self::checks( $type ) );
 		$result = array(
 			'created' => array(),
 			'updated' => array(),

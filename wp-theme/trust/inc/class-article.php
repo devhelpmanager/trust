@@ -59,6 +59,7 @@ final class Article {
 					'id'       => get_queried_object_id(),
 					'rest'     => esc_url_raw( rest_url( 'trust/v1/posts/' ) ),
 					'comments' => esc_url_raw( rest_url( 'trust/v1/comments/' ) ),
+					'stats'    => 'publish' === get_post_status( get_queried_object_id() ),
 				)
 			) . ';',
 			'before'

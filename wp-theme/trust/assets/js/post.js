@@ -10,7 +10,8 @@
  * Содержание: текущий раздел (aria-current), «Прочитано N %» и полоса прогресса; до 1024 px —
  * полоса вверху экрана, раскрывается по нажатию, закрывается по выбору пункта и Esc.
  *
- * Данные страницы — window.trustPost = { id, rest } (Trust\Article::enqueue()).
+ * Данные страницы — window.trustPost = { id, rest, comments, stats } (Trust\Article::enqueue());
+ * stats — статья опубликована (у черновика и «Личной» просмотры не считаются).
  */
 ( function () {
 	'use strict';
@@ -230,6 +231,11 @@
 	} );
 
 	// ---------- Просмотры (и свежие числа) ----------
+	// Неопубликованную статью (черновик, «Личное») смотрит только редакция — просмотры не считаются.
+
+	if ( ! data.stats ) {
+		return;
+	}
 
 	const today = new Date().toISOString().slice( 0, 10 );
 	const viewed = store.get( VIEWS_KEY, {} );

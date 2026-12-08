@@ -37,6 +37,20 @@ final class Setup {
 	public static function register(): void {
 		add_action( 'after_setup_theme', array( self::class, 'setup' ) );
 		add_filter( 'language_attributes', array( self::class, 'language_attributes' ) );
+		add_action( 'pre_get_posts', array( self::class, 'published_lists' ) );
+	}
+
+	/**
+	 * Списки на сайте (блог, рубрика, тег, автор, поиск) — только опубликованное, и у вошедшей
+	 * редакции тоже: иначе WordPress добавляет в них записи «Личное» (скрытые демо-записи «Проверка
+	 * оформления»). Сама запись «Личное» открывается у редакции по своему адресу, как обычно.
+	 *
+	 * @param \WP_Query $query Запрос.
+	 */
+	public static function published_lists( \WP_Query $query ): void {
+		if ( ! is_admin() && $query->is_main_query() && ! $query->is_singular() && ! $query->is_preview() && '' === (string) $query->get( 'post_status' ) ) {
+			$query->set( 'post_status', 'publish' );
+		}
 	}
 
 	/**
