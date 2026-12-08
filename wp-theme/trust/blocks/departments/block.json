@@ -4,7 +4,6 @@
 	"name": "trust/departments",
 	"title": "Кому написать",
 	"description": "Отделы карточками: значок, название, описание, email, телефон, Telegram. Последняя карточка — «Письмо руководителю» (тёмная).",
-	"category": "trust-company",
 	"icon": "email-alt",
 	"keywords": [ "контакты", "отделы", "кому написать", "email", "руководитель" ],
 	"textdomain": "trust",

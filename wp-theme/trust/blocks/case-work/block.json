@@ -4,7 +4,6 @@
 	"name": "trust/case-work",
 	"title": "Что сделали",
 	"description": "Раздел кейса «Работы»: этапы на шкале — срок, заголовок, текст.",
-	"category": "trust-case",
 	"icon": "editor-ol",
 	"keywords": [ "кейс", "работы", "этапы", "шкала" ],
 	"textdomain": "trust",

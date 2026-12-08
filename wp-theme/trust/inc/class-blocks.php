@@ -23,16 +23,26 @@ defined( 'ABSPATH' ) || exit;
 final class Blocks {
 
 	/**
-	 * Категории блоков в редакторе (ТЗ, п. 8.1). Пустые категории редактор не показывает.
+	 * Группы блоков в «плюсике» (решение заказчика, шаг 8.1, этап 5; один список — и категории
+	 * редактора, и порядок блоков): «Общие блоки» сверху, дальше по типам страниц и записей.
+	 * Внутри группы — в порядке, как блоки идут на странице этого типа. Каждый блок темы — ровно
+	 * в одной группе (категорию блоку ставит metadata(), в block.json её нет).
+	 * Слаг => array( название, блоки ).
 	 */
-	private const CATEGORIES = array(
-		'trust-heroes'   => 'Первые экраны',
-		'trust-services' => 'Услуги',
-		'trust-company'  => 'Компания',
-		'trust-lists'    => 'Списки',
-		'trust-forms'    => 'Формы',
-		'trust-case'     => 'Кейс',
-		'trust-content'  => 'Текст и медиа',
+	public const GROUPS = array(
+		'trust-common'    => array( 'Общие блоки', array( 'cta', 'hero-section', 'text', 'image', 'video', 'notice', 'faq', 'reviews', 'posts' ) ),
+		'trust-service'   => array( 'Услуга', array( 'hero-service', 'service-includes', 'stages', 'advantages', 'contact-swipe', 'tariffs', 'key-idea', 'problems', 'brief', 'brief-quick', 'projects-top', 'calculator', 'cases-carousel' ) ),
+		'trust-portfolio' => array( 'Портфолио', array( 'cases-grid' ) ),
+		'trust-case'      => array( 'Кейс', array( 'case-task', 'case-obstacles', 'case-work', 'case-results', 'case-positions', 'case-quote', 'case-team' ) ),
+		'trust-post'      => array( 'Запись в блоге', array( 'quote' ) ),
+		'trust-questions' => array( 'Вопросы SEO', array( 'hero-questions', 'answers-list' ) ),
+		'trust-answer'    => array( 'Ответ на вопрос', array( 'how-i-would', 'ask' ) ),
+		'trust-about'     => array( 'О компании', array( 'directions', 'principles', 'history', 'leader-word', 'certificates', 'clients', 'office' ) ),
+		'trust-team'      => array( 'Команда', array( 'team-leaders', 'team-grid', 'roles', 'join' ) ),
+		'trust-reviews'   => array( 'Отзывы', array( 'hero-reviews', 'reviews-list', 'video-reviews', 'letters', 'review-form' ) ),
+		'trust-career'    => array( 'Карьера', array( 'benefits', 'vacancies', 'hiring-steps', 'internship', 'employee-quotes', 'resume-form' ) ),
+		'trust-contacts'  => array( 'Контакты', array( 'hero-contacts', 'office-map', 'departments', 'contact-form', 'requisites' ) ),
+		'trust-document'  => array( 'Документ', array( 'hero-document', 'summary', 'definitions', 'doc-cards', 'consent-example', 'cookie-settings', 'documents-list' ) ),
 	);
 
 	/**
@@ -188,16 +198,32 @@ final class Blocks {
 	}
 
 	/**
-	 * Имена блоков темы — папки blocks/<имя>/ с block.json.
+	 * Имена блоков темы — папки blocks/<имя>/ с block.json — в порядке групп «плюсика» (GROUPS):
+	 * в этом порядке блоки регистрируются и стоят в своей группе.
 	 *
 	 * @return string[]
 	 */
 	public static function names(): array {
-		$names = array();
+		$found = array();
 		foreach ( glob( TRUST_DIR . '/blocks/*/block.json' ) ? glob( TRUST_DIR . '/blocks/*/block.json' ) : array() as $file ) {
-			$names[] = basename( dirname( $file ) );
+			$found[] = basename( dirname( $file ) );
 		}
-		return $names;
+		$ordered = array_merge( ...array_column( self::GROUPS, 1 ) );
+		return array_values( array_merge( array_intersect( $ordered, $found ), array_diff( $found, $ordered ) ) );
+	}
+
+	/**
+	 * Группа блока в «плюсике» (слаг категории; '' — блока нет в GROUPS).
+	 *
+	 * @param string $name Имя блока (папка).
+	 */
+	public static function group( string $name ): string {
+		foreach ( self::GROUPS as $slug => $group ) {
+			if ( in_array( $name, $group[1], true ) ) {
+				return $slug;
+			}
+		}
+		return '';
 	}
 
 	/**
@@ -278,17 +304,17 @@ final class Blocks {
 	}
 
 	/**
-	 * Категории темы — первыми в списке блоков.
+	 * Группы темы (GROUPS) — первыми в «плюсике».
 	 *
 	 * @param array $categories Категории редактора.
 	 * @return array
 	 */
 	public static function categories( array $categories ): array {
 		$ours = array();
-		foreach ( self::CATEGORIES as $slug => $title ) {
+		foreach ( self::GROUPS as $slug => $group ) {
 			$ours[] = array(
 				'slug'  => $slug,
-				'title' => $title,
+				'title' => $group[0],
 				'icon'  => null,
 			);
 		}
@@ -313,6 +339,12 @@ final class Blocks {
 			$times[] = (int) filemtime( $file );
 		}
 		$metadata['version'] = $times ? (string) max( $times ) : TRUST_VERSION;
+
+		// Группа в «плюсике» — из одного списка GROUPS.
+		$group = self::group( basename( $dir ) );
+		if ( '' !== $group ) {
+			$metadata['category'] = $group;
+		}
 
 		// Общий вид места блока (assets/css/place.css) — у каждого блока темы. В конце списка: имена
 		// файлов стилей блока (trust-…-style) не меняются. Порядок файлов на странице не важен —

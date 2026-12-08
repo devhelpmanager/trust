@@ -4,7 +4,6 @@
 	"name": "trust/hero-service",
 	"title": "Первый экран услуги",
 	"description": "Белый первый экран страницы услуги: хлебные крошки и H1 — автоматически, вводный текст, одна-две кнопки. Один на странице.",
-	"category": "trust-heroes",
 	"icon": "cover-image",
 	"keywords": [ "первый экран", "hero", "услуга", "заголовок", "h1" ],
 	"textdomain": "trust",

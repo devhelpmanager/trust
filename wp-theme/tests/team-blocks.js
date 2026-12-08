@@ -296,8 +296,8 @@ async function compare( page, name, width, theme, mock ) {
 			const type = wp.blocks.getBlockType( name );
 			return [ type && type.title, type && type.category, !! ( type && type.example ) ].join( ':' );
 		} ) );
-		check( 'Редактор: четыре блока в категории «Компания», у всех превью',
-			JSON.stringify( reg ) === JSON.stringify( [ 'Руководство', 'Команда по направлениям', 'Кто работает над вашим проектом', 'Хотите в команду?' ].map( ( n ) => `${ n }:trust-company:true` ) ), JSON.stringify( reg ) );
+		check( 'Редактор: четыре блока в группе «Команда», у всех превью',
+			JSON.stringify( reg ) === JSON.stringify( [ 'Руководство', 'Команда по направлениям', 'Кто работает над вашим проектом', 'Хотите в команду?' ].map( ( n ) => `${ n }:trust-team:true` ) ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-join' ).first().waitFor( { timeout: 30000 } );
 		check( 'Редактор: превью блоков на странице', 2 === await canvas.locator( '.b-leaders__card' ).count() && 15 === await canvas.locator( '.b-team__card' ).count() );

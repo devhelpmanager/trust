@@ -364,8 +364,8 @@ async function compare( page, name, width, theme, mock ) {
 			const type = wp.blocks.getBlockType( name );
 			return [ type && type.title, type && type.category, !! ( type && type.example ) ].join( ':' );
 		} ) );
-		check( 'Редактор: четыре блока («Компания» и «Формы»), у всех превью',
-			JSON.stringify( reg ) === JSON.stringify( [ 'Приезжайте в гости:trust-company:true', 'Кому написать:trust-company:true', 'Расскажите о задаче:trust-forms:true', 'Реквизиты:trust-company:true' ] ), JSON.stringify( reg ) );
+		check( 'Редактор: четыре блока в группе «Контакты», у всех превью',
+			JSON.stringify( reg ) === JSON.stringify( [ 'Приезжайте в гости:trust-contacts:true', 'Кому написать:trust-contacts:true', 'Расскажите о задаче:trust-contacts:true', 'Реквизиты:trust-contacts:true' ] ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-cform' ).first().waitFor( { timeout: 30000 } );
 		check( 'Редактор: превью блоков на странице', 2 === await canvas.locator( '.b-depts__card' ).count() );

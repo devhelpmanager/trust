@@ -427,7 +427,7 @@ async function compare( page, name, width, theme, mock ) {
 			return [ type && type.title, type && type.category, !! ( type && type.example ) ].join( ':' );
 		} ) );
 		check( 'Редактор: четыре блока («Компания» и «Формы»), у всех превью',
-			JSON.stringify( reg ) === JSON.stringify( [ 'Что говорят клиенты:trust-company:true', 'Видеоотзывы:trust-company:true', 'Благодарственные письма:trust-company:true', 'Оставьте отзыв:trust-forms:true' ] ), JSON.stringify( reg ) );
+			JSON.stringify( reg ) === JSON.stringify( [ 'Что говорят клиенты:trust-reviews:true', 'Видеоотзывы:trust-reviews:true', 'Благодарственные письма:trust-reviews:true', 'Оставьте отзыв:trust-reviews:true' ] ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-letters' ).first().waitFor( { timeout: 30000 } );
 		check( 'Редактор: превью блоков на странице', 1 === await canvas.locator( '.b-vrev__card' ).count() && 2 === await canvas.locator( '.b-letters__card' ).count() );

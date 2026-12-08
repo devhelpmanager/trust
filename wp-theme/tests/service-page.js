@@ -370,11 +370,11 @@ async function compare( page, o ) {
 			const type = wp.blocks.getBlockType( name );
 			return [ name, type && type.title, type && type.category, !! ( type && type.example ) ];
 		} ) );
-		check( 'Редактор: «Наши преимущества» — «Услуги», «Кнопка связи» — «Формы», «Статьи из блога» — «Списки», у всех превью',
+		check( 'Редактор: «Наши преимущества» и «Кнопка связи» — группа «Услуга», «Статьи из блога» — «Общие блоки», у всех превью',
 			JSON.stringify( reg ) === JSON.stringify( [
-				[ 'trust/advantages', 'Наши преимущества', 'trust-services', true ],
-				[ 'trust/contact-swipe', 'Кнопка связи', 'trust-forms', true ],
-				[ 'trust/posts', 'Статьи из блога', 'trust-lists', true ],
+				[ 'trust/advantages', 'Наши преимущества', 'trust-service', true ],
+				[ 'trust/contact-swipe', 'Кнопка связи', 'trust-service', true ],
+				[ 'trust/posts', 'Статьи из блога', 'trust-common', true ],
 			] ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-posts' ).first().waitFor( { timeout: 30000 } );

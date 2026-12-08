@@ -170,8 +170,30 @@ final class Cases {
 	}
 
 	/**
-	 * Где и когда проверены позиции: «Регион проверки» (пусто — регион кейса) и «данные на 01.11.2026».
-	 * Общее для блоков «Наши проекты в топе» и «Динамика ключевых слов».
+	 * Строки позиций, заполненные в самом блоке «Динамика ключевых слов» (вне кейса или вместо
+	 * данных кейса): тот же вид, что у positions().
+	 *
+	 * @param mixed $rows Повторитель блока: query, yandex, google.
+	 * @return array<int, array{query: string, yandex: int, google: int}>
+	 */
+	public static function positions_rows( $rows ): array {
+		$found = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$query = trim( (string) ( $row['query'] ?? '' ) );
+			if ( '' !== $query ) {
+				$found[] = array(
+					'query'  => $query,
+					'yandex' => (int) ( $row['yandex'] ?? 0 ),
+					'google' => (int) ( $row['google'] ?? 0 ),
+				);
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * Где и когда проверены позиции кейса: «Регион проверки» (пусто — регион кейса) и «данные на
+	 * 01.11.2026». Общее для блоков «Наши проекты в топе» и «Динамика ключевых слов».
 	 *
 	 * @param int    $post_id    Кейс.
 	 * @param string $date_label Слова перед датой («данные на»).
@@ -180,7 +202,20 @@ final class Cases {
 	public static function positions_meta( int $post_id, string $date_label ): array {
 		$region = trim( (string) get_post_meta( $post_id, 'trust_positions_region', true ) );
 		$region = '' !== $region ? $region : trim( (string) get_post_meta( $post_id, 'trust_region', true ) );
-		$date   = (string) get_post_meta( $post_id, 'trust_positions_date', true );
+		return self::positions_note( $region, (string) get_post_meta( $post_id, 'trust_positions_date', true ), $date_label );
+	}
+
+	/**
+	 * Строка под таблицей позиций: регион и «данные на 01.11.2026» (одна для данных кейса и для
+	 * строк, заполненных в блоке).
+	 *
+	 * @param string $region     Регион проверки.
+	 * @param string $date       Дата проверки (Y-m-d или Ymd).
+	 * @param string $date_label Слова перед датой («данные на»).
+	 * @return string[] Непустые части: регион, дата.
+	 */
+	public static function positions_note( string $region, string $date, string $date_label ): array {
+		$region = trim( $region );
 		$time   = $date ? strtotime( $date ) : false;
 		return array_values(
 			array_filter(

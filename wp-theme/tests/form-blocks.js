@@ -15,7 +15,7 @@
  * Общее: совпадение с макетами seo-bloki/07 и 11a на 1280, 768 и 390 px (≤ 2 %; добавленные поля
  * и галочка согласия в теме, «Я не робот» и фраза в макете скрываются; правки заказчика внесены
  * в макеты); короткий бриф перестроен по правкам заказчика — проверяется разметкой; ширины 1440–280 px;
- * зоны нажатия; axe-core; консоль и журнал ошибок; редактор — категория «Формы», превью.
+ * зоны нажатия; axe-core; консоль и журнал ошибок; редактор — группа «Услуга», превью.
  */
 
 const path = require( 'path' );
@@ -384,11 +384,11 @@ const errorsOf = ( form ) => form.locator( '.field__error:not([hidden])' ).allTe
 			const type = wp.blocks.getBlockType( name );
 			return [ name, type && type.title, type && type.category, !! ( type && type.example ) ];
 		} ) );
-		check( 'Редактор: три блока в категории «Формы», у всех превью',
+		check( 'Редактор: три блока в группе «Услуга», у всех превью',
 			JSON.stringify( reg ) === JSON.stringify( [
-				[ 'trust/problems', 'С какими проблемами вы можете столкнуться', 'trust-forms', true ],
-				[ 'trust/brief', 'Бриф — полный', 'trust-forms', true ],
-				[ 'trust/brief-quick', 'Бриф — короткий', 'trust-forms', true ],
+				[ 'trust/problems', 'С какими проблемами вы можете столкнуться', 'trust-service', true ],
+				[ 'trust/brief', 'Бриф — полный', 'trust-service', true ],
+				[ 'trust/brief-quick', 'Бриф — короткий', 'trust-service', true ],
 			] ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-brief' ).first().waitFor( { timeout: 30000 } );

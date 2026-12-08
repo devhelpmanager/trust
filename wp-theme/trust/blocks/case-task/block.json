@@ -4,7 +4,6 @@
 	"name": "trust/case-task",
 	"title": "С чем пришёл клиент",
 	"description": "Раздел кейса «01 · Задача»: описание клиента и запроса, проблемы с красными значками.",
-	"category": "trust-case",
 	"icon": "flag",
 	"keywords": [ "кейс", "задача", "клиент", "проблемы" ],
 	"textdomain": "trust",

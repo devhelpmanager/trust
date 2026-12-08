@@ -17,7 +17,7 @@
  * текстовые отзывы.
  * Общее: сверка с макетами seo-bloki/12, 14, 15 и «Что говорят клиенты» из portfolio.html
  * (≤ 2 %), колонки на 1280 / 768 / 390 px, ширины 1440–280 без прокрутки вбок, axe-core, консоль
- * и журнал ошибок, редактор — категория «Списки», превью.
+ * и журнал ошибок, редактор — группы «Услуга» и «Общие блоки», превью.
  */
 
 const path = require( 'path' );
@@ -562,11 +562,11 @@ const columns = ( page, sel ) => page.$$eval( sel, ( list ) => list.filter( ( el
 			const type = wp.blocks.getBlockType( name );
 			return [ name, type && type.title, type && type.category, !! ( type && type.example ) ];
 		} ) );
-		check( 'Редактор: три блока в категории «Списки», у всех превью',
+		check( 'Редактор: «Наши проекты в топе» и «Карусель кейсов» — группа «Услуга», «Отзывы клиентов» — «Общие блоки», у всех превью',
 			JSON.stringify( reg ) === JSON.stringify( [
-				[ 'trust/projects-top', 'Наши проекты в топе', 'trust-lists', true ],
-				[ 'trust/cases-carousel', 'Карусель кейсов', 'trust-lists', true ],
-				[ 'trust/reviews', 'Отзывы клиентов', 'trust-lists', true ],
+				[ 'trust/projects-top', 'Наши проекты в топе', 'trust-service', true ],
+				[ 'trust/cases-carousel', 'Карусель кейсов', 'trust-service', true ],
+				[ 'trust/reviews', 'Отзывы клиентов', 'trust-common', true ],
 			] ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-reviews' ).first().waitFor( { timeout: 30000 } );

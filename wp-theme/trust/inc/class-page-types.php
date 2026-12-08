@@ -98,21 +98,6 @@ final class Page_Types {
 	);
 
 	/**
-	 * Блоки, которые имеют смысл только на своём типе страницы (ТЗ, раздел 16):
-	 * на остальных они скрыты из списка блоков.
-	 */
-	private const EXCLUSIVE = array(
-		'trust/cases-grid'      => 'portfolio',
-		'trust/answers-list'    => 'questions',
-		'trust/summary'         => 'document',
-		'trust/definitions'     => 'document',
-		'trust/doc-cards'       => 'document',
-		'trust/consent-example' => 'document',
-		'trust/cookie-settings' => 'document',
-		'trust/documents-list'  => 'document',
-	);
-
-	/**
 	 * Наборы блоков записей других типов (ТЗ, раздел 6.1): свойство template типа записи.
 	 */
 	private const POST_TYPE_TEMPLATES = array(
@@ -186,13 +171,6 @@ final class Page_Types {
 			)
 		);
 		return $pages ? (string) get_permalink( $pages[0] ) : '';
-	}
-
-	/**
-	 * Блоки только своего типа: блок => тип.
-	 */
-	public static function exclusive(): array {
-		return self::EXCLUSIVE;
 	}
 
 	/**
@@ -300,9 +278,8 @@ final class Page_Types {
 			'trust-page-types',
 			'window.trustPageTypes = ' . wp_json_encode(
 				array(
-					'types'     => $types,
-					'exclusive' => self::EXCLUSIVE,
-					'blogPage'  => (int) get_option( 'page_for_posts' ),
+					'types'    => $types,
+					'blogPage' => (int) get_option( 'page_for_posts' ),
 				)
 			) . ';',
 			'before'

@@ -492,7 +492,7 @@ async function compare( page, width ) {
 			const type = wp.blocks.getBlockType( 'trust/cases-grid' );
 			return [ type && type.title, type && type.category, !! ( type && type.example ), type && type.supports && type.supports.multiple ].join( ':' );
 		} );
-		check( 'Редактор: блок «Кейсы» в «Списках», с превью, один на странице', 'Кейсы:trust-lists:true:false' === reg, reg );
+		check( 'Редактор: блок «Кейсы» в группе «Портфолио», с превью, один на странице', 'Кейсы:trust-portfolio:true:false' === reg, reg );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-cases' ).first().waitFor( { timeout: 30000 } );
 		const preview = await canvas.locator( '.b-cases' ).evaluate( ( root ) => [ !! root.querySelector( '.b-cases__feat' ), root.querySelectorAll( '.b-cases__card' ).length, root.querySelector( '.filter-chip' ).tabIndex ] );

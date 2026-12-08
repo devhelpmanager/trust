@@ -59,6 +59,6 @@ Case_Blocks::head( $trust_title_id, __( 'Кто работал над проек
 			<?php endforeach; ?>
 		</ul>
 	<?php else : ?>
-		<?php echo Blocks::editor_warning( __( 'Нет команды: добавьте сотрудников в данных кейса («Команда проекта») или в настройках блока.', 'trust' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в editor_warning(). ?>
+		<?php echo Blocks::editor_warning( 'case' === get_post_type( (int) $post_id ) ? __( 'Нет команды: добавьте сотрудников в данных кейса («Команда проекта») или в настройках блока.', 'trust' ) : __( 'Нет команды: добавьте сотрудников в настройках блока («Свой список»).', 'trust' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в editor_warning(). ?>
 	<?php endif; ?>
 </section>

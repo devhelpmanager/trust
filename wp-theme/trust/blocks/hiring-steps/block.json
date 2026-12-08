@@ -4,7 +4,6 @@
 	"name": "trust/hiring-steps",
 	"title": "Как проходит отбор",
 	"description": "Шаги отбора кандидата с номерами по порядку: заголовок и текст; последний шаг выделен.",
-	"category": "trust-company",
 	"icon": "editor-ol",
 	"keywords": [ "карьера", "отбор", "собеседование", "шаги", "этапы" ],
 	"textdomain": "trust",

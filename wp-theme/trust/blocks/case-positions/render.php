@@ -6,8 +6,9 @@
  * Надзаголовок с номером раздела, H2, таблица «Ключевое слово — позиция в Яндексе — позиция в
  * Google» (позиция — значок, как в «Наших проектах в топе»: 1–3 — фиолетовый; нет позиции — «—»)
  * и под ней
- * регион и дата проверки. Запросы — поле кейса «Позиции в поиске» (Trust\Cases::positions());
- * нет запросов — раздела на сайте нет. Таблица в рамке листается вбок, если не помещается.
+ * регион и дата проверки. Запросы — строки в настройках блока (вне кейса — только они; шаг 8.1,
+ * этап 5), в кейсе без своих строк — поле кейса «Позиции в поиске» (Trust\Cases::positions()).
+ * Нет запросов — раздела на сайте нет. Таблица в рамке листается вбок, если не помещается.
  *
  * Переменные SCF: $block (array), $is_preview (bool), $post_id (int|string).
  *
@@ -20,7 +21,9 @@ use Trust\Cases;
 
 defined( 'ABSPATH' ) || exit;
 
-$trust_rows     = Cases::positions( (int) $post_id );
+$trust_in_case  = 'case' === get_post_type( (int) $post_id );
+$trust_own      = Cases::positions_rows( get_field( 'rows' ) );
+$trust_rows     = $trust_own ? $trust_own : ( $trust_in_case ? Cases::positions( (int) $post_id ) : array() );
 $trust_uid      = Blocks::uid( $block, 'positions' );
 $trust_title_id = $trust_uid . '-title';
 
@@ -48,12 +51,15 @@ Case_Blocks::head( $trust_title_id, __( 'Динамика ключевых сл�
 			?>
 		</div>
 		<?php
-		$trust_meta = Cases::positions_meta( (int) $post_id, Blocks::text( 'date_label', __( 'данные на', 'trust' ) ) );
+		$trust_date_label = Blocks::text( 'date_label', __( 'данные на', 'trust' ) );
+		$trust_meta       = $trust_own
+			? Cases::positions_note( (string) get_field( 'region' ), (string) get_field( 'date' ), $trust_date_label )
+			: Cases::positions_meta( (int) $post_id, $trust_date_label );
 		if ( $trust_meta ) :
 			?>
 			<p class="case-note"><?php echo esc_html( implode( ' · ', $trust_meta ) ); ?></p>
 		<?php endif; ?>
 	<?php else : ?>
-		<?php echo Blocks::editor_warning( __( 'Нет запросов: заполните «Позиции в поиске» в панели «Данные кейса».', 'trust' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в editor_warning(). ?>
+		<?php echo Blocks::editor_warning( $trust_in_case ? __( 'Нет запросов: заполните «Позиции в поиске» в панели «Данные кейса» или «Запросы» в настройках блока.', 'trust' ) : __( 'Нет запросов: добавьте их в настройках блока («Запросы»).', 'trust' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в editor_warning(). ?>
 	<?php endif; ?>
 </section>

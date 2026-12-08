@@ -479,8 +479,8 @@ function stagesPhp( n, extra = '' ) {
 			const inserter = wp.data.select( 'core/block-editor' ).getInserterItems().some( ( i ) => name === i.name );
 			return { name, title: type && type.title, category: type && type.category, example: !! ( type && type.example ), inserter };
 		} ) );
-		check( 'Редактор: «Что включает услуга» и «Этапы работы» в категории «Услуги», с превью, доступны для вставки',
-			reg.every( ( r ) => 'trust-services' === r.category && r.example && r.inserter ) && reg[ 0 ].title === 'Что включает услуга' && reg[ 1 ].title === 'Этапы работы', JSON.stringify( reg ) );
+		check( 'Редактор: «Что включает услуга» и «Этапы работы» в группе «Услуга», с превью, доступны для вставки',
+			reg.every( ( r ) => 'trust-service' === r.category && r.example && r.inserter ) && reg[ 0 ].title === 'Что включает услуга' && reg[ 1 ].title === 'Этапы работы', JSON.stringify( reg ) );
 
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-stages' ).first().waitFor( { timeout: 30000 } );

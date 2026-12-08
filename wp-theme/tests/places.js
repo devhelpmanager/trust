@@ -24,9 +24,11 @@ const path = require( 'path' );
 const { launch, URL, OUT, check, finish, clearLog, checkLog, collectConsoleErrors, login, wp } = require( './lib' );
 
 const MARK = 'Тест 8.1 место';
-const PAGE_ONLY = [ 'answers-list', 'cases-grid' ];
-// Данные — из карточки кейса: в других местах без них блок не выводится (ручные строки — этап 5).
-const CASE_DATA = [ 'case-positions', 'case-team' ];
+// Только для страниц — тот же список, что у темы (Trust\Allowed_Blocks::PAGES_ONLY).
+const PAGE_ONLY = JSON.parse( wp( 'eval', 'echo wp_json_encode( array_map( static fn( $n ) => substr( $n, 6 ), Trust\\Allowed_Blocks::PAGES_ONLY ) );' ) );
+// Состав команды в превью — из данных кейса (сотрудники сайта): в других местах блок без своего
+// списка не выводится. «Динамика ключевых слов» в превью — со своими строками и выводится везде.
+const CASE_DATA = [ 'case-team' ];
 const INNER = '<!-- wp:paragraph --><p>Абзац внутри блока.</p><!-- /wp:paragraph -->\n\n<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Пункт списка</li><!-- /wp:list-item --></ul><!-- /wp:list -->';
 
 const php = ( s ) => "'" + s.replace( /\\/g, '\\\\' ).replace( /'/g, "\\'" ) + "'";

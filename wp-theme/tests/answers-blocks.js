@@ -369,7 +369,7 @@ function pagesState( page ) {
 			const type = wp.blocks.getBlockType( 'trust/how-i-would' );
 			return [ type.title, type.category, !! type.example, allowed.includes( 'trust/how-i-would' ), how && how.innerBlocks.map( ( b ) => b.name + ':' + b.innerBlocks.length ).join() ];
 		} );
-		check( 'Редактор ответа: «Как бы поступил я» доступен, пункты — вложенный список (4 пункта), с превью', JSON.stringify( qEd ) === JSON.stringify( [ 'Как бы поступил я', 'trust-content', true, true, 'core/list:4' ] ), JSON.stringify( qEd ) );
+		check( 'Редактор ответа: «Как бы поступил я» доступен, пункты — вложенный список (4 пункта), с превью', JSON.stringify( qEd ) === JSON.stringify( [ 'Как бы поступил я', 'trust-answer', true, true, 'core/list:4' ] ), JSON.stringify( qEd ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-how' ).first().waitFor( { timeout: 60000 } );
 		check( 'Редактор: превью карточки с пунктами', 4 === await canvas.locator( '.b-how li' ).count() );
@@ -382,8 +382,8 @@ function pagesState( page ) {
 			const type = wp.blocks.getBlockType( 'trust/answers-list' );
 			return [ type.title, type.category, !! type.example, type.supports.multiple, allowed.includes( 'trust/answers-list' ), allowed.includes( 'trust/how-i-would' ) ];
 		} );
-		check( 'Редактор страницы «Вопросы SEO»: «Ответы SEO-специалистов» в «Списках», с превью, один на странице; «Как бы поступил я» на страницах недоступен',
-			JSON.stringify( pEd ) === JSON.stringify( [ 'Ответы SEO-специалистов', 'trust-lists', true, false, true, false ] ), JSON.stringify( pEd ) );
+		check( 'Редактор страницы «Вопросы SEO»: «Ответы SEO-специалистов» в группе «Вопросы SEO», с превью, один на странице; «Как бы поступил я» доступен и на страницах (шаг 8.1)',
+			JSON.stringify( pEd ) === JSON.stringify( [ 'Ответы SEO-специалистов', 'trust-questions', true, false, true, true ] ), JSON.stringify( pEd ) );
 		const canvas2 = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas2.locator( '.b-answers' ).first().waitFor( { timeout: 60000 } );
 		check( 'Редактор: превью списка — 4 карточки, без пагинации', 4 === await canvas2.locator( '.b-answers__card' ).count() && 0 === await canvas2.locator( '.pager' ).count() );

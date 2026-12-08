@@ -410,12 +410,12 @@ async function compare( page, o ) {
 			const type = wp.blocks.getBlockType( name );
 			return [ name, type && type.title, type && type.category, !! ( type && type.example ) ];
 		} ) );
-		check( 'Редактор: «Обсудим ваш проект» и «Задать вопрос» — «Формы», «Оповещение» и «Видео» — «Текст и медиа», у всех превью',
+		check( 'Редактор: «Обсудим ваш проект», «Оповещение» и «Видео» — «Общие блоки», «Задать вопрос» — «Ответ на вопрос», у всех превью',
 			JSON.stringify( reg ) === JSON.stringify( [
-				[ 'trust/cta', 'Обсудим ваш проект', 'trust-forms', true ],
-				[ 'trust/ask', 'Задать вопрос SEO-специалисту', 'trust-forms', true ],
-				[ 'trust/notice', 'Оповещение', 'trust-content', true ],
-				[ 'trust/video', 'Видео', 'trust-content', true ],
+				[ 'trust/cta', 'Обсудим ваш проект', 'trust-common', true ],
+				[ 'trust/ask', 'Задать вопрос SEO-специалисту', 'trust-answer', true ],
+				[ 'trust/notice', 'Оповещение', 'trust-common', true ],
+				[ 'trust/video', 'Видео', 'trust-common', true ],
 			] ), JSON.stringify( reg ) );
 		const canvas = editorPage.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-cta' ).first().waitFor( { timeout: 30000 } );

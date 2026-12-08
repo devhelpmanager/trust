@@ -4,7 +4,6 @@
 	"name": "trust/faq",
 	"title": "Вопрос-ответ",
 	"description": "Частые вопросы с раскрывающимися ответами. Номера 01, 02… ставятся автоматически. Вопросы попадают в микроразметку FAQPage.",
-	"category": "trust-services",
 	"icon": "editor-help",
 	"keywords": [ "faq", "вопросы", "ответы", "аккордеон", "частые вопросы" ],
 	"textdomain": "trust",

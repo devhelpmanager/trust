@@ -8,7 +8,8 @@
  *   (только блоки, которые уже есть в теме).
  * - Смена типа позже (панель «Тип страницы» или «Шаблон»): блоки не пересоздаются; если
  *   страница пустая — предлагается вставить набор.
- * - Блоки только своего типа («Кейсы», «Ответы специалистов») скрыты на остальных типах.
+ * - Список блоков от типа не зависит: любой блок темы — на любой странице (шаг 8.1, этап 5;
+ *   разрешённые блоки — Trust\Allowed_Blocks, группы в «плюсике» — Trust\Blocks::GROUPS).
  */
 ( function ( wp, config ) {
 	if ( ! wp || ! config || ! wp.plugins || ! wp.data ) {
@@ -23,7 +24,6 @@
 
 	const NOTICE_ID = 'trust-page-type-set';
 	const PANEL = 'trust-page-types/trust-page-type';
-	let baseAllowed = null;
 	let applying = false;
 
 	/** Тип страницы по файлу шаблона. */
@@ -41,26 +41,6 @@
 	function isEmpty() {
 		const blocks = select( 'core/block-editor' ).getBlocks();
 		return 0 === blocks.length || ( 1 === blocks.length && wp.blocks.isUnmodifiedDefaultBlock( blocks[ 0 ] ) );
-	}
-
-	/**
-	 * Список разрешённых блоков для типа: блоки чужих типов скрыты. Исходный список — из
-	 * настроек редактора (сервер, Trust\Allowed_Blocks); меняются тоже настройки редактора,
-	 * иначе он перезаписал бы список при следующем обновлении своих настроек.
-	 */
-	function applyAllowed( typeKey ) {
-		if ( null === baseAllowed ) {
-			const settings = select( 'core/editor' ).getEditorSettings();
-			if ( ! Array.isArray( settings.allowedBlockTypes ) ) {
-				return;
-			}
-			baseAllowed = settings.allowedBlockTypes;
-		}
-		const allowed = baseAllowed.filter( ( name ) => ! config.exclusive[ name ] || config.exclusive[ name ] === typeKey );
-		dispatch( 'core/editor' ).updateEditorSettings( { allowedBlockTypes: allowed } );
-		// Редактор блоков получает настройки не сразу — набор типа вставляется следом, и блоки только
-		// этого типа («Коротко о главном» у документа) он отклонил бы как запрещённые.
-		dispatch( 'core/block-editor' ).updateSettings( { allowedBlockTypes: allowed } );
 	}
 
 	/** Вставляет набор блоков типа; пустой абзац заменяется. Возвращает число блоков. */
@@ -85,7 +65,6 @@
 	function setTemplate( type ) {
 		applying = true;
 		dispatch( 'core/editor' ).editPost( { template: type.template } );
-		applyAllowed( type.key );
 		applying = false;
 	}
 
@@ -150,10 +129,6 @@
 			}
 		}, [] );
 
-		useEffect( () => {
-			applyAllowed( current.key );
-		}, [ current.key ] );
-
 		const choose = ( type ) => {
 			const empty = isEmpty();
 			setTemplate( type );
@@ -203,7 +178,6 @@
 			return;
 		}
 		const type = typeOf( template );
-		applyAllowed( type.key );
 		if ( isEmpty() && availableBlocks( type ).length ) {
 			dispatch( 'core/notices' ).createNotice( 'info', `Страница пустая. Вставить набор блоков типа «${ type.label }»?`, {
 				id: NOTICE_ID,

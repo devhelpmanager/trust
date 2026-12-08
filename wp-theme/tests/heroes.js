@@ -14,7 +14,7 @@
  * - ширины 1280–280 px без прокрутки вбок, зоны нажатия, axe-core, консоль и журнал ошибок;
  * - совпадение с макетами seo-stranitsa/index.html, portfolio-blog-404/portfolio.html,
  *   o-nas/o-kompanii.html, o-nas/komanda.html, o-nas/karera.html на 1280, 768 и 390 px;
- * - редактор: блоки в категории «Первые экраны», превью с крошками и H1 страницы;
+ * - редактор: блоки в группах «Услуга» и «Общие блоки», превью с крошками и H1 страницы;
  * - демо-импорт: страница, сохранённая в редакторе без правок, обновляется; с ручной правкой —
  *   пропускается, а с --force=<адрес> — обновляется; --force без списка обновляет всё демо.
  */
@@ -207,7 +207,7 @@ async function hideHeader( page ) {
 			const t = wp.blocks.getBlockType( n );
 			return { category: t.category, multiple: t.supports.multiple };
 		} ) );
-		check( 'Редактор: оба блока в категории «Первые экраны», второй такой блок вставить нельзя', types.every( ( t ) => 'trust-heroes' === t.category && false === t.multiple ), JSON.stringify( types ) );
+		check( 'Редактор: «Первый экран услуги» — в группе «Услуга», «Первый экран раздела» — в «Общих блоках»; второй такой блок вставить нельзя', 'trust-service' === types[ 0 ].category && 'trust-common' === types[ 1 ].category && types.every( ( t ) => false === t.multiple ), JSON.stringify( types ) );
 		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-hero-section' ).first().waitFor( { timeout: 30000 } );
 		const preview = await canvas.locator( '.b-hero-section' ).first().evaluate( ( el ) => ( {

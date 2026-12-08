@@ -502,7 +502,7 @@ async function compare( page, o ) {
 			const t = wp.blocks.getBlockType( 'trust/calculator' );
 			return [ t && t.title, t && t.category, !! ( t && t.example ) ];
 		} );
-		check( 'Редактор: «Калькулятор стоимости» в категории «Формы», есть превью', JSON.stringify( [ 'Калькулятор стоимости', 'trust-forms', true ] ) === JSON.stringify( type ), JSON.stringify( type ) );
+		check( 'Редактор: «Калькулятор стоимости» в группе «Услуга», есть превью', JSON.stringify( [ 'Калькулятор стоимости', 'trust-service', true ] ) === JSON.stringify( type ), JSON.stringify( type ) );
 		await editor.waitForTimeout( 2500 );
 		await editor.evaluate( () => wp.data.dispatch( 'core/block-editor' ).selectBlock( wp.data.select( 'core/block-editor' ).getBlocks().find( ( b ) => 'trust/calculator' === b.name ).clientId ) );
 		await editor.waitForTimeout( 1500 );

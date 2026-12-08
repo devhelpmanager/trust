@@ -58,7 +58,6 @@ async function save( page ) {
 			echo wp_json_encode( array(
 				'templates' => wp_get_theme()->get_page_templates( null, 'page' ),
 				'types'     => array_map( static fn( $t ) => array( $t['label'], $t['template'], count( $t['blocks'] ) ), Trust\\Page_Types::all() ),
-				'exclusive' => Trust\\Page_Types::exclusive(),
 			) );` );
 		const names = Object.values( reg.templates ).sort();
 		check( 'Шаблоны типов страниц: 10 с русскими названиями',
@@ -67,7 +66,6 @@ async function save( page ) {
 			Object.keys( reg.types ).length === 11 &&
 			Object.values( reg.types ).every( ( [ , template, blocks ] ) => blocks > 0 && ( '' === template || fs.existsSync( path.join( THEME, template ) ) ) ) );
 		check( 'Набор «Услуги» — по макету страницы услуги, 7 блоков', reg.types.service[ 2 ] === 7 );
-		check( 'Блоки только своего типа: «Кейсы» — портфолио, «Ответы» — вопросы', reg.exclusive[ 'trust/cases-grid' ] === 'portfolio' && reg.exclusive[ 'trust/answers-list' ] === 'questions' );
 		check( 'Миниатюры типов в теме', Object.keys( reg.types ).every( ( key ) => fs.existsSync( path.join( THEME, 'assets/img/page-types', `${ key }.jpg` ) ) ) );
 
 		// --- Демо-страницы ---
@@ -131,7 +129,7 @@ async function save( page ) {
 		await page.waitForTimeout( 500 );
 		s = await state( page );
 		check( 'Набор вставлен по кнопке: все 7 блоков страницы услуги', JSON.stringify( s.blocks ) === JSON.stringify( SERVICE_SET ), JSON.stringify( s.blocks ) );
-		check( 'На «Услуге» блоки чужих типов скрыты («Кейсы», «Ответы»)', Array.isArray( s.allowed ) && s.allowed.includes( 'trust/faq' ) && ! s.allowed.includes( 'trust/cases-grid' ) && ! s.allowed.includes( 'trust/answers-list' ) );
+		check( 'На «Услуге» доступны и блоки других типов страниц («Кейсы», «Ответы», «Коротко о главном»; шаг 8.1)', Array.isArray( s.allowed ) && [ 'trust/faq', 'trust/cases-grid', 'trust/answers-list', 'trust/summary' ].every( ( b ) => s.allowed.includes( b ) ) );
 		check( 'Страницам доступны стандартные блоки по ТЗ, но не «Обложка» и «Колонки»',
 			[ 'core/paragraph', 'core/heading', 'core/list', 'core/quote', 'core/image', 'core/table', 'core/separator', 'core/buttons', 'core/block' ].every( ( b ) => s.allowed.includes( b ) ) &&
 			! s.allowed.includes( 'core/cover' ) && ! s.allowed.includes( 'core/columns' ) );
@@ -147,7 +145,7 @@ async function save( page ) {
 		await page.waitForTimeout( 500 );
 		s = await state( page );
 		check( 'Смена типа на странице с блоками: шаблон сменён, блоки не тронуты', s.template === 'templates/portfolio.php' && JSON.stringify( s.blocks ) === JSON.stringify( SERVICE_SET ), JSON.stringify( s ) );
-		check( 'На «Портфолио» доступны «Кейсы», но не «Ответы»', s.allowed.includes( 'trust/cases-grid' ) && ! s.allowed.includes( 'trust/answers-list' ) );
+		check( 'На «Портфолио» доступны и «Кейсы», и «Ответы» (тип страницы список блоков не меняет)', s.allowed.includes( 'trust/cases-grid' ) && s.allowed.includes( 'trust/answers-list' ) );
 		const panel = await page.locator( '.trust-page-type-panel' ).innerText();
 		check( 'Панель «Тип страницы» показывает текущий тип', panel.includes( 'Портфолио' ) && panel.includes( 'Сменить тип' ) );
 

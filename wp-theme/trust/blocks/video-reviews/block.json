@@ -4,7 +4,6 @@
 	"name": "trust/video-reviews",
 	"title": "Видеоотзывы",
 	"description": "Отзывы вида «Видео» карточками: обложка, длительность, о чём видео, автор. Плеер загружается только по нажатию; микроразметка VideoObject.",
-	"category": "trust-company",
 	"icon": "format-video",
 	"keywords": [ "видео", "отзывы", "видеоотзывы" ],
 	"textdomain": "trust",

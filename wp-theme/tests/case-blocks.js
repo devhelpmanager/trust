@@ -423,7 +423,7 @@ async function compare( page, name, width, theme, mock ) {
 		await editor.goto( `${ URL }/wp-admin/post.php?post=${ pageId }&action=edit` );
 		await editor.waitForFunction( () => window.wp && wp.data && wp.data.select( 'core/block-editor' ) && Array.isArray( wp.data.select( 'core/block-editor' ).getSettings().allowedBlockTypes ), null, { timeout: 60000 } );
 		const onPage = await editor.evaluate( ( list ) => list.filter( ( name ) => wp.data.select( 'core/block-editor' ).getSettings().allowedBlockTypes.includes( name ) ), names );
-		check( 'На страницах блоков кейса нет', 0 === onPage.length, JSON.stringify( onPage ) );
+		check( 'Блоки кейса доступны и на страницах (шаг 8.1: любой блок — на любой странице)', 7 === onPage.length, JSON.stringify( onPage ) );
 		check( 'Редактор без ошибок JavaScript', 0 === editorErrors.length, editorErrors.slice( 0, 3 ).join( ' | ' ) );
 		await editor.close();
 	} finally {

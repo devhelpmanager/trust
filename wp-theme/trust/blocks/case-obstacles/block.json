@@ -4,7 +4,6 @@
 	"name": "trust/case-obstacles",
 	"title": "Что мешало росту",
 	"description": "Раздел кейса «Аудит»: карточки с числом и подписью (2 в ряд, на телефоне — в колонку).",
-	"category": "trust-case",
 	"icon": "chart-bar",
 	"keywords": [ "кейс", "аудит", "проблемы", "цифры" ],
 	"textdomain": "trust",

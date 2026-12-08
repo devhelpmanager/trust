@@ -4,7 +4,6 @@
 	"name": "trust/cookie-settings",
 	"title": "Настройки cookie",
 	"description": "Переключатели категорий cookie (необходимые всегда включены, аналитические, рекламные) и кнопки «Сохранить выбор», «Принять все», «Только необходимые». Тот же выбор, что у плашки cookie.",
-	"category": "trust-content",
 	"icon": "admin-settings",
 	"keywords": [ "cookie", "согласие", "куки", "настройки", "метрика" ],
 	"textdomain": "trust",

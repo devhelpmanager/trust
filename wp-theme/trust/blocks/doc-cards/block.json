@@ -4,7 +4,6 @@
 	"name": "trust/doc-cards",
 	"title": "Карточки с плашкой",
 	"description": "Короткие карточки в ряд: плашка-название и пояснение (категории cookie, виды данных).",
-	"category": "trust-content",
 	"icon": "grid-view",
 	"keywords": [ "документ", "карточки", "категории", "cookie" ],
 	"textdomain": "trust",

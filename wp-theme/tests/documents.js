@@ -422,8 +422,8 @@ const clauses = ( items ) => `<!-- wp:list {"ordered":true,"className":"is-style
 				group: [ ...document.querySelectorAll( '.postbox .hndle, .postbox h2' ) ].map( ( h ) => h.textContent.trim() ).filter( ( t ) => 'Документ' === t ).length,
 			};
 		} );
-		check( 'Редактор: шесть блоков документа («Текст и медиа»), у всех превью',
-			'Коротко о главном:trust-content:true|Список определений:trust-content:true|Карточки с плашкой:trust-content:true|Пример галочки согласия:trust-content:true|Настройки cookie:trust-content:true|Другие документы:trust-content:true' === ed.types.join( '|' ), JSON.stringify( ed.types ) );
+		check( 'Редактор: шесть блоков документа (группа «Документ»), у всех превью',
+			'Коротко о главном:trust-document:true|Список определений:trust-document:true|Карточки с плашкой:trust-document:true|Пример галочки согласия:trust-document:true|Настройки cookie:trust-document:true|Другие документы:trust-document:true' === ed.types.join( '|' ), JSON.stringify( ed.types ) );
 		check( 'Редактор: блоки оферты без ошибок разметки; стили «Пункты документа», «Вступление», «Примечание», «Первая колонка — заголовки строк»; группа полей «Документ»',
 			0 === ed.invalid && 'clauses|doc-intro,doc-note|row-headers' === ed.styles.join( '|' ) && ed.group >= 1, JSON.stringify( ed ) );
 		check( 'Редактор без ошибок JavaScript', 0 === editorErrors.length, editorErrors.slice( 0, 3 ).join( ' | ' ) );

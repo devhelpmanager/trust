@@ -116,6 +116,6 @@ Case_Blocks::head( $trust_title_id, __( 'Слово клиенту', 'trust' ), 
 			<?php endif; ?>
 		</figure>
 	<?php else : ?>
-		<?php echo Blocks::editor_warning( 'manual' === $trust_source ? __( 'Впишите цитату в настройках блока.', 'trust' ) : __( 'Нет отзыва: выберите его в данных кейса («Отзыв клиента») или в настройках блока. У отзыва должен быть текст.', 'trust' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в editor_warning(). ?>
+		<?php echo Blocks::editor_warning( 'manual' === $trust_source ? __( 'Впишите цитату в настройках блока.', 'trust' ) : ( 'case' === get_post_type( (int) $post_id ) ? __( 'Нет отзыва: выберите его в данных кейса («Отзыв клиента») или в настройках блока. У отзыва должен быть текст.', 'trust' ) : __( 'Нет отзыва: в настройках блока выберите отзыв («Выбрать отзыв») или впишите цитату. У отзыва должен быть текст.', 'trust' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в editor_warning(). ?>
 	<?php endif; ?>
 </section>

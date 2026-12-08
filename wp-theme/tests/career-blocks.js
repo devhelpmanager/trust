@@ -453,8 +453,8 @@ async function compare( page, name, width, theme, mock ) {
 			const type = wp.blocks.getBlockType( name );
 			return [ type && type.title, type && type.category, !! ( type && type.example ) ].join( ':' );
 		} ) );
-		check( 'Редактор: шесть блоков («Компания» и «Формы»), у всех превью',
-			JSON.stringify( reg ) === JSON.stringify( [ 'Почему у нас интересно работать:trust-company:true', 'Открытые вакансии:trust-company:true', 'Как проходит отбор:trust-company:true', 'Стажировка:trust-company:true', 'Сотрудники о работе у нас:trust-company:true', 'Отправить резюме:trust-forms:true' ] ), JSON.stringify( reg ) );
+		check( 'Редактор: шесть блоков в группе «Карьера», у всех превью',
+			JSON.stringify( reg ) === JSON.stringify( [ 'Почему у нас интересно работать:trust-career:true', 'Открытые вакансии:trust-career:true', 'Как проходит отбор:trust-career:true', 'Стажировка:trust-career:true', 'Сотрудники о работе у нас:trust-career:true', 'Отправить резюме:trust-career:true' ] ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-resume' ).first().waitFor( { timeout: 30000 } );
 		check( 'Редактор: превью блоков на странице', 6 === await canvas.locator( '.b-vac__item' ).count() && 1 === await canvas.locator( '.b-voices__card' ).count() );

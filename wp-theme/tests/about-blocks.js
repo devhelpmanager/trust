@@ -12,7 +12,7 @@
  * строки), логотипы (картинка с alt или название, ссылка на сайт клиента, «Смотреть кейсы» →
  * «Портфолио»), галерея офиса (первое фото крупно, подписи, на весь экран, адрес из настроек),
  * пустые блоки, сверка с макетом на 1280 / 768 / 390 px, ширины 1440–280, axe-core, консоль,
- * редактор — категория «Компания» и превью.
+ * редактор — группа «О компании» и превью.
  */
 
 const path = require( 'path' );
@@ -385,8 +385,8 @@ async function compare( page, name, width, theme, mock ) {
 			const type = wp.blocks.getBlockType( name );
 			return [ type && type.title, type && type.category, !! ( type && type.example ) ].join( ':' );
 		} ) );
-		check( 'Редактор: семь блоков в категории «Компания», у всех превью',
-			JSON.stringify( reg ) === JSON.stringify( [ 'Чем мы занимаемся', 'Как мы работаем', 'Как мы росли', 'Слово руководителя', 'Сертификаты и рейтинги', 'Нам доверяют', 'Где мы работаем' ].map( ( t ) => `${ t }:trust-company:true` ) ), JSON.stringify( reg ) );
+		check( 'Редактор: семь блоков в группе «О компании», у всех превью',
+			JSON.stringify( reg ) === JSON.stringify( [ 'Чем мы занимаемся', 'Как мы работаем', 'Как мы росли', 'Слово руководителя', 'Сертификаты и рейтинги', 'Нам доверяют', 'Где мы работаем' ].map( ( t ) => `${ t }:trust-about:true` ) ), JSON.stringify( reg ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas.locator( '.b-office' ).first().waitFor( { timeout: 30000 } );
 		check( 'Редактор: превью блоков на странице', 1 === await canvas.locator( '.b-leader' ).count() && 1 <= await canvas.locator( '.b-certs__card' ).count() );

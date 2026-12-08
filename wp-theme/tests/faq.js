@@ -12,7 +12,7 @@
  * - совпадение с макетом seo-bloki/10-vopros-otvet.html на 1280 и 390 px — закрыто и с первым
  *   открытым ответом (≤ 2 %); ширины 280–1440 px без прокрутки вбок; axe-core.
  * Редактор:
- * - блок в категории «Услуги», есть превью; в документе показывается во всю ширину, ответы раскрыты;
+ * - блок в группе «Общие блоки», есть превью; в документе показывается во всю ширину, ответы раскрыты;
  * - в боковой панели — поля блока.
  */
 
@@ -168,8 +168,8 @@ async function compare( page, width, open ) {
 		const inserter = wp.data.select( 'core/block-editor' ).getInserterItems().some( ( i ) => 'trust/faq' === i.name );
 		return { title: type && type.title, category: type && type.category, example: !! ( type && type.example ), inserter, firstCategory: wp.blocks.getCategories()[ 0 ].title };
 	} );
-	check( 'Редактор: блок «Вопрос-ответ» в категории «Услуги», с превью, доступен для вставки', 'Вопрос-ответ' === reg.title && 'trust-services' === reg.category && reg.example && reg.inserter, JSON.stringify( reg ) );
-	check( 'Редактор: категории темы первыми («Первые экраны»)', 'Первые экраны' === reg.firstCategory );
+	check( 'Редактор: блок «Вопрос-ответ» в группе «Общие блоки», с превью, доступен для вставки', 'Вопрос-ответ' === reg.title && 'trust-common' === reg.category && reg.example && reg.inserter, JSON.stringify( reg ) );
+	check( 'Редактор: группы темы первыми («Общие блоки»)', 'Общие блоки' === reg.firstCategory );
 
 	const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );
 	await canvas.locator( '.b-faq' ).first().waitFor( { timeout: 30000 } );
