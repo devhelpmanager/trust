@@ -20,6 +20,19 @@
 	background: var(--c-violet-dark);
 }
 
+/*
+ * В колонке текста (статья, ответ, кейс, документ) блок — сама тёмная карточка на фоне текста:
+ * фон раздела (лавандовый, фиолетовый) и его отступы не выводятся, как у раздела на белом фоне
+ * (правка заказчика: не тёмная карточка внутри светлой). Сильнее общего правила «цветной блок в
+ * тексте — карточка» (place.css).
+ */
+.dark-card-sec.is-in-text:is(.trust-bg-lavender, .trust-bg-violet, .trust-bg-indigo, .trust-bg-white) {
+	--section-y: 0px;
+	--gutter: 0px;
+	border-radius: 0;
+	background: none;
+}
+
 .dark-card {
 	container: dark-card / inline-size;
 	position: relative;

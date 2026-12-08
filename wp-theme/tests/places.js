@@ -119,8 +119,9 @@ function blocks( page, col ) {
 			out[ m[ 1 ] ] = {
 				cls: next.className,
 				inText: next.classList.contains( 'is-in-text' ),
-				white: next.classList.contains( 'trust-bg-white' ),
-				coloured: /trust-bg-(lavender|violet|indigo)/.test( next.className ),
+				// «Обсудим ваш проект» и «Задать вопрос» — сама тёмная карточка: в тексте без фона раздела.
+				white: next.classList.contains( 'trust-bg-white' ) || next.classList.contains( 'dark-card-sec' ),
+				coloured: /trust-bg-(lavender|violet|indigo)/.test( next.className ) && ! next.classList.contains( 'dark-card-sec' ),
 				bg: cs.backgroundColor,
 				pad: parseFloat( cs.paddingTop ) + parseFloat( cs.paddingLeft ),
 				radius: parseFloat( cs.borderTopLeftRadius ),
