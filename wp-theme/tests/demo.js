@@ -20,10 +20,12 @@ const COUNTS = `
 	$out = array();
 	foreach ( array( 'post', 'question', 'case', 'review', 'team', 'vacancy', 'page', 'attachment', 'nav_menu_item' ) as $t ) {
 		$out[ $t ] = array(
-			count( get_posts( array( 'post_type' => $t, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => Trust\\Demo\\Importer::META_ID ) ) ),
+			// Демо-записи без скрытых «Проверки оформления» и «Всех блоков» (статус «Личное», demo/checks.php).
+			count( get_posts( array( 'post_type' => $t, 'post_status' => array( 'publish', 'pending', 'draft', 'future', 'inherit' ), 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => Trust\\Demo\\Importer::META_ID ) ) ),
 			count( get_posts( array( 'post_type' => $t, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) ),
 		);
 	}
+	$out['hidden'] = count( get_posts( array( 'post_type' => array( 'post', 'question', 'case', 'page' ), 'post_status' => 'private', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => Trust\\Demo\\Importer::META_ID ) ) );
 	foreach ( array( 'category', 'post_tag', 'service_type', 'industry', 'department', 'question_topic', 'nav_menu' ) as $tx ) {
 		$out[ $tx ] = count( get_terms( array( 'taxonomy' => $tx, 'hide_empty' => false, 'fields' => 'ids' ) ) );
 	}
@@ -69,6 +71,7 @@ async function statuses( paths ) {
 		check( 'Статьи (не меньше 21, есть пагинация блога), вопросы, 9 кейсов, отзывы, сотрудники, вакансии — все демо',
 			c.post[ 0 ] >= 21 && c.question[ 0 ] >= 21 && 9 === c.case[ 0 ] && c.review[ 0 ] >= 9 && 15 === c.team[ 0 ] && c.vacancy[ 0 ] >= 3,
 			JSON.stringify( c ) );
+		check( 'Скрытые записи «Проверка оформления» (статья, ответ, кейс, документ, страница) и «Все блоки» — 6, статус «Личное»', 6 === c.hidden, String( c.hidden ) );
 		const content = evalJson( `
 			$q = get_posts( array( 'post_type' => 'question', 'posts_per_page' => -1 ) );
 			$cases = get_posts( array( 'post_type' => 'case', 'posts_per_page' => -1 ) );
@@ -149,7 +152,7 @@ async function statuses( paths ) {
 		const c3 = counts();
 		const left = evalJson( `echo wp_json_encode( array( get_post_status( ${ own.page } ), get_post_status( ${ own.post } ), get_post_status( ${ own.vacancy } ) ) );` );
 		check( 'demo remove: удалены демо-записи, страницы, картинки, термины, меню, демо-авторы, настройки; главная снова показывает записи',
-			[ 'post', 'question', 'case', 'review', 'team', 'page', 'attachment' ].every( ( t ) => 0 === c3[ t ][ 0 ] ) && 0 === c3.nav_menu && 0 === c3.service_type && '' === c3.brand && 'posts' === c3.front && /Демо-контент удалён/.test( removed ),
+			[ 'post', 'question', 'case', 'review', 'team', 'page', 'attachment' ].every( ( t ) => 0 === c3[ t ][ 0 ] ) && 0 === c3.hidden && 0 === c3.nav_menu && 0 === c3.service_type && '' === c3.brand && 'posts' === c3.front && /Демо-контент удалён/.test( removed ),
 			JSON.stringify( c3 ) );
 		check( 'demo remove не трогает свои записи и оставляет демо-запись, изменённую вручную (в выводе — «Оставлены (изменены вручную)»)',
 			'publish' === left[ 0 ] && 'publish' === left[ 1 ] && 'publish' === left[ 2 ] && 1 === c3.vacancy[ 0 ] && removed.includes( `vacancy:${ own.key }` ),
