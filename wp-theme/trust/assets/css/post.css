@@ -205,16 +205,12 @@
 	max-width: var(--text-col);
 }
 
-/* Слева — содержание и «Нравится», закреплены под шапкой */
+/* Слева — содержание и «Нравится», закреплены под шапкой (общее .sticky-side, main.css) */
 .post-side {
-	position: sticky;
-	/* Под шапкой; когда она выезжает целиком — опускается под неё (--sticky-offset, main.css) */
-	top: calc(var(--sticky-offset) + 24px);
 	display: flex;
 	flex: 0 0 280px;
 	flex-direction: column;
 	gap: 12px;
-	transition: top 0.25s ease;
 }
 
 .post-toc {
@@ -469,7 +465,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.post-side,
 	.post-toc__fill,
 	.post-tocbar__chevron {
 		transition: none;
@@ -1146,63 +1141,10 @@ html:not(.js) .comments__more {
 
 /* ===== «Читайте также» ===== */
 
+/* Заголовок, кнопка «Все статьи» и их раскладка — общая секция .more-sec / .more-grid (main.css,
+   template-parts/more-section.php); здесь — отступы секции и карточки, которые листаются вбок */
 .post-related {
 	padding: var(--section-y) var(--gutter);
-}
-
-.post-related__inner {
-	display: flex;
-	flex-direction: column;
-	gap: 40px;
-	max-width: var(--content);
-	margin: 0 auto;
-}
-
-.post-related__top {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 20px;
-}
-
-.post-related__head {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-	max-width: var(--text-col);
-}
-
-.post-related__title {
-	margin: 0;
-	font-family: var(--f-display);
-	font-size: var(--fs-h2);
-	font-weight: 600;
-	line-height: 1.15;
-	letter-spacing: -0.01em;
-	color: var(--c-text);
-}
-
-.post-related__all {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	box-sizing: border-box;
-	min-height: 48px;
-	padding: 0 20px;
-	border: 1.5px solid var(--c-violet);
-	border-radius: var(--r-btn);
-	background: var(--c-white);
-	color: var(--c-violet-dark);
-	font-size: 15px;
-	font-weight: 600;
-	text-decoration: none;
-	transition: background 0.2s;
-}
-
-.post-related__all:hover {
-	background: var(--c-lavender-2);
-	color: var(--c-violet-dark);
 }
 
 /* Карточки — в ряд; на узком экране листаются вбок (карточка не уже 300 px). position — чтобы

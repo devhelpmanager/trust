@@ -16,6 +16,7 @@
 
 use Trust\Blog;
 use Trust\Icons;
+use Trust\Ru;
 use Trust\Template_Texts;
 
 defined( 'ABSPATH' ) || exit;
@@ -86,7 +87,7 @@ $trust_time   = Blog::reading_time( $trust_post );
 			</span>
 		<?php endif; ?>
 		<span class="post-feature__meta">
-			<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Blog::date( $trust_post ) ); ?></time>
+			<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Ru::date( get_post_timestamp( $trust_post ) ) ); ?></time>
 			<?php
 			/* translators: %d: минуты. */
 			echo Blog::stat( 'clock', sprintf( __( '%d мин чтения', 'trust' ), $trust_time ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- экранировано в Blog::stat().

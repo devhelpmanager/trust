@@ -17,6 +17,7 @@
 
 use Trust\Article;
 use Trust\Icons;
+use Trust\Ru;
 use Trust\Template_Texts;
 
 defined( 'ABSPATH' ) || exit;
@@ -57,7 +58,7 @@ if ( 'side' === $trust_view ) :
 		return;
 	}
 	?>
-	<aside class="post-side">
+	<aside class="post-side sticky-side">
 		<?php if ( $trust_toc ) : ?>
 			<nav class="post-toc" aria-label="<?php esc_attr_e( 'Содержание статьи', 'trust' ); ?>">
 				<div class="post-toc__head">
@@ -83,7 +84,7 @@ if ( 'side' === $trust_view ) :
 							)
 						);
 						?>
-						<span class="screen-reader-text"><?php esc_html_e( 'Комментарии:', 'trust' ); ?> </span><?php echo esc_html( Article::number( (int) $trust_comments ) ); ?>
+						<span class="screen-reader-text"><?php esc_html_e( 'Комментарии:', 'trust' ); ?> </span><?php echo esc_html( Ru::number( (int) $trust_comments ) ); ?>
 					</a>
 				<?php endif; ?>
 			</div>

@@ -60,7 +60,7 @@ while ( have_posts() ) :
 		<div class="doc__body">
 			<div class="doc__inner<?php echo $trust_has_toc ? ' doc__inner--toc' : ''; ?>">
 				<?php if ( $trust_has_toc ) : ?>
-					<nav class="doc-toc doc-toc--side" aria-label="<?php esc_attr_e( 'Содержание', 'trust' ); ?>" data-doc-toc>
+					<nav class="doc-toc doc-toc--side sticky-side" aria-label="<?php esc_attr_e( 'Содержание', 'trust' ); ?>" data-doc-toc>
 						<span class="doc-toc__title" aria-hidden="true"><?php esc_html_e( 'Содержание', 'trust' ); ?></span>
 						<?php $trust_toc( '' ); ?>
 					</nav>

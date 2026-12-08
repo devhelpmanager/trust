@@ -17,6 +17,7 @@
 use Trust\Article;
 use Trust\Blog;
 use Trust\Icons;
+use Trust\Ru;
 use Trust\Seo;
 use Trust\Template_Texts;
 
@@ -52,7 +53,7 @@ $trust_art  = TRUST_DIR . '/assets/art/post-hero.svg';
 			<ul class="post-hero__meta" aria-label="<?php esc_attr_e( 'О статье', 'trust' ); ?>">
 				<li>
 					<?php echo $trust_icon( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG из Icons::svg(). ?>
-					<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Blog::date( $trust_post ) ); ?></time>
+					<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Ru::date( get_post_timestamp( $trust_post ) ) ); ?></time>
 				</li>
 				<li>
 					<?php

@@ -1,12 +1,14 @@
 <?php
 /**
  * Секция «заголовок — карточки — кнопка „Все …“» (общая: «Похожие кейсы» на странице кейса,
- * «Другие ответы» на странице ответа). Стили — .more-sec и .more-grid в main.css: кнопка плоская,
- * справа от заголовка; где рядом не помещается — под карточками во всю ширину (правка заказчика).
+ * «Другие ответы» на странице ответа, «Читайте также» под статьёй, «Популярные статьи» на 404).
+ * Стили — .more-sec и .more-grid в main.css: кнопка плоская, справа от заголовка; где рядом не
+ * помещается — под карточками во всю ширину (правка заказчика).
  *
  * Аргументы ($args):
  * - class      — классы секции (фон, отступы — у страницы);
  * - title_id   — id заголовка;
+ * - eyebrow    — необязательный надзаголовок над H2 («Блог»);
  * - title      — заголовок (H2);
  * - url, label — кнопка «Все …» (пустой адрес — без кнопки);
  * - list_class — классы списка карточек;
@@ -25,6 +27,7 @@ $trust_args = wp_parse_args(
 	array(
 		'class'      => '',
 		'title_id'   => '',
+		'eyebrow'    => '',
 		'title'      => '',
 		'url'        => '',
 		'label'      => '',
@@ -36,7 +39,14 @@ $trust_args = wp_parse_args(
 ?>
 <section class="more-sec <?php echo esc_attr( $trust_args['class'] ); ?>" aria-labelledby="<?php echo esc_attr( $trust_args['title_id'] ); ?>">
 	<div class="more-grid">
-		<h2 class="section-title more-grid__title" id="<?php echo esc_attr( $trust_args['title_id'] ); ?>"><?php echo esc_html( $trust_args['title'] ); ?></h2>
+		<?php if ( '' !== $trust_args['eyebrow'] ) : ?>
+			<div class="section-head more-grid__title">
+				<span class="eyebrow"><?php echo esc_html( $trust_args['eyebrow'] ); ?></span>
+				<h2 class="section-title" id="<?php echo esc_attr( $trust_args['title_id'] ); ?>"><?php echo esc_html( $trust_args['title'] ); ?></h2>
+			</div>
+		<?php else : ?>
+			<h2 class="section-title more-grid__title" id="<?php echo esc_attr( $trust_args['title_id'] ); ?>"><?php echo esc_html( $trust_args['title'] ); ?></h2>
+		<?php endif; ?>
 		<ul class="more-grid__list <?php echo esc_attr( $trust_args['list_class'] ); ?>" aria-labelledby="<?php echo esc_attr( $trust_args['title_id'] ); ?>">
 			<?php echo $trust_args['items']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- карточки экранированы при сборке. ?>
 		</ul>

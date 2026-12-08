@@ -144,7 +144,7 @@ final class Tag_Page {
 			$parts[] = Article::count( $counts['posts'], 'posts' );
 		}
 		if ( $counts['answers'] ) {
-			$parts[] = Article::number( $counts['answers'] ) . "\u{00A0}" . Article::plural( $counts['answers'], array( 'ответ на вопрос', 'ответа на вопросы', 'ответов на вопросы' ) );
+			$parts[] = Ru::count( $counts['answers'], array( 'ответ на вопрос', 'ответа на вопросы', 'ответов на вопросы' ) );
 		}
 		/* translators: Связка двух частей: «4 статьи и 3 ответа на вопросы». */
 		return implode( ' ' . __( 'и', 'trust' ) . ' ', $parts );

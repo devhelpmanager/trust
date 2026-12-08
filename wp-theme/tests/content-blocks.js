@@ -361,7 +361,7 @@ async function compare( page, o ) {
 		const pp = await phone.newPage();
 		await pp.goto( PAGE, { waitUntil: 'networkidle' } );
 		await pp.locator( '.b-image__open' ).scrollIntoViewIfNeeded();
-		const hint = await pp.locator( '.b-image__zoom' ).evaluate( ( el ) => getComputedStyle( el ).opacity );
+		const hint = await pp.locator( '.b-image .zoom-badge' ).evaluate( ( el ) => getComputedStyle( el ).opacity );
 		await pp.locator( '.b-image__open' ).tap();
 		await pp.waitForTimeout( 600 );
 		const ph = await pp.evaluate( () => {

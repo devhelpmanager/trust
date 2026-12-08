@@ -194,7 +194,7 @@ final class Not_Found {
 		if ( ! $total ) {
 			return Template_Texts::get( 'search_none' );
 		}
-		$count = $total . ' ' . Article::plural( $total, array( __( 'материал', 'trust' ), __( 'материала', 'trust' ), __( 'материалов', 'trust' ) ) );
+		$count = $total . ' ' . Ru::plural( $total, array( __( 'материал', 'trust' ), __( 'материала', 'trust' ), __( 'материалов', 'trust' ) ) );
 		return str_replace( '{n}', $count, Template_Texts::get( 'search_found' ) );
 	}
 

@@ -16,7 +16,7 @@
 		"multiple": false
 	},
 	"style": [ "trust-filter", "trust-dropdown", "file:./style.css" ],
-	"viewScript": [ "trust-dropdown", "file:./view.js" ],
+	"viewScript": [ "trust-dropdown", "trust-ru", "file:./view.js" ],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "render.php",

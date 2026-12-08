@@ -15,6 +15,7 @@
 use Trust\Blocks;
 use Trust\Blog;
 use Trust\Icons;
+use Trust\Ru;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -105,7 +106,7 @@ $trust_title_id = Blocks::uid( $block, 'title' );
 				<?php foreach ( $trust_posts as $trust_post ) : ?>
 					<?php
 					$trust_rubric = Blog::rubric( $trust_post );
-					$trust_date   = Blog::date( $trust_post );
+					$trust_date   = Ru::date( get_post_timestamp( $trust_post ) );
 					$trust_iso    = get_the_date( 'c', $trust_post );
 					?>
 					<li>

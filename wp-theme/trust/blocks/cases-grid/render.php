@@ -98,7 +98,7 @@ $trust_cases       = array_map(
 	data-service="<?php echo esc_attr( $trust_service ); ?>" data-industry="<?php echo esc_attr( $trust_industry ); ?>"
 	data-index="<?php echo esc_attr( (string) wp_json_encode( $trust_cases ) ); ?>"
 	data-all-label="<?php echo esc_attr( $trust_all_label ); ?>" data-some-label="<?php echo esc_attr( $trust_some_label ); ?>" data-shown-label="<?php echo esc_attr( $trust_shown_label ); ?>"
-	data-words="<?php echo esc_attr( (string) wp_json_encode( array( __( 'кейс', 'trust' ), __( 'кейса', 'trust' ), __( 'кейсов', 'trust' ) ) ) ); ?>">
+	data-words="<?php echo esc_attr( (string) wp_json_encode( Cases_Grid::words() ) ); ?>">
 	<div class="b-cases__inner">
 		<h2 class="screen-reader-text" id="<?php echo esc_attr( $trust_uid ); ?>-title"><?php echo esc_html( Blocks::text( 'title', __( 'Кейсы', 'trust' ) ) ); ?></h2>
 

@@ -15,6 +15,7 @@
  */
 
 use Trust\Blog;
+use Trust\Ru;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -55,7 +56,7 @@ $trust_count  = (int) get_comments_number( $trust_post );
 				<span class="post-card__excerpt"><?php echo esc_html( get_the_excerpt( $trust_post ) ); ?></span>
 			<?php endif; ?>
 			<span class="post-card__meta">
-				<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Blog::date( $trust_post ) ); ?></time>
+				<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Ru::date( get_post_timestamp( $trust_post ) ) ); ?></time>
 				<?php if ( $trust_in_rub ) : ?>
 					<?php /* translators: %d: минуты. */ ?>
 					<span class="post-card__read"><?php echo esc_html( sprintf( __( '%d мин чтения', 'trust' ), Blog::reading_time( $trust_post ) ) ); ?></span>

@@ -34,7 +34,7 @@ $trust_arrow   = static fn( int $size ): string => Icons::svg(
 	)
 );
 ?>
-<aside class="tag-side" aria-label="<?php esc_attr_e( 'Ещё по теме', 'trust' ); ?>">
+<aside class="tag-side sticky-side" aria-label="<?php esc_attr_e( 'Ещё по теме', 'trust' ); ?>">
 	<?php if ( $trust_rubrics ) : ?>
 		<div class="tag-side__card">
 			<span class="tag-side__label" id="tag-rubrics-label"><?php echo esc_html( Template_Texts::get( 'tag_rubric' ) ); ?></span>

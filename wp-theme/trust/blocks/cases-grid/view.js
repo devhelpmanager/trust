@@ -26,14 +26,8 @@
 		const state = { service: root.dataset.service || '', industry: root.dataset.industry || '', total: 0, loaded: list.children.length };
 		let controller = null;
 
-		const word = ( n ) => {
-			const m10 = n % 10;
-			const m100 = n % 100;
-			if ( 1 === m10 && 11 !== m100 ) {
-				return `${ n } ${ words[ 0 ] }`;
-			}
-			return `${ n } ${ m10 >= 2 && m10 <= 4 && ( m100 < 12 || m100 > 14 ) ? words[ 1 ] : words[ 2 ] }`;
-		};
+		// Склонение — общее правило сайта (assets/js/ru.js, "trust-ru" в block.json).
+		const word = ( n ) => `${ n } ${ window.trustRu.plural( n, words ) }`;
 		const matches = ( item, service, industry ) => ( ! industry || item.n.includes( industry ) ) && ( ! service || item.s.includes( service ) );
 		const filtered = () => '' !== state.service || '' !== state.industry;
 		const withLead = () => featured && ! filtered();

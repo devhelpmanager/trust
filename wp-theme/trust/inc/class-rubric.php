@@ -154,7 +154,7 @@ final class Rubric {
 		$latest = $query->posts[0] ?? null;
 		return array(
 			'count'   => (int) $query->found_posts,
-			'updated' => $latest ? Blog::date( $latest ) : '',
+			'updated' => $latest ? Ru::date( get_post_timestamp( $latest ) ) : '',
 		);
 	}
 

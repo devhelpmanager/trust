@@ -20,6 +20,7 @@ use Trust\Article;
 use Trust\Comments;
 use Trust\Forms;
 use Trust\Icons;
+use Trust\Ru;
 use Trust\Template_Texts;
 
 defined( 'ABSPATH' ) || exit;
@@ -84,7 +85,7 @@ $trust_person = static function ( string $uid ) use ( $trust_error, $trust_me ):
 <section class="post-comments" aria-labelledby="comments">
 	<h2 class="post-comments__title" id="comments">
 		<?php echo esc_html( Template_Texts::get( 'post_comments' ) ); ?>
-		<span class="post-comments__count"><?php echo esc_html( Article::number( $trust_total ) ); ?></span>
+		<span class="post-comments__count"><?php echo esc_html( Ru::number( $trust_total ) ); ?></span>
 	</h2>
 
 	<?php if ( $trust_open ) : ?>
@@ -151,7 +152,7 @@ $trust_person = static function ( string $uid ) use ( $trust_error, $trust_me ):
 			<button type="button" class="comments__more" data-comments-more aria-controls="comments-list">
 				<?php
 				/* translators: 1: число, 2: «комментарий», «комментария» или «комментариев». */
-				echo esc_html( sprintf( __( 'Показать ещё %1$s %2$s', 'trust' ), Article::number( $trust_more ), Article::plural( $trust_more, Article::FORMS['comments'] ) ) );
+				echo esc_html( sprintf( __( 'Показать ещё %1$s %2$s', 'trust' ), Ru::number( $trust_more ), Ru::plural( $trust_more, Article::FORMS['comments'] ) ) );
 				?>
 			</button>
 		<?php endif; ?>

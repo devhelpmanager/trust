@@ -120,7 +120,7 @@ function state( page ) {
 				return r && {
 					eyebrow: text( r.querySelector( '.eyebrow' ) ),
 					h2: text( r.querySelector( 'h2' ) ),
-					all: [ text( r.querySelector( '.post-related__all' ) ), new URL( r.querySelector( '.post-related__all' ).href ).pathname ],
+					all: [ text( r.querySelector( '.more-grid__all' ) ), new URL( r.querySelector( '.more-grid__all' ).href ).pathname ],
 					cards: [ ...r.querySelectorAll( '.post-card' ) ].map( ( a ) => [ text( a.querySelector( 'h3' ) ), new URL( a.href ).pathname ] ),
 				};
 			} )(),

@@ -122,7 +122,7 @@ $trust_pad      = static fn( int $n ): string => str_pad( (string) $n, 2, '0', S
 						if ( '' !== $trust_full ) {
 							$trust_alt_text = '' !== $trust_slide['alt'] ? $trust_slide['alt'] : trim( (string) get_post_meta( $trust_slide['image'], '_wp_attachment_image_alt', true ) );
 							printf(
-								'<a class="b-carousel__open" href="%s" data-trust-lightbox data-lightbox-caption="%s" aria-label="%s" draggable="false">',
+								'<a class="b-carousel__open zoom-host" href="%s" data-trust-lightbox data-lightbox-caption="%s" aria-label="%s" draggable="false">',
 								esc_url( $trust_full ),
 								esc_attr( $trust_slide['title'] ),
 								esc_attr(
@@ -135,7 +135,7 @@ $trust_pad      = static fn( int $n ): string => str_pad( (string) $n, 2, '0', S
 						}
 						echo $trust_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- разметка wp_get_attachment_image().
 						if ( '' !== $trust_full ) {
-							echo '<span class="b-carousel__zoom" aria-hidden="true">';
+							echo '<span class="zoom-badge" aria-hidden="true">';
 							Icons::render( 'expand', array( 'size' => 20 ) );
 							echo '</span></a>';
 						}

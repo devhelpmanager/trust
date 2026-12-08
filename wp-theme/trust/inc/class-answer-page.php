@@ -52,13 +52,15 @@ final class Answer_Page {
 	}
 
 	/**
-	 * Стили страницы ответа и карточек «Других ответов» (просмотр картинок на весь экран
-	 * подключают сами картинки, Content::zoom()).
+	 * Стили: тёмная карточка вопроса — общая карточка первых экранов (trust-hero), страница ответа
+	 * (trust-answer) и карточки «Других ответов» (просмотр картинок на весь экран подключают сами
+	 * картинки, Content::zoom()).
 	 */
 	public static function enqueue(): void {
 		if ( ! is_singular( 'question' ) ) {
 			return;
 		}
+		wp_enqueue_style( 'trust-hero' );
 		wp_enqueue_style( 'trust-answer', Assets::url( 'assets/css/answer.css' ), array( 'trust-main', 'trust-content' ), Assets::version( 'assets/css/answer.css' ) );
 		// Карточки «Других ответов» — из блока «Ответы SEO-специалистов»: его стили.
 		$list = \WP_Block_Type_Registry::get_instance()->get_registered( 'trust/answers-list' );

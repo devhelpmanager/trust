@@ -28,19 +28,16 @@
 
 /* ===== Содержание ===== */
 
+/* Закреплено под шапкой — общее .sticky-side (main.css); длинное содержание листается внутри */
 .doc-toc--side {
-	position: sticky;
-	top: calc(var(--sticky-offset) + 24px);
 	flex: 0 0 290px;
 	box-sizing: border-box;
 	max-height: calc(100vh - var(--sticky-offset) - 48px);
-	transition: top 0.25s ease, max-height 0.25s ease;
 	overflow: auto;
 	padding: 22px 14px 22px 18px;
 	border: 1px solid var(--c-border);
 	border-radius: var(--r-card-lg);
 	background: var(--c-white);
-	transition: top 0.25s ease;
 }
 
 .doc-toc__title {

@@ -42,19 +42,8 @@
 
 	// ---------- Числа и склонения ----------
 
-	const number = ( n ) => String( n ).replace( /\B(?=(\d{3})+(?!\d))/g, ' ' );
-
-	function plural( n, forms ) {
-		const n10 = Math.abs( n ) % 10;
-		const n100 = Math.abs( n ) % 100;
-		if ( 1 === n10 && 11 !== n100 ) {
-			return forms[ 0 ];
-		}
-		if ( n10 >= 2 && n10 <= 4 && ( n100 < 12 || n100 > 14 ) ) {
-			return forms[ 1 ];
-		}
-		return forms[ 2 ];
-	}
+	// Разряды и склонение — общие правила сайта (assets/js/ru.js, зависимость trust-ru).
+	const { number, plural } = window.trustRu;
 
 	function setCount( kind, n ) {
 		if ( 'number' !== typeof n ) {

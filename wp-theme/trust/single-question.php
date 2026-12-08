@@ -21,6 +21,7 @@ use Trust\Breadcrumbs;
 use Trust\Content;
 use Trust\Icons;
 use Trust\Page_Types;
+use Trust\Ru;
 use Trust\Seo;
 use Trust\Template_Texts;
 
@@ -57,12 +58,13 @@ get_header();
 	<?php Breadcrumbs::render(); ?>
 </div>
 
-<section class="q-hero" aria-labelledby="q-title">
-	<div class="q-hero__card">
-		<span class="q-hero__circle q-hero__circle--top" aria-hidden="true"></span>
-		<span class="q-hero__circle q-hero__circle--bottom" aria-hidden="true"></span>
+<?php // Тёмная карточка — общая карточка первых экранов (assets/css/hero.css); свои — рисунок, плашки, H1, вопрос. ?>
+<section class="q-hero hero-sec" aria-labelledby="q-title">
+	<div class="q-hero__card hero-box">
+		<span class="hero-circle hero-circle--top" aria-hidden="true"></span>
+		<span class="hero-circle hero-circle--bottom" aria-hidden="true"></span>
 		<?php get_template_part( 'template-parts/question/hero-art' ); ?>
-		<div class="q-hero__text">
+		<div class="q-hero__text hero-in">
 			<div class="q-hero__badges">
 				<span class="q-hero__badge">
 					<?php
@@ -96,7 +98,7 @@ get_header();
 					<?php if ( '' !== $trust_asker ) : ?>
 						<span class="q-hero__name"><?php echo esc_html( $trust_asker ); ?></span>
 					<?php endif; ?>
-					<span class="q-hero__date"><?php echo esc_html( Template_Texts::get( 'answer_asked' ) ); ?> <time datetime="<?php echo esc_attr( $trust_asked ); ?>"><?php echo esc_html( Answers_List::date_text( $trust_asked ) ); ?></time></span>
+					<span class="q-hero__date"><?php echo esc_html( Template_Texts::get( 'answer_asked' ) ); ?> <time datetime="<?php echo esc_attr( $trust_asked ); ?>"><?php echo esc_html( Ru::date( $trust_asked ) ); ?></time></span>
 				</span>
 			</div>
 		</div>
@@ -147,7 +149,7 @@ get_header();
 					);
 					echo esc_html( Template_Texts::get( 'answer_date' ) );
 					?>
-					<time datetime="<?php echo esc_attr( $trust_answered ); ?>"><?php echo esc_html( Answers_List::date_text( $trust_answered ) ); ?></time>
+					<time datetime="<?php echo esc_attr( $trust_answered ); ?>"><?php echo esc_html( Ru::date( $trust_answered ) ); ?></time>
 				</span>
 				<?php
 				// Правка заказчика: теги ответа — сразу после автора, перед текстом (ссылки на страницы тегов).

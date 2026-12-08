@@ -6,43 +6,8 @@
 
 /* ===== Карточка вопроса ===== */
 
-.q-hero {
-	padding: 0 var(--gutter);
-	background: var(--c-white);
-}
-
-.q-hero__card {
-	position: relative;
-	isolation: isolate;
-	overflow: hidden;
-	max-width: var(--content);
-	margin: 0 auto;
-	border-radius: 28px;
-	background: var(--c-indigo);
-	color: var(--c-white);
-}
-
-.q-hero__circle {
-	position: absolute;
-	z-index: -1;
-	border-radius: 50%;
-}
-
-.q-hero__circle--top {
-	top: -170px;
-	right: -150px;
-	width: 460px;
-	height: 460px;
-	background: #25215C;
-}
-
-.q-hero__circle--bottom {
-	bottom: -110px;
-	left: -70px;
-	width: 240px;
-	height: 240px;
-	background: #23205A;
-}
+/* Карточка, круги, отступы и вид на телефоне — общая карточка первых экранов (assets/css/hero.css:
+   .hero-sec, .hero-box, .hero-circle, .hero-in). Здесь — только своё: рисунок, плашки, H1, вопрос. */
 
 /* Рисунок справа — только на широком экране */
 .q-hero__art {
@@ -61,14 +26,12 @@
 }
 
 .q-hero__text {
-	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 22px;
 	box-sizing: border-box;
 	width: 100%;
 	max-width: 860px;
-	padding: clamp(28px, 5vw, 56px);
 }
 
 @media (max-width: 1279px) {
@@ -327,15 +290,6 @@ a.answer__name:hover {
 	min-width: 0;
 }
 
-@media (min-width: 1024px) {
-	/* Под шапкой; когда она выезжает целиком — опускается под неё (--sticky-offset, main.css) */
-	.answer-aside {
-		position: sticky;
-		top: calc(var(--sticky-offset, 0px) + 24px);
-		transition: top 0.25s ease;
-	}
-}
-
 .answer-aside__card {
 	padding: 22px 22px 14px;
 	border: 1px solid var(--c-border);
@@ -431,18 +385,6 @@ a.answer__name:hover {
 /* ===== Телефон ===== */
 
 @media (max-width: 640px) {
-	.q-hero {
-		padding: 0;
-	}
-
-	.q-hero__card {
-		border-radius: 0;
-	}
-
-	.q-hero__text {
-		padding: 32px 20px;
-	}
-
 	.q-hero__question {
 		font-size: 16px;
 	}

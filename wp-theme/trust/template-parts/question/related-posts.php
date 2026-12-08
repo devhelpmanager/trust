@@ -22,7 +22,7 @@ if ( ! $trust_posts ) {
 $trust_blog = (int) get_option( 'page_for_posts' );
 $trust_blog = $trust_blog && 'publish' === get_post_status( $trust_blog ) ? (string) get_permalink( $trust_blog ) : '';
 ?>
-<aside class="answer-aside" aria-labelledby="related-title">
+<aside class="answer-aside sticky-side" aria-labelledby="related-title">
 	<div class="answer-aside__card">
 		<h2 class="answer-aside__title" id="related-title"><?php echo esc_html( Template_Texts::get( 'answer_related' ) ); ?></h2>
 		<ul class="answer-aside__list">

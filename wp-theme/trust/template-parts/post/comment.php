@@ -10,10 +10,10 @@
  * @package Trust
  */
 
-use Trust\Article;
 use Trust\Blog;
 use Trust\Comments;
 use Trust\Icons;
+use Trust\Ru;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,6 +27,7 @@ $trust_reply   = ! empty( $args['reply'] );
 $trust_replies = (array) ( $args['replies'] ?? array() );
 $trust_avatar  = Comments::avatar( $trust_comment, $trust_post );
 $trust_class   = trim( 'comment ' . ( $trust_reply ? 'comment--reply ' : '' ) . ( $args['class'] ?? '' ) );
+$trust_time    = (int) strtotime( $trust_comment->comment_date_gmt . ' UTC' );
 ?>
 <li class="<?php echo esc_attr( $trust_class ); ?>" id="comment-<?php echo esc_attr( (string) $trust_id ); ?>">
 	<span class="comment__avatar<?php echo $trust_avatar['author'] ? ' comment__avatar--author' : ''; ?>" aria-hidden="true" style="--avatar-bg: <?php echo esc_attr( $trust_avatar['bg'] ); ?>; --avatar-fg: <?php echo esc_attr( $trust_avatar['fg'] ); ?>"><?php echo esc_html( $trust_avatar['initials'] ); ?></span>
@@ -36,7 +37,7 @@ $trust_class   = trim( 'comment ' . ( $trust_reply ? 'comment--reply ' : '' ) . 
 			<?php if ( $trust_avatar['author'] ) : ?>
 				<span class="comment__badge"><?php esc_html_e( 'Автор', 'trust' ); ?></span>
 			<?php endif; ?>
-			<time class="comment__date" datetime="<?php echo esc_attr( (string) wp_date( 'Y-m-d', (int) strtotime( $trust_comment->comment_date_gmt . ' UTC' ) ) ); ?>"><?php echo esc_html( Comments::date( $trust_comment ) ); ?></time>
+			<time class="comment__date" datetime="<?php echo esc_attr( (string) wp_date( 'Y-m-d', $trust_time ) ); ?>"><?php echo esc_html( Ru::date( $trust_time ) ); ?></time>
 		</div>
 		<div class="comment__text"><?php comment_text( $trust_comment ); ?></div>
 		<?php if ( Blog::show_likes() || ( ! $trust_reply && ! empty( $args['open'] ) ) ) : ?>
@@ -54,7 +55,7 @@ $trust_class   = trim( 'comment ' . ( $trust_reply ? 'comment--reply ' : '' ) . 
 						);
 						?>
 						<span class="screen-reader-text"><?php esc_html_e( 'Нравится:', 'trust' ); ?> </span>
-						<span data-comment-likes><?php echo esc_html( Article::number( Comments::likes( $trust_comment ) ) ); ?></span>
+						<span data-comment-likes><?php echo esc_html( Ru::number( Comments::likes( $trust_comment ) ) ); ?></span>
 					</button>
 				<?php endif; ?>
 				<?php if ( ! $trust_reply && ! empty( $args['open'] ) ) : ?>

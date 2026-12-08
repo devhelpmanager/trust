@@ -378,20 +378,20 @@ final class Cases_Grid {
 	}
 
 	/**
+	 * Формы слова «кейс» для склонения (Trust\Ru::plural(); скрипт блока «Кейсы» получает их в data-words).
+	 *
+	 * @return string[]
+	 */
+	public static function words(): array {
+		return array( __( 'кейс', 'trust' ), __( 'кейса', 'trust' ), __( 'кейсов', 'trust' ) );
+	}
+
+	/**
 	 * «1 кейс», «2 кейса», «5 кейсов».
 	 *
 	 * @param int $n Число.
 	 */
 	public static function word( int $n ): string {
-		$mod10  = $n % 10;
-		$mod100 = $n % 100;
-		if ( 1 === $mod10 && 11 !== $mod100 ) {
-			$word = __( 'кейс', 'trust' );
-		} elseif ( $mod10 >= 2 && $mod10 <= 4 && ( $mod100 < 12 || $mod100 > 14 ) ) {
-			$word = __( 'кейса', 'trust' );
-		} else {
-			$word = __( 'кейсов', 'trust' );
-		}
-		return $n . ' ' . $word;
+		return $n . ' ' . Ru::plural( $n, self::words() );
 	}
 }

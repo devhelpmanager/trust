@@ -18,6 +18,7 @@ use Trust\Article;
 use Trust\Breadcrumbs;
 use Trust\Comments;
 use Trust\Content;
+use Trust\Ru;
 use Trust\Template_Texts;
 
 defined( 'ABSPATH' ) || exit;
@@ -33,7 +34,7 @@ $trust_toc      = $trust_content['toc'];
 if ( null !== $trust_comments ) {
 	$trust_toc[] = array(
 		'id'    => 'comments',
-		'title' => Template_Texts::get( 'post_comments' ) . ' · ' . Article::number( $trust_comments ),
+		'title' => Template_Texts::get( 'post_comments' ) . ' · ' . Ru::number( $trust_comments ),
 	);
 }
 

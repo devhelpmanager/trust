@@ -153,11 +153,8 @@
 
 /* Карточки материалов — общий файл assets/css/materials.css (тег, поиск) */
 
-/* Боковая колонка: на компьютере едет вместе со страницей */
+/* Боковая колонка: на компьютере едет вместе со страницей (общее .sticky-side, main.css) */
 .tag-side {
-	position: sticky;
-	top: calc(var(--sticky-offset, 0px) + 24px);
-	transition: top 0.25s ease;
 	display: flex;
 	flex: 1 1 300px;
 	flex-direction: column;
@@ -326,8 +323,9 @@
 
 /* ===== Адаптив (как в макете) ===== */
 
-@media (max-width: 1023px), (max-height: 760px) {
-	.tag-side {
+/* Колонка тега выше невысокого экрана — не закрепляется, иначе её низ не увидеть */
+@media (max-height: 760px) {
+	.tag-side.sticky-side {
 		position: static;
 	}
 }

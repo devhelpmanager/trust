@@ -192,7 +192,7 @@ async function compare( page, name, width, theme, mock ) {
 		// Выбрана «Видимость». График открывается на весь экран (правка заказчика, как скриншоты в «Карусели кейсов»).
 		const zoom = await page.evaluate( () => {
 			const a = document.querySelector( '.b-case-results__panel.is-active .b-case-results__open' );
-			return a ? [ a.hasAttribute( 'data-trust-lightbox' ), /case-visibility\.jpg$/.test( a.getAttribute( 'href' ) ), a.getAttribute( 'aria-label' ), !! a.querySelector( '.b-case-results__zoom[aria-hidden="true"] svg' ), getComputedStyle( a ).cursor ] : null;
+			return a ? [ a.hasAttribute( 'data-trust-lightbox' ), /case-visibility\.jpg$/.test( a.getAttribute( 'href' ) ), a.getAttribute( 'aria-label' ), !! a.querySelector( '.zoom-badge[aria-hidden="true"] svg' ), getComputedStyle( a ).cursor ] : null;
 		} );
 		await page.locator( '.b-case-results__panel.is-active .b-case-results__open' ).click();
 		await page.waitForSelector( 'dialog.lightbox[open]', { timeout: 5000 } ).catch( () => {} );

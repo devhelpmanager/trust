@@ -136,19 +136,6 @@ final class Answers_List {
 	}
 
 	/**
-	 * Дата по-русски: «2026-11-06» → «6 ноября 2026» (месяцы — Trust\Blog::MONTHS).
-	 *
-	 * @param string $date Дата Y-m-d.
-	 */
-	public static function date_text( string $date ): string {
-		$parts = array_map( 'intval', explode( '-', $date ) );
-		if ( 3 !== count( $parts ) ) {
-			return $date;
-		}
-		return $parts[2] . ' ' . Blog::MONTHS[ max( 1, min( 12, $parts[1] ) ) - 1 ] . ' ' . $parts[0];
-	}
-
-	/**
 	 * Карточка ответа: тема, «Спрашивает Имя», вопрос (H3), начало ответа, специалист (инициалы,
 	 * имя), «ответ от» дата, «Читать ответ» (не помещается рядом с именем — «Ответ», затем только
 	 * стрелка; style.css). Вся карточка — ссылка на ответ.
@@ -188,7 +175,7 @@ final class Answers_List {
 		if ( $expert ) {
 			$html .= '<span class="b-answers__name">' . esc_html( get_the_title( $expert ) ) . '</span>';
 		}
-		$html .= '<span class="b-answers__date">' . esc_html( $labels['answered'] ) . ' <time datetime="' . esc_attr( $date ) . '">' . esc_html( self::date_text( $date ) ) . '</time></span>';
+		$html .= '<span class="b-answers__date">' . esc_html( $labels['answered'] ) . ' <time datetime="' . esc_attr( $date ) . '">' . esc_html( Ru::date( $date ) ) . '</time></span>';
 		$html .= '</span><span class="b-answers__more" aria-hidden="true">';
 		// Варианты от короткого к длинному: виден самый длинный, что помещается рядом с именем.
 		foreach ( array_unique( array( '', (string) ( $labels['short'] ?? '' ), (string) $labels['more'] ) ) as $label ) {

@@ -5,7 +5,7 @@
  * Данные первого экрана, карточки «О проекте» и «Похожих кейсов». Разделы кейса — блоки
  * (Trust\Case_Blocks, шаг 4.17). Общие элементы берутся из общих источников: тёмная карточка и
  * цифры первого экрана — assets/css/hero.css, карточки похожих кейсов — Trust\Cases_Grid::card()
- * (как в портфолио), команда — Trust\Cases::members(), склонение — Trust\Article::plural().
+ * (как в портфолио), команда — Trust\Cases::members(), склонение — Trust\Ru::plural().
  *
  * @package Trust
  */
@@ -62,11 +62,11 @@ final class Case_Page {
 	 * @param int $id Кейс.
 	 */
 	public static function period( int $id ): string {
-		$start = Blog::month_year( (string) get_post_meta( $id, 'trust_start', true ) );
+		$start = Ru::month_year( (string) get_post_meta( $id, 'trust_start', true ) );
 		if ( '' === $start ) {
 			return '';
 		}
-		$end = Blog::month_year( (string) get_post_meta( $id, 'trust_end', true ) );
+		$end = Ru::month_year( (string) get_post_meta( $id, 'trust_end', true ) );
 		return $start . ' — ' . ( '' !== $end ? $end : Template_Texts::get( 'case_now' ) );
 	}
 
@@ -123,7 +123,7 @@ final class Case_Page {
 	 * @param int $n Число.
 	 */
 	public static function people( int $n ): string {
-		return $n . ' ' . Article::plural( $n, array( __( 'человек', 'trust' ), __( 'человека', 'trust' ), __( 'человек', 'trust' ) ) );
+		return $n . ' ' . Ru::plural( $n, array( __( 'человек', 'trust' ), __( 'человека', 'trust' ), __( 'человек', 'trust' ) ) );
 	}
 
 	/**

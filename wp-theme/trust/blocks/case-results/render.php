@@ -62,7 +62,7 @@ Case_Blocks::head( $trust_title_id, __( 'Что получилось', 'trust' )
 			$trust_full = $is_preview ? '' : (string) wp_get_attachment_image_url( $trust_image, 'full' );
 			if ( '' !== $trust_full ) {
 				printf(
-					'<a class="b-case-results__open" href="%s" data-trust-lightbox data-lightbox-caption="%s" aria-label="%s">',
+					'<a class="b-case-results__open zoom-host" href="%s" data-trust-lightbox data-lightbox-caption="%s" aria-label="%s">',
 					esc_url( $trust_full ),
 					esc_attr( trim( (string) ( $trust_tab['label'] ?? '' ) ) ),
 					/* translators: %s: описание графика (alt). */
@@ -71,7 +71,7 @@ Case_Blocks::head( $trust_title_id, __( 'Что получилось', 'trust' )
 			}
 			echo $trust_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image().
 			if ( '' !== $trust_full ) {
-				echo '<span class="b-case-results__zoom" aria-hidden="true">';
+				echo '<span class="zoom-badge" aria-hidden="true">';
 				Icons::render( 'expand', array( 'size' => 20 ) );
 				echo '</span></a>';
 			}

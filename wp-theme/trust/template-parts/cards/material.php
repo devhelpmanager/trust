@@ -18,6 +18,7 @@ use Trust\Answers_List;
 use Trust\Blog;
 use Trust\Cases_Grid;
 use Trust\Icons;
+use Trust\Ru;
 use Trust\Template_Texts;
 
 defined( 'ABSPATH' ) || exit;
@@ -102,7 +103,7 @@ $trust_excerpt   = static function ( WP_Post $post ): string {
 					<span class="material__text"><?php echo esc_html( $trust_text ); ?></span>
 				<?php endif; ?>
 				<span class="material__meta">
-					<time datetime="<?php echo esc_attr( $trust_date ); ?>"><?php echo esc_html( Answers_List::date_text( $trust_date ) ); ?></time>
+					<time datetime="<?php echo esc_attr( $trust_date ); ?>"><?php echo esc_html( Ru::date( $trust_date ) ); ?></time>
 					<?php if ( '' !== $trust_expert ) : ?>
 						<span><?php echo esc_html( Template_Texts::get( 'tag_answered_by' ) . ' ' . $trust_expert ); ?></span>
 					<?php endif; ?>
@@ -140,7 +141,7 @@ $trust_excerpt   = static function ( WP_Post $post ): string {
 					<span class="material__text"><?php echo esc_html( get_the_excerpt( $trust_post ) ); ?></span>
 				<?php endif; ?>
 				<span class="material__meta">
-					<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Blog::date( $trust_post ) ); ?></time>
+					<time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d', $trust_post ) ); ?>"><?php echo esc_html( Ru::date( get_post_timestamp( $trust_post ) ) ); ?></time>
 					<?php /* translators: %d: минуты. */ ?>
 					<span><?php echo esc_html( sprintf( __( '%d мин чтения', 'trust' ), Blog::reading_time( $trust_post ) ) ); ?></span>
 				</span>

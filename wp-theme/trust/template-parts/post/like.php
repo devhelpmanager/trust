@@ -9,9 +9,9 @@
  * @package Trust
  */
 
-use Trust\Article;
 use Trust\Blog;
 use Trust\Icons;
+use Trust\Ru;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,5 +31,5 @@ if ( ! $trust_post instanceof WP_Post || ! Blog::show_likes() ) {
 	);
 	?>
 	<span class="screen-reader-text"><?php esc_html_e( 'Нравится:', 'trust' ); ?> </span>
-	<span data-post-count="likes-number"><?php echo esc_html( Article::number( Blog::likes( $trust_post ) ) ); ?></span>
+	<span data-post-count="likes-number"><?php echo esc_html( Ru::number( Blog::likes( $trust_post ) ) ); ?></span>
 </button>

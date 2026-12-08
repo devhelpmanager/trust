@@ -121,16 +121,7 @@ final class Team {
 	 * @param int $years Число лет.
 	 */
 	public static function years_word( int $years ): string {
-		$mod10  = $years % 10;
-		$mod100 = $years % 100;
-
-		if ( 1 === $mod10 && 11 !== $mod100 ) {
-			return 'год';
-		}
-		if ( $mod10 >= 2 && $mod10 <= 4 && ( $mod100 < 12 || $mod100 > 14 ) ) {
-			return 'года';
-		}
-		return 'лет';
+		return Ru::plural( $years, array( 'год', 'года', 'лет' ) );
 	}
 
 	/**

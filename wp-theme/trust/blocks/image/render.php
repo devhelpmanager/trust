@@ -67,7 +67,7 @@ if ( '' === $trust_img && ! $is_preview ) {
 		<div class="b-image__frame">
 			<?php if ( '' !== $trust_img ) : ?>
 				<?php if ( $trust_open ) : ?>
-					<a class="b-image__open" href="<?php echo esc_url( $trust_full ); ?>" data-trust-lightbox<?php echo $trust_mobile_src ? ' data-full-mobile="' . esc_url( $trust_mobile_src[0] ) . '"' : ''; ?> aria-label="<?php echo esc_attr( $trust_zoom ); ?>">
+					<a class="b-image__open zoom-host" href="<?php echo esc_url( $trust_full ); ?>" data-trust-lightbox<?php echo $trust_mobile_src ? ' data-full-mobile="' . esc_url( $trust_mobile_src[0] ) . '"' : ''; ?> aria-label="<?php echo esc_attr( $trust_zoom ); ?>">
 				<?php endif; ?>
 				<picture>
 					<?php if ( $trust_mobile ) : ?>
@@ -76,7 +76,7 @@ if ( '' === $trust_img && ! $is_preview ) {
 					<?php echo $trust_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(). ?>
 				</picture>
 				<?php if ( $trust_open ) : ?>
-						<span class="b-image__zoom" aria-hidden="true"><?php Icons::render( 'expand', array( 'size' => 20 ) ); ?></span>
+						<span class="zoom-badge" aria-hidden="true"><?php Icons::render( 'expand', array( 'size' => 20 ) ); ?></span>
 					</a>
 				<?php endif; ?>
 			<?php else : ?>

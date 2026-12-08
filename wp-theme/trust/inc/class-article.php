@@ -45,7 +45,7 @@ final class Article {
 		wp_enqueue_script(
 			'trust-post',
 			Assets::url( 'assets/js/post.js' ),
-			array(),
+			array( 'trust-ru' ),
 			Assets::version( 'assets/js/post.js' ),
 			array(
 				'strategy'  => 'defer',
@@ -198,39 +198,12 @@ final class Article {
 	}
 
 	/**
-	 * Русское склонение: 1 просмотр, 2 просмотра, 5 просмотров (не зависит от языковых файлов).
-	 *
-	 * @param int      $n     Число.
-	 * @param string[] $forms Формы: для 1, для 2–4, для 5–20.
-	 */
-	public static function plural( int $n, array $forms ): string {
-		$n10  = abs( $n ) % 10;
-		$n100 = abs( $n ) % 100;
-		if ( 1 === $n10 && 11 !== $n100 ) {
-			return $forms[0];
-		}
-		if ( $n10 >= 2 && $n10 <= 4 && ( $n100 < 12 || $n100 > 14 ) ) {
-			return $forms[1];
-		}
-		return $forms[2];
-	}
-
-	/**
 	 * Счётчик словами: «1 248 просмотров», «1 лайк».
 	 *
 	 * @param int    $n    Число.
 	 * @param string $kind views, likes, comments или posts.
 	 */
 	public static function count( int $n, string $kind ): string {
-		return self::number( $n ) . "\u{00A0}" . self::plural( $n, self::FORMS[ $kind ] );
-	}
-
-	/**
-	 * Число с пробелом между разрядами: «1 248» (неразрывный пробел).
-	 *
-	 * @param int $n Число.
-	 */
-	public static function number( int $n ): string {
-		return number_format( $n, 0, ',', "\u{00A0}" );
+		return Ru::count( $n, self::FORMS[ $kind ] );
 	}
 }

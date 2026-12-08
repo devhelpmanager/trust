@@ -54,6 +54,17 @@ final class Assets {
 		wp_register_style( 'trust-blog', self::url( 'assets/css/blog.css' ), array( 'trust-main' ), self::version( 'assets/css/blog.css' ) );
 		wp_register_style( 'trust-materials', self::url( 'assets/css/materials.css' ), array( 'trust-main' ), self::version( 'assets/css/materials.css' ) );
 		wp_register_style( 'trust-not-found', self::url( 'assets/css/not-found.css' ), array( 'trust-main' ), self::version( 'assets/css/not-found.css' ) );
+		// Склонение и разряды в скриптах — те же правила, что Trust\Ru (статья, «Кейсы»).
+		wp_register_script(
+			'trust-ru',
+			self::url( 'assets/js/ru.js' ),
+			array(),
+			self::version( 'assets/js/ru.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 	}
 
 	/**

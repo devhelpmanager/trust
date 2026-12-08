@@ -396,16 +396,6 @@ final class Comments {
 	}
 
 	/**
-	 * Дата комментария по-русски: «6 ноября 2026».
-	 *
-	 * @param \WP_Comment $comment Комментарий.
-	 */
-	public static function date( \WP_Comment $comment ): string {
-		$time = strtotime( $comment->comment_date_gmt . ' UTC' );
-		return $time ? wp_date( 'j', $time ) . ' ' . Blog::MONTHS[ (int) wp_date( 'n', $time ) - 1 ] . ' ' . wp_date( 'Y', $time ) : '';
-	}
-
-	/**
 	 * Сколько комментариев в ветках (с ответами).
 	 *
 	 * @param array $threads Ветки из tree().

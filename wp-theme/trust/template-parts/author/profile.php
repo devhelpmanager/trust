@@ -13,6 +13,7 @@
 use Trust\Article;
 use Trust\Breadcrumbs;
 use Trust\Icons;
+use Trust\Ru;
 use Trust\Template_Texts;
 
 defined( 'ABSPATH' ) || exit;
@@ -23,7 +24,7 @@ if ( empty( $trust_profile['name'] ) ) {
 }
 $trust_stats = array();
 if ( $trust_profile['posts'] > 0 ) {
-	$trust_stats[] = array( Article::number( $trust_profile['posts'] ), Article::plural( $trust_profile['posts'], Article::FORMS['posts'] ) . ' ' . __( 'в блоге', 'trust' ) );
+	$trust_stats[] = array( Ru::number( $trust_profile['posts'] ), Ru::plural( $trust_profile['posts'], Article::FORMS['posts'] ) . ' ' . __( 'в блоге', 'trust' ) );
 }
 if ( null !== $trust_profile['years'] ) {
 	$trust_stats[] = array( (string) $trust_profile['years'], $trust_profile['years_label'] );
