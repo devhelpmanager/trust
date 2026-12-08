@@ -187,12 +187,13 @@ async function save( page ) {
 				return apply_filters( 'allowed_block_types_all', true, new WP_Block_Editor_Context( array( 'post' => $post ) ) );
 			};
 			echo wp_json_encode( array( 'post' => $list( 'post' ), 'question' => $list( 'question' ), 'case' => $list( 'case' ), 'page' => $list( 'page' ) ) );` );
-		check( 'Статьи: текстовые блоки, «Видео», «Картинка», «Оповещение», «Статьи из блога», «Как бы поступил я»; без блоков страниц',
-			[ 'core/paragraph', 'core/table', 'trust/video', 'trust/image', 'trust/notice', 'trust/posts', 'trust/how-i-would', 'core/block' ].every( ( b ) => lists.post.includes( b ) ) &&
-			! lists.post.includes( 'trust/faq' ) );
-		check( 'Ответы: то же и «Как бы поступил я»', lists.question.includes( 'trust/how-i-would' ) && lists.question.includes( 'trust/video' ) );
-		check( 'Кейсы: блоки кейса и текстовые', lists.case.includes( 'trust/case-task' ) && lists.case.includes( 'core/paragraph' ) && ! lists.case.includes( 'trust/faq' ) );
-		check( 'Блоки кейса и ответа не попадают на страницы', ! lists.page.includes( 'trust/case-task' ) && ! lists.page.includes( 'trust/how-i-would' ) );
+		// Шаг 8.1, этап 5: любой блок темы — везде, кроме первых экранов, «Ответов» и «Кейсов» в записях.
+		check( 'Статьи: текстовые блоки и блоки темы («Видео», «Вопрос-ответ», «Как бы поступил я», блоки кейса); без первых экранов, «Ответов» и «Кейсов»',
+			[ 'core/paragraph', 'core/table', 'trust/video', 'trust/image', 'trust/notice', 'trust/posts', 'trust/how-i-would', 'trust/faq', 'trust/case-task', 'core/block' ].every( ( b ) => lists.post.includes( b ) ) &&
+			! lists.post.includes( 'trust/hero-section' ) && ! lists.post.includes( 'trust/answers-list' ) && ! lists.post.includes( 'trust/cases-grid' ) );
+		check( 'Ответы: то же и «Как бы поступил я»', lists.question.includes( 'trust/how-i-would' ) && lists.question.includes( 'trust/video' ) && ! lists.question.includes( 'trust/hero-section' ) );
+		check( 'Кейсы: блоки кейса, текстовые и остальные блоки темы, кроме первых экранов', lists.case.includes( 'trust/case-task' ) && lists.case.includes( 'core/paragraph' ) && lists.case.includes( 'trust/faq' ) && ! lists.case.includes( 'trust/hero-service' ) );
+		check( 'Страницы: все блоки темы, в том числе блоки кейса и ответа', lists.page.includes( 'trust/case-task' ) && lists.page.includes( 'trust/how-i-would' ) && lists.page.includes( 'trust/hero-section' ) );
 	} finally {
 		if ( savedBlog ) {
 			wp( 'option', 'update', 'page_for_posts', savedBlog );
