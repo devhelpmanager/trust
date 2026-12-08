@@ -607,6 +607,29 @@ textarea {
 	font-size: 14px;
 }
 
+/*
+ * Зоны нажатия на сенсорных экранах — не меньше 44 px (ТЗ, раздел 2). На компьютере вид как в
+ * макетах; на телефоне и планшете низкие кнопки выше, а у ссылок в строке (число комментариев,
+ * имя автора ответа) — невидимое поле сверху и снизу, вёрстка не сдвигается.
+ */
+@media (pointer: coarse) {
+	.btn--flat {
+		min-height: 44px;
+	}
+}
+
+.post-hero__link,
+a.answer__name {
+	position: relative;
+}
+
+.post-hero__link::after,
+a.answer__name::after {
+	content: "";
+	position: absolute;
+	inset: min(0px, calc(50% - 22px)) 0;
+}
+
 /* ===== 6. Шапка (holst-portfolio/Header) ===== */
 
 /*

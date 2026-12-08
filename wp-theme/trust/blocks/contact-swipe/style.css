@@ -63,7 +63,6 @@
 }
 
 .b-swipe__consent .check {
-	min-height: 0;
 	font-size: 13px;
 	color: var(--c-muted);
 }

@@ -6,11 +6,12 @@
  *
  * На каждом размере и странице:
  * - нет прокрутки вбок и элементов за краем экрана (с учётом обрезки родителями: слайды карусели
- *   за краем ленты не считаются);
- * - нет обрезанного текста: текст не вылезает из своего блока, который его обрезает (многоточие и
- *   «N строк» — задуманы, не считаются);
- * - на ширинах меньше 1024 px зоны нажатия не меньше 44 × 44 px (ссылки внутри строки текста — исключение
- *   WCAG 2.5.5);
+ *   за краем ленты и целиком спрятанное за край — ловушка для ботов — не считаются);
+ * - нет обрезанного текста: текст не вылезает из своего блока, который его обрезает (многоточие,
+ *   «N строк» и полосы с прокруткой — задуманы, не считаются);
+ * - на ширинах меньше 1024 px зоны нажатия: кнопки и ссылки с текстом — не ниже 44 px (и не уже 24 px,
+ *   WCAG 2.5.8), значки — 44 × 44 px; зона считается с ::before / ::after и подписью поля; ссылки
+ *   внутри строки текста — исключение WCAG;
  * - текст не мельче 12 px, поля ввода — не мельче 16 px;
  * - картинки не растянуты (пропорции как у файла, если не задан object-fit);
  * - нет ошибок в консоли.
@@ -46,36 +47,62 @@ function audit( { touch } ) {
 		const own = [ ...el.classList ].filter( ( c ) => ! /^(is-|has-|wp-image-|wp-elements-)/.test( c ) ).slice( 0, 2 ).join( '.' );
 		return `${ block( el ) } › ${ el.tagName.toLowerCase() }${ own ? `.${ own }` : '' }`;
 	};
+	// Стили и прямоугольники — один раз на элемент (страница во время проверки не меняется).
+	const styles = new Map();
+	const rects = new Map();
+	const C = ( el ) => styles.get( el ) || styles.set( el, getComputedStyle( el ) ).get( el );
+	const R = ( el ) => rects.get( el ) || rects.set( el, el.getBoundingClientRect() ).get( el );
 	const shown = ( el ) => el.checkVisibility( { checkOpacity: true, checkVisibilityCSS: true } );
 	const clips = ( cs, axis ) => /hidden|clip/.test( 'x' === axis ? cs.overflowX : cs.overflowY );
 	const scrolls = ( cs, axis ) => /auto|scroll/.test( 'x' === axis ? cs.overflowX : cs.overflowY );
 	const srOnly = ( el ) => {
-		const cs = getComputedStyle( el );
-		const r = el.getBoundingClientRect();
+		const cs = C( el );
+		const r = R( el );
 		return r.width <= 2 || r.height <= 2 || 'auto' !== cs.clip || ( 'none' !== cs.clipPath && /inset\(50%/.test( cs.clipPath ) );
 	};
-	// Видимая часть прямоугольника: пересечение с родителями, которые обрезают или прокручивают.
-	const visibleRect = ( el, rect ) => {
-		let r = { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
-		for ( let p = el.parentElement; p && p !== document.body; p = p.parentElement ) {
-			const cs = getComputedStyle( p );
-			if ( 'fixed' === getComputedStyle( el ).position ) {
-				break;
-			}
-			const pr = p.getBoundingClientRect();
-			if ( clips( cs, 'x' ) || scrolls( cs, 'x' ) ) {
-				r.left = Math.max( r.left, pr.left );
-				r.right = Math.min( r.right, pr.right );
-			}
-			if ( clips( cs, 'y' ) || scrolls( cs, 'y' ) ) {
-				r.top = Math.max( r.top, pr.top );
-				r.bottom = Math.min( r.bottom, pr.bottom );
-			}
-			if ( r.right - r.left <= 0 || r.bottom - r.top <= 0 ) {
-				return null;
-			}
+	// Область, которую родители (overflow не visible) оставляют видимой потомкам элемента.
+	const FULL = { left: -Infinity, right: Infinity, top: -Infinity, bottom: Infinity };
+	const clipMemo = new Map();
+	const clipFor = ( p ) => {
+		if ( ! p || p === document.body || p === document.documentElement ) {
+			return FULL;
 		}
-		return r;
+		if ( clipMemo.has( p ) ) {
+			return clipMemo.get( p );
+		}
+		const cs = C( p );
+		let c = 'fixed' === cs.position ? FULL : clipFor( p.parentElement );
+		const x = clips( cs, 'x' ) || scrolls( cs, 'x' );
+		const y = clips( cs, 'y' ) || scrolls( cs, 'y' );
+		if ( x || y ) {
+			const r = R( p );
+			c = {
+				left: x ? Math.max( c.left, r.left ) : c.left,
+				right: x ? Math.min( c.right, r.right ) : c.right,
+				top: y ? Math.max( c.top, r.top ) : c.top,
+				bottom: y ? Math.min( c.bottom, r.bottom ) : c.bottom,
+			};
+		}
+		clipMemo.set( p, c );
+		return c;
+	};
+	const visibleRect = ( el ) => {
+		const rect = R( el );
+		const c = 'fixed' === C( el ).position ? FULL : clipFor( el.parentElement );
+		const r = { left: Math.max( rect.left, c.left ), right: Math.min( rect.right, c.right ), top: Math.max( rect.top, c.top ), bottom: Math.min( rect.bottom, c.bottom ) };
+		return r.right - r.left > 0 && r.bottom - r.top > 0 ? r : null;
+	};
+	// Ближайший родитель (или сам элемент), который обрезает содержимое.
+	const clipperMemo = new Map();
+	const clipper = ( el ) => {
+		if ( ! el || el === document.body ) {
+			return null;
+		}
+		if ( ! clipperMemo.has( el ) ) {
+			const cs = C( el );
+			clipperMemo.set( el, clips( cs, 'x' ) || clips( cs, 'y' ) || scrolls( cs, 'x' ) || scrolls( cs, 'y' ) ? el : clipper( el.parentElement ) );
+		}
+		return clipperMemo.get( el );
 	};
 
 	const all = [ ...document.body.querySelectorAll( '*' ) ].filter( ( el ) => ! el.closest( '#wpadminbar, script, style, noscript, template, svg' ) || 'svg' === el.tagName.toLowerCase() );
@@ -85,12 +112,16 @@ function audit( { touch } ) {
 	// За краем экрана: видимая часть элемента выходит за ширину окна.
 	const edge = new Set();
 	visible.forEach( ( el ) => {
-		const rect = el.getBoundingClientRect();
+		const rect = R( el );
 		if ( rect.width <= 0 || rect.height <= 0 || srOnly( el ) ) {
 			return;
 		}
-		const r = visibleRect( el, rect );
-		if ( r && ( r.right > vw + 1 || r.left < -1 ) && ! edge.has( el.parentElement ) ) {
+		const r = visibleRect( el );
+		// Целиком за краем (ловушка для ботов, спрятанные подписи) — приём скрытия, а не вылезший элемент.
+		if ( ! r || r.left >= vw || r.right <= 0 ) {
+			return;
+		}
+		if ( ( r.right > vw + 1 || r.left < -1 ) && ! edge.has( el.parentElement ) ) {
 			edge.add( el );
 			out.edge.push( [ sig( el ), `${ Math.round( r.left ) }…${ Math.round( r.right ) } при ширине ${ vw }` ] );
 		}
@@ -101,85 +132,120 @@ function audit( { touch } ) {
 	const range = document.createRange();
 	for ( let node = walker.nextNode(); node; node = walker.nextNode() ) {
 		const el = node.parentElement;
-		if ( ! node.textContent.trim() || ! el || ! visibleSet.has( el ) || el.closest( 'svg, #wpadminbar' ) || srOnly( el ) ) {
+		if ( ! el || ! visibleSet.has( el ) || ! node.textContent.trim() || el.closest( 'svg' ) || srOnly( el ) ) {
 			continue;
 		}
-		const cs = getComputedStyle( el );
+		const cs = C( el );
 		if ( parseFloat( cs.fontSize ) < 11.5 ) {
 			out.small.push( [ sig( el ), `${ cs.fontSize } «${ node.textContent.trim().slice( 0, 30 ) }»` ] );
+		}
+		// Обрезка: ближайший родитель A с overflow hidden/clip режет текст, а элемент на пути внутри A —
+		// целиком (если за краем A весь элемент — это слайд или свёрнутая панель, а не обрезанный текст).
+		const a = clipper( el );
+		if ( ! a ) {
+			continue;
+		}
+		const acs = C( a );
+		// Внутри полосы с прокруткой текст не обрезан — до него можно докрутить.
+		if ( scrolls( acs, 'x' ) || scrolls( acs, 'y' ) || 'ellipsis' === acs.textOverflow || 'none' !== acs.webkitLineClamp || 'ellipsis' === cs.textOverflow || 'none' !== cs.webkitLineClamp ) {
+			continue;
 		}
 		range.selectNodeContents( node );
 		const tr = range.getBoundingClientRect();
 		if ( tr.width <= 0 || tr.height <= 0 ) {
 			continue;
 		}
-		// Обрезка: родитель A с overflow hidden/clip режет текст, а сам элемент на пути внутри A целиком
-		// (если за краем A весь элемент — это слайд или свёрнутая панель, а не обрезанный текст).
-		for ( let child = el, a = el; a && a !== document.body; child = a, a = a.parentElement ) {
-			const acs = getComputedStyle( a );
-			const x = clips( acs, 'x' );
-			const y = clips( acs, 'y' );
-			if ( ! x && ! y ) {
-				continue;
-			}
-			if ( 'ellipsis' === acs.textOverflow || 'none' !== acs.webkitLineClamp || ( a !== el && ( 'ellipsis' === cs.textOverflow || 'none' !== cs.webkitLineClamp ) ) ) {
-				break;
-			}
-			const ar = a.getBoundingClientRect();
-			const cut = ( x && ( tr.left < ar.left - 1 || tr.right > ar.right + 1 ) ) || ( y && ( tr.top < ar.top - 1 || tr.bottom > ar.bottom + 1 ) );
-			const inside = tr.right > ar.left && tr.left < ar.right && tr.bottom > ar.top && tr.top < ar.bottom;
-			if ( cut && inside ) {
-				const cr = a === el ? tr : child.getBoundingClientRect();
-				const childWhole = a === el || ( cr.left >= ar.left - 1 && cr.right <= ar.right + 1 && cr.top >= ar.top - 1 && cr.bottom <= ar.bottom + 1 );
-				if ( childWhole ) {
-					out.clipped.push( [ sig( el ), `«${ node.textContent.trim().slice( 0, 30 ) }» режет ${ sig( a ) }` ] );
-				}
-				break;
-			}
+		const ar = R( a );
+		const x = clips( acs, 'x' );
+		const y = clips( acs, 'y' );
+		const cut = ( x && ( tr.left < ar.left - 1 || tr.right > ar.right + 1 ) ) || ( y && ( tr.top < ar.top - 1 || tr.bottom > ar.bottom + 1 ) );
+		const inside = tr.right > ar.left && tr.left < ar.right && tr.bottom > ar.top && tr.top < ar.bottom;
+		if ( ! cut || ! inside ) {
+			continue;
+		}
+		let child = el;
+		while ( child !== a && child.parentElement !== a ) {
+			child = child.parentElement;
+		}
+		const cr = child === a ? tr : R( child );
+		if ( child === a || ( cr.left >= ar.left - 1 && cr.right <= ar.right + 1 && cr.top >= ar.top - 1 && cr.bottom <= ar.bottom + 1 ) ) {
+			out.clipped.push( [ sig( el ), `«${ node.textContent.trim().slice( 0, 30 ) }» режет ${ sig( a ) }` ] );
 		}
 	}
 
 	// Зоны нажатия (касание, ширина < 1024).
 	if ( touch ) {
 		const targets = document.querySelectorAll( 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role="button"], [role="tab"]' );
+		// Зона нажатия с учётом ::before / ::after с position: absolute и отрицательными отступами.
+		// «Растянутая» ссылка (::after на всю карточку) — зона нажатия вся карточка: ближайший родитель с position.
+		const zone = ( el ) => {
+			const r = R( el );
+			let w = r.width;
+			let h = r.height;
+			for ( const pseudo of [ '::before', '::after' ] ) {
+				const ps = getComputedStyle( el, pseudo );
+				if ( 'none' === ps.content || 'absolute' !== ps.position ) {
+					continue;
+				}
+				let box = el;
+				while ( box.parentElement && 'static' === C( box ).position ) {
+					box = box.parentElement;
+				}
+				const br = R( box );
+				const px = ( v ) => ( /px$/.test( v ) ? parseFloat( v ) : null );
+				const [ t, rt, b, l ] = [ ps.top, ps.right, ps.bottom, ps.left ].map( px );
+				if ( null !== l && null !== rt ) {
+					w = Math.max( w, br.width - l - rt );
+				}
+				if ( null !== t && null !== b ) {
+					h = Math.max( h, br.height - t - b );
+				}
+			}
+			return { w, h };
+		};
 		targets.forEach( ( el ) => {
 			let target = el;
-			if ( el.matches( 'input[type=checkbox], input[type=radio]' ) ) {
-				target = el.closest( 'label' ) || ( el.id && document.querySelector( `label[for="${ el.id }"]` ) ) || el;
+			if ( el.matches( 'input, select, textarea' ) ) {
+				// Подпись поля — тоже зона нажатия: по ней фокус переходит в поле.
+				const label = el.closest( 'label' ) || ( el.id && document.querySelector( `label[for="${ el.id }"]` ) );
+				if ( label && visibleSet.has( label ) && ( R( label ).height > R( el ).height || el.matches( '[type=checkbox], [type=radio]' ) ) ) {
+					target = label;
+				}
 			}
-			if ( ! visibleSet.has( target ) || target.closest( '#wpadminbar' ) || ( target === el && srOnly( el ) ) ) {
+			if ( ! visibleSet.has( target ) || ( target === el && srOnly( el ) ) ) {
 				return;
 			}
-			// Ссылка внутри строки текста (рядом есть текст того же абзаца) — исключение.
-			if ( 'A' === el.tagName && 'inline' === getComputedStyle( el ).display ) {
-				const parent = el.parentElement;
-				const text = [ ...parent.childNodes ].some( ( n ) => n !== el && n.textContent.trim() && ( 3 === n.nodeType || 'inline' === getComputedStyle( n ).display ) );
+			// Ссылка внутри строки текста (рядом есть текст того же абзаца) — исключение WCAG.
+			if ( 'A' === el.tagName && 'inline' === C( el ).display ) {
+				const text = [ ...el.parentElement.childNodes ].some( ( n ) => n !== el && ( 3 === n.nodeType || ( 1 === n.nodeType && 'inline' === C( n ).display ) ) && n.textContent.trim() );
 				if ( text ) {
 					return;
 				}
 			}
-			const r = target.getBoundingClientRect();
-			if ( r.width < 43.5 || r.height < 43.5 ) {
-				out.tap.push( [ sig( target ), `${ Math.round( r.width ) }×${ Math.round( r.height ) }` ] );
+			// С текстом — высота не меньше 44 px (ширина — не меньше 24 px, WCAG 2.5.8); значок — 44 × 44.
+			const z = zone( target );
+			const hasText = '' !== ( target.innerText || '' ).trim();
+			if ( z.h < 43.5 || z.w < ( hasText ? 24 : 43.5 ) ) {
+				out.tap.push( [ sig( target ), `${ Math.round( z.w ) }×${ Math.round( z.h ) }` ] );
 			}
 		} );
 	}
 
 	// Поля ввода не мельче 16 px (иначе iOS увеличивает страницу при вводе).
 	document.querySelectorAll( 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=range]), textarea, select' ).forEach( ( el ) => {
-		if ( visibleSet.has( el ) && parseFloat( getComputedStyle( el ).fontSize ) < 15.5 ) {
-			out.input.push( [ sig( el ), getComputedStyle( el ).fontSize ] );
+		if ( visibleSet.has( el ) && parseFloat( C( el ).fontSize ) < 15.5 ) {
+			out.input.push( [ sig( el ), C( el ).fontSize ] );
 		}
 	} );
 
 	// Растянутые картинки: пропорции блока и файла (или width/height в разметке) расходятся > 2 %.
 	document.querySelectorAll( 'img' ).forEach( ( img ) => {
-		if ( ! visibleSet.has( img ) || 'fill' !== getComputedStyle( img ).objectFit ) {
+		if ( ! visibleSet.has( img ) || 'fill' !== C( img ).objectFit ) {
 			return;
 		}
 		const nw = img.naturalWidth || +img.getAttribute( 'width' );
 		const nh = img.naturalHeight || +img.getAttribute( 'height' );
-		const r = img.getBoundingClientRect();
+		const r = R( img );
 		if ( ! nw || ! nh || r.width < 4 || r.height < 4 ) {
 			return;
 		}
@@ -191,22 +257,22 @@ function audit( { touch } ) {
 
 	// Сетки с одной карточкой в последнем ряду.
 	visible.forEach( ( el ) => {
-		const cs = getComputedStyle( el );
+		const cs = C( el );
 		if ( ! /grid/.test( cs.display ) ) {
 			return;
 		}
 		const cols = cs.gridTemplateColumns.split( ' ' ).filter( Boolean ).length;
-		const items = [ ...el.children ].filter( ( c ) => visibleSet.has( c ) && 'absolute' !== getComputedStyle( c ).position );
+		const items = [ ...el.children ].filter( ( c ) => visibleSet.has( c ) && 'absolute' !== C( c ).position );
 		if ( cols < 2 || items.length <= cols ) {
 			return;
 		}
 		const rows = new Map();
 		items.forEach( ( c ) => {
-			const top = Math.round( c.getBoundingClientRect().top );
+			const top = Math.round( R( c ).top );
 			rows.set( top, ( rows.get( top ) || 0 ) + 1 );
 		} );
 		const last = [ ...rows.entries() ].sort( ( a, b ) => a[ 0 ] - b[ 0 ] ).pop();
-		if ( rows.size > 1 && 1 === last[ 1 ] && items[ items.length - 1 ].getBoundingClientRect().width < el.getBoundingClientRect().width * 0.75 ) {
+		if ( rows.size > 1 && 1 === last[ 1 ] && R( items[ items.length - 1 ] ).width < R( el ).width * 0.75 ) {
 			out.orphans.push( [ sig( el ), `${ items.length } карточек, ${ cols } колонки` ] );
 		}
 	} );
@@ -235,10 +301,17 @@ function audit( { touch } ) {
 		$hidden = array();
 		foreach ( array( 'post' => 'vse-bloki', 'question' => 'proverka-oformleniya', 'case' => 'proverka-oformleniya', 'page' => 'proverka-oformleniya-dokument' ) as $type => $slug ) {
 			$p = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'private', 'numberposts' => 1 ) )[0] ?? null;
-			$p && $hidden[] = get_permalink( $p );
+			if ( $p ) {
+				// Адрес как у опубликованной (у личной записи WP-CLI отдаёт ?p=ID).
+				$p->post_status = 'publish';
+				$hidden[] = get_permalink( $p );
+			}
 		}
 		$page = get_page_by_path( 'proverka-oformleniya' );
-		$page && $hidden[] = get_permalink( $page );
+		if ( $page ) {
+			$page->post_status = 'publish';
+			$hidden[] = get_permalink( $page );
+		}
 		echo wp_json_encode( array( 'public' => array_values( array_unique( array_filter( $public ) ) ), 'hidden' => $hidden ) );
 	` ) );
 	const pick = ( urls ) => urls.filter( ( u ) => ! filter.length || filter.some( ( f ) => u.includes( f ) ) );
@@ -283,6 +356,10 @@ function audit( { touch } ) {
 				await page.waitForTimeout( 100 );
 				const short = url.replace( URL, '' ) || '/';
 				const r = await page.evaluate( audit, { touch: w < 1024 } );
+				// Одинокие карточки — только на настоящих страницах (в «Все блоки» блоки стоят в узкой колонке текста).
+				if ( hidden ) {
+					r.orphans = [];
+				}
 				const where = [ short, size ];
 				if ( r.scroll > 1 ) {
 					add( 'scroll', short, where, `${ r.scroll } px` );

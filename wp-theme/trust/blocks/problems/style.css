@@ -82,7 +82,7 @@
 	min-height: 48px;
 	padding: 0 14px;
 	border-radius: 10px;
-	font-size: 15px;
+	font-size: 16px; /* поля не мельче 16 px (ТЗ; в макете 15) */
 }
 
 .b-problems__form .check {

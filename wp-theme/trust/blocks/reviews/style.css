@@ -232,8 +232,8 @@
 /* «Оригинал»: зона нажатия выше строки за счёт отступов, вёрстку не сдвигает */
 .b-reviews__original {
 	flex: none;
-	margin: -12px 0;
-	padding: 12px 0;
+	margin: -14px 0;
+	padding: 14px 0;
 	color: var(--c-violet);
 	font-size: 13px;
 	font-weight: 600;

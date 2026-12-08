@@ -98,7 +98,7 @@
 	border-radius: var(--r-pill);
 	color: var(--c-muted);
 	font-family: var(--f-mono);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .b-calc__tab.is-active .b-calc__num {
@@ -677,7 +677,9 @@ html:not(.js) .b-calc__panel + .b-calc__panel {
 }
 
 @container calc-nav (max-width: 13em) {
+	/* Одна стрелка: кнопка не уже 44 px (зона нажатия). */
 	.b-calc__back {
+		min-width: 44px;
 		padding: 0 12px;
 	}
 
