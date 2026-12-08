@@ -28,7 +28,16 @@ const results = [];
 function check( name, ok, details = '' ) {
 	results.push( { name, ok: !! ok, details } );
 	console.log( `${ ok ? '✓' : '✗' } ${ name }${ details ? ' — ' + details : '' }` );
+	// Сверка с макетом: результат последнего comparePng() — в общий журнал для отчёта (report.js).
+	if ( lastCompare && /совпадение/.test( name ) ) {
+		fs.appendFileSync( COMPARE_LOG, JSON.stringify( { ...lastCompare, check: name, ok: !! ok, test: path.basename( process.argv[ 1 ] || '', '.js' ), at: new Date().toISOString() } ) + '\n' );
+		lastCompare = null;
+	}
 }
+
+// Журнал сверок с макетами: строка JSON на каждое сравнение (снимки — в output/).
+const COMPARE_LOG = path.join( __dirname, 'output', 'compare.jsonl' );
+let lastCompare = null;
 
 /**
  * Печатает итог и завершает процесс с кодом 1, если есть проваленные проверки.
@@ -193,12 +202,15 @@ function comparePng( a, b, diffPath ) {
 	const imgA = PNG.sync.read( fs.readFileSync( a ) );
 	const imgB = PNG.sync.read( fs.readFileSync( b ) );
 	if ( imgA.width !== imgB.width || imgA.height !== imgB.height ) {
+		lastCompare = { mockup: path.relative( OUT, a ), theme: path.relative( OUT, b ), diff: '', percent: 100, width: imgA.width, height: imgA.height, size: `${ imgA.width }×${ imgA.height } / ${ imgB.width }×${ imgB.height }` };
 		return 100;
 	}
 	const diff = new PNG( { width: imgA.width, height: imgA.height } );
 	const count = pixelmatch( imgA.data, imgB.data, diff.data, imgA.width, imgA.height, { threshold: 0.1 } );
 	fs.writeFileSync( diffPath, PNG.sync.write( diff ) );
-	return ( 100 * count ) / ( imgA.width * imgA.height );
+	const percent = ( 100 * count ) / ( imgA.width * imgA.height );
+	lastCompare = { mockup: path.relative( OUT, a ), theme: path.relative( OUT, b ), diff: path.relative( OUT, diffPath ), percent, width: imgA.width, height: imgA.height };
+	return percent;
 }
 
 /**

@@ -288,7 +288,9 @@ final class Seo {
 	 */
 	public static function fallback_description( $entity ): string {
 		if ( $entity instanceof \WP_Term ) {
-			return self::trim_text( $entity->description );
+			$text = self::trim_text( $entity->description );
+			// Рубрика без описания: текст «О рубрике».
+			return '' === $text && 'category' === $entity->taxonomy ? self::trim_text( Rubric::about( $entity ) ) : $text;
 		}
 
 		$candidates = array(
@@ -300,7 +302,14 @@ final class Seo {
 			(string) preg_replace( '/<!--.*?-->/s', '', $entity->post_content ),
 			(string) get_post_meta( $entity->ID, 'trust_question', true ),
 			(string) get_post_meta( $entity->ID, 'trust_about', true ),
+			// Страница блога: подзаголовок первого экрана.
+			(string) get_post_meta( $entity->ID, 'trust_blog_lead', true ),
 		);
+		// Сотрудник без текста «О себе»: имя и должность, как на первом экране.
+		$position = trim( (string) get_post_meta( $entity->ID, 'trust_position', true ) );
+		if ( '' !== $position ) {
+			$candidates[] = $entity->post_title . ' — ' . $position;
+		}
 		foreach ( $candidates as $text ) {
 			$text = self::trim_text( $text );
 			if ( '' !== $text ) {

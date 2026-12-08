@@ -15,6 +15,11 @@ let failed = 0;
 
 const names = process.argv.length > 2 ? process.argv.slice( 2 ) : TESTS;
 
+// Полный прогон начинает журнал сверок с макетами заново (отчёт — node report.js).
+if ( names === TESTS ) {
+	require( 'fs' ).rmSync( path.join( __dirname, 'output', 'compare.jsonl' ), { force: true } );
+}
+
 for ( const name of names ) {
 	const run = spawnSync( process.execPath, [ path.join( __dirname, `${ name }.js` ) ], { encoding: 'utf8' } );
 	const out = `${ run.stdout || '' }${ run.stderr || '' }`;
