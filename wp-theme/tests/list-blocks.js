@@ -239,7 +239,7 @@ const columns = ( page, sel ) => page.$$eval( sel, ( list ) => list.filter( ( el
 		await page.locator( 'dialog.lightbox[open]' ).waitFor( { timeout: 5000 } );
 		const shot = await page.evaluate( () => [ document.querySelector( '.lightbox__img' ).getAttribute( 'src' ), document.querySelector( '.lightbox__img' ).getAttribute( 'alt' ), document.querySelector( '.lightbox__caption' ).textContent.trim() ] );
 		check( 'Карусель: скриншот по нажатию открывается на весь экран — оригинал, alt, подпись — заголовок слайда (правка заказчика)',
-			shot[ 0 ].endsWith( '/case-positions.jpg' ) && shot[ 1 ].startsWith( 'Таблица позиций' ) && 'Ключевые запросы — в топ-10' === shot[ 2 ], JSON.stringify( shot ) );
+			shot[ 0 ].endsWith( '/case-positions.webp' ) && shot[ 1 ].startsWith( 'Таблица позиций' ) && 'Ключевые запросы — в топ-10' === shot[ 2 ], JSON.stringify( shot ) );
 		await page.keyboard.press( 'Escape' );
 		await page.waitForTimeout( 300 );
 		const openLabel = await car.locator( '.b-carousel__slide.is-active .b-carousel__open' ).getAttribute( 'aria-label' );

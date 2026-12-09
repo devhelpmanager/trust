@@ -192,7 +192,7 @@ async function compare( page, name, width, theme, mock ) {
 		// ===== Письма =====
 		const lt = await page.locator( '.b-letters' ).evaluate( ( el ) => ( {
 			head: [ el.querySelector( '.eyebrow' ).textContent, el.querySelector( 'h2' ).textContent, el.querySelector( '.section-lead' ).textContent ],
-			cards: [ ...el.querySelectorAll( '.b-letters__card' ) ].map( ( a ) => [ a.tagName, a.hasAttribute( 'data-trust-lightbox' ), /\.jpg$/.test( a.getAttribute( 'href' ) || '' ), a.querySelector( 'img' ).alt, a.querySelector( '.b-letters__company' ).textContent ] ),
+			cards: [ ...el.querySelectorAll( '.b-letters__card' ) ].map( ( a ) => [ a.tagName, a.hasAttribute( 'data-trust-lightbox' ), /\.webp$/.test( a.getAttribute( 'href' ) || '' ), a.querySelector( 'img' ).alt, a.querySelector( '.b-letters__company' ).textContent ] ),
 		} ) );
 		check( '«Благодарственные письма»: шапка с вводным текстом, 6 сканов — ссылка на скан (окно просмотра), alt «Благодарственное письмо — компания», название компании',
 			'Документы|Благодарственные письма' === lt.head.slice( 0, 2 ).join( '|' ) && 6 === lt.cards.length
@@ -201,7 +201,7 @@ async function compare( page, name, width, theme, mock ) {
 		await page.waitForTimeout( 300 );
 		const box = await page.evaluate( () => {
 			const d = document.querySelector( 'dialog.lightbox[open]' );
-			return d ? [ d.querySelector( '.lightbox__caption' ).textContent, /\.jpg$/.test( d.querySelector( '.lightbox__img' ).src ) ] : null;
+			return d ? [ d.querySelector( '.lightbox__caption' ).textContent, /\.webp$/.test( d.querySelector( '.lightbox__img' ).src ) ] : null;
 		} );
 		await page.keyboard.press( 'Escape' );
 		const focusBack = await page.evaluate( () => document.activeElement.classList.contains( 'b-letters__card' ) );

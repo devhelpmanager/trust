@@ -255,7 +255,7 @@ async function compare( page, o ) {
 			'Видео: проверяем robots.txt в Яндекс Вебмастере и Google Search Console.' === v.caption && 0 === v.frames, JSON.stringify( v ) );
 		const ld = await page.evaluate( () => JSON.parse( document.querySelector( 'script[type="application/ld+json"]' ).textContent )[ '@graph' ].filter( ( n ) => 'VideoObject' === n[ '@type' ] ) );
 		check( 'Микроразметка VideoObject: название, описание, обложка, дата, длительность, embedUrl без cookie',
-			1 === ld.length && 'Как проверить robots.txt' === ld[ 0 ].name && ld[ 0 ].description.startsWith( 'Видео: проверяем' ) && /video-poster.*\.jpg$/.test( ld[ 0 ].thumbnailUrl ) &&
+			1 === ld.length && 'Как проверить robots.txt' === ld[ 0 ].name && ld[ 0 ].description.startsWith( 'Видео: проверяем' ) && /video-poster.*\.webp$/.test( ld[ 0 ].thumbnailUrl ) &&
 			/^\d{4}-\d\d-\d\dT/.test( ld[ 0 ].uploadDate ) && 'PT12M40S' === ld[ 0 ].duration && ld[ 0 ].embedUrl.startsWith( 'https://www.youtube-nocookie.com/embed/' ), JSON.stringify( ld ) );
 		check( 'До нажатия — ни одного запроса к площадкам видео', 0 === external.length, external.slice( 0, 3 ).join( ' | ' ) );
 		await page.route( /youtube-nocookie\.com|rutube\.ru|vk\.com/, ( route ) => route.fulfill( { status: 200, contentType: 'text/html', body: '<!doctype html><title>player</title>' } ) );

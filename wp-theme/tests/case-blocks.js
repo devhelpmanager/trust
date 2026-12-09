@@ -192,13 +192,13 @@ async function compare( page, name, width, theme, mock ) {
 		// Выбрана «Видимость». График открывается на весь экран (правка заказчика, как скриншоты в «Карусели кейсов»).
 		const zoom = await page.evaluate( () => {
 			const a = document.querySelector( '.b-case-results__panel.is-active .b-case-results__open' );
-			return a ? [ a.hasAttribute( 'data-trust-lightbox' ), /case-visibility\.jpg$/.test( a.getAttribute( 'href' ) ), a.getAttribute( 'aria-label' ), !! a.querySelector( '.zoom-badge[aria-hidden="true"] svg' ), getComputedStyle( a ).cursor ] : null;
+			return a ? [ a.hasAttribute( 'data-trust-lightbox' ), /case-visibility\.webp$/.test( a.getAttribute( 'href' ) ), a.getAttribute( 'aria-label' ), !! a.querySelector( '.zoom-badge[aria-hidden="true"] svg' ), getComputedStyle( a ).cursor ] : null;
 		} );
 		await page.locator( '.b-case-results__panel.is-active .b-case-results__open' ).click();
 		await page.waitForSelector( 'dialog.lightbox[open]', { timeout: 5000 } ).catch( () => {} );
 		const zoomBox = await page.evaluate( () => {
 			const d = document.querySelector( 'dialog.lightbox[open]' );
-			return d ? [ d.querySelector( '.lightbox__caption' ).textContent, /case-visibility\.jpg$/.test( d.querySelector( '.lightbox__img' ).src ), d.querySelector( '.lightbox__img' ).alt ] : null;
+			return d ? [ d.querySelector( '.lightbox__caption' ).textContent, /case-visibility\.webp$/.test( d.querySelector( '.lightbox__img' ).src ), d.querySelector( '.lightbox__img' ).alt ] : null;
 		} );
 		await page.keyboard.press( 'Escape' );
 		await page.waitForTimeout( 200 );
@@ -256,7 +256,7 @@ async function compare( page, name, width, theme, mock ) {
 		const quote = await page.evaluate( () => {
 			const q = document.querySelector( '.b-case-quote' );
 			const link = q.querySelector( '.b-case-quote__link' );
-			return [ q.querySelector( 'figure blockquote' ).textContent.trim().slice( 0, 30 ), q.querySelector( '.b-case-quote__name' ).textContent, q.querySelector( '.b-case-quote__role' ).textContent, link.textContent.trim(), link.hasAttribute( 'data-trust-lightbox' ), /\.jpg$/.test( link.getAttribute( 'href' ) ), getComputedStyle( q.querySelector( '.b-case-quote__card' ) ).backgroundColor ];
+			return [ q.querySelector( 'figure blockquote' ).textContent.trim().slice( 0, 30 ), q.querySelector( '.b-case-quote__name' ).textContent, q.querySelector( '.b-case-quote__role' ).textContent, link.textContent.trim(), link.hasAttribute( 'data-trust-lightbox' ), /\.webp$/.test( link.getAttribute( 'href' ) ), getComputedStyle( q.querySelector( '.b-case-quote__card' ) ).backgroundColor ];
 		} );
 		check( '«Слово клиенту»: отзыв из поля кейса — цитата, имя, «Директор, [Ремонт&Дизайн]», «Благодарственное письмо» (скан на весь экран), тёмная карточка',
 			JSON.stringify( quote ) === JSON.stringify( [ '[Отзыв клиента о проекте: что ', '[Имя Фамилия]', 'Директор, [Ремонт&Дизайн]', 'Благодарственное письмо', true, true, 'rgb(30, 27, 75)' ] ), JSON.stringify( quote ) );
@@ -264,7 +264,7 @@ async function compare( page, name, width, theme, mock ) {
 		await page.waitForSelector( 'dialog.lightbox[open]', { timeout: 5000 } ).catch( () => {} );
 		const box = await page.evaluate( () => {
 			const d = document.querySelector( 'dialog.lightbox[open]' );
-			return d ? [ d.querySelector( '.lightbox__caption' ).textContent, /\.jpg$/.test( d.querySelector( '.lightbox__img' ).src ) ] : null;
+			return d ? [ d.querySelector( '.lightbox__caption' ).textContent, /\.webp$/.test( d.querySelector( '.lightbox__img' ).src ) ] : null;
 		} );
 		await page.keyboard.press( 'Escape' );
 		check( '«Благодарственное письмо» открывает скан на весь экран с подписью', box && 'Благодарственное письмо — [Имя Фамилия]' === box[ 0 ] && box[ 1 ], JSON.stringify( box ) );

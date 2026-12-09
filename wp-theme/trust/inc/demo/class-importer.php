@@ -431,10 +431,12 @@ final class Importer {
 		if ( ! empty( $upload['error'] ) ) {
 			return 0;
 		}
-		$type = wp_check_filetype( $upload['file'] );
-		$id   = wp_insert_attachment(
+		// Как при загрузке в медиатеку: JPG и PNG — в WebP (Trust\Images).
+		$type   = wp_check_filetype( $upload['file'] );
+		$upload = \Trust\Images::convert_upload( array_merge( $upload, array( 'type' => $type['type'] ) ) );
+		$id     = wp_insert_attachment(
 			array(
-				'post_mime_type' => $type['type'],
+				'post_mime_type' => $upload['type'],
 				'post_title'     => $alt,
 				'post_status'    => 'inherit',
 			),
@@ -1095,6 +1097,29 @@ final class Importer {
 			update_option( 'show_on_front', 'posts' );
 		}
 		return $changed;
+	}
+
+	/**
+	 * Демо-запись, которую не меняли вручную (отпечаток совпадает). Не демо-запись — false.
+	 *
+	 * @param \WP_Post $post Запись.
+	 */
+	public static function is_pristine( \WP_Post $post ): bool {
+		$hash = (string) get_post_meta( $post->ID, self::META_HASH, true );
+		return '' !== $hash && self::post_hash( $post ) === $hash;
+	}
+
+	/**
+	 * Новый отпечаток демо-записи после правки темой, а не человеком (адреса картинок после
+	 * перевода в WebP, Trust\Images): демо-импорт продолжит обновлять запись.
+	 *
+	 * @param int $id Запись.
+	 */
+	public static function rehash( int $id ): void {
+		$post = get_post( $id );
+		if ( $post ) {
+			update_post_meta( $id, self::META_HASH, self::post_hash( $post ) );
+		}
 	}
 
 	/**

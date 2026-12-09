@@ -143,7 +143,7 @@ async function compare( page, o ) {
 		check( 'Первый экран — общая тёмная карточка (hero.css): индиго, скругление 28 px, цифры как у «Первого экрана раздела»',
 			'rgb(30, 27, 75)' === heroShared[ 0 ] && '28px' === heroShared[ 1 ] && heroShared[ 2 ] && heroShared[ 3 ], JSON.stringify( heroShared ) );
 		check( 'Скриншот в рамке браузера: адрес — домен сайта клиента, alt и подпись — из медиатеки, значок «развернуть», ссылка на оригинал',
-			s.shot && 'example.com' === s.shot.address && 'Главная страница сайта компании по ремонту квартир' === s.shot.alt && 'Главный экран нового сайта. [Скриншот сайта клиента]' === s.shot.caption && /^project-repair(-\d+)?\.jpg$/.test( s.shot.href ) && s.shot.badge && /^Открыть на весь экран: Главная страница/.test( s.shot.label ),
+			s.shot && 'example.com' === s.shot.address && 'Главная страница сайта компании по ремонту квартир' === s.shot.alt && 'Главный экран нового сайта. [Скриншот сайта клиента]' === s.shot.caption && /^project-repair(-\d+)?\.webp$/.test( s.shot.href ) && s.shot.badge && /^Открыть на весь экран: Главная страница/.test( s.shot.label ),
 			JSON.stringify( s.shot ) );
 		check( 'Карточка «О проекте»: клиент, отрасль (чем занимается клиент), регион, сроки по-русски, услуги',
 			JSON.stringify( s.facts ) === JSON.stringify( [ 'Клиент: [Ремонт&Дизайн]', 'Отрасль: Ремонт квартир', 'Регион: [Город]', 'Сроки: январь 2026 — июнь 2026', 'Услуги: SEO, Сайты' ] ) && 'О проекте' === s.label[ 0 ] && 'О проекте' === s.label[ 1 ],
@@ -202,7 +202,7 @@ async function compare( page, o ) {
 			zoom[ zoom.length - 1 ].push( await page.evaluate( () => ! document.querySelector( 'dialog.lightbox' ).open ), await page.evaluate( () => document.activeElement.classList.contains( 'case-shot__frame' ) ) );
 		}
 		check( 'Скриншот открывается на весь экран (мышью и Enter) с подписью, Esc закрывает, фокус возвращается',
-			zoom.every( ( z ) => z[ 0 ] && /^project-repair\.jpg$/.test( z[ 1 ] ) && 'Главный экран нового сайта. [Скриншот сайта клиента]' === z[ 2 ] && z[ 3 ] && z[ 4 ] ),
+			zoom.every( ( z ) => z[ 0 ] && /^project-repair\.webp$/.test( z[ 1 ] ) && 'Главный экран нового сайта. [Скриншот сайта клиента]' === z[ 2 ] && z[ 3 ] && z[ 4 ] ),
 			JSON.stringify( zoom ) );
 
 		// ===== Раскладка =====

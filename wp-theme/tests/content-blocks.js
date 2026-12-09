@@ -336,13 +336,13 @@ async function compare( page, o ) {
 		const zoom = page.locator( '.b-image__open' );
 		const zoomAttr = await zoom.evaluate( ( a ) => [ a.getAttribute( 'href' ).split( '/' ).pop(), ( a.dataset.fullMobile || '' ).split( '/' ).pop(), a.getAttribute( 'aria-label' ) ] );
 		check( 'На весь экран: картинка — ссылка на оригинал (без JavaScript откроется файл), у ссылки подпись для скринридеров',
-			'image-audit-report.jpg' === zoomAttr[ 0 ] && 'image-audit-report-mobile.jpg' === zoomAttr[ 1 ] && zoomAttr[ 2 ].startsWith( 'Открыть на весь экран: Фрагмент отчёта' ), JSON.stringify( zoomAttr ) );
+			'image-audit-report.webp' === zoomAttr[ 0 ] && 'image-audit-report-mobile.webp' === zoomAttr[ 1 ] && zoomAttr[ 2 ].startsWith( 'Открыть на весь экран: Фрагмент отчёта' ), JSON.stringify( zoomAttr ) );
 		await zoom.scrollIntoViewIfNeeded();
 		await zoom.click();
 		await page.waitForTimeout( 500 );
 		let lb = await lbState();
 		check( 'На весь экран: по клику — окно с оригиналом, «Рис. 1» и описанием, помещается в экран, фокус на «Закрыть», страница не прокручивается',
-			lb.open && 'image-audit-report.jpg' === lb.src && lb.caption.startsWith( 'Рис. 1 Фрагмент отчёта' ) && lb.fits && 'lightbox__close' === lb.focus && lb.lock && lb.alt.startsWith( 'Фрагмент отчёта' ), JSON.stringify( lb ) );
+			lb.open && 'image-audit-report.webp' === lb.src && lb.caption.startsWith( 'Рис. 1 Фрагмент отчёта' ) && lb.fits && 'lightbox__close' === lb.focus && lb.lock && lb.alt.startsWith( 'Фрагмент отчёта' ), JSON.stringify( lb ) );
 		await page.keyboard.press( 'Escape' );
 		await page.waitForTimeout( 300 );
 		lb = await lbState();
@@ -371,7 +371,7 @@ async function compare( page, o ) {
 		} );
 		await phone.close();
 		check( 'На весь экран на телефоне: значок «развернуть» виден, по нажатию — картинка для телефона во всю ширину экрана',
-			'1' === hint && ph.open && 'image-audit-report-mobile.jpg' === ph.src && ph.w >= ph.vw - 24 && ph.h <= ph.vh, JSON.stringify( { hint, ...ph } ) );
+			'1' === hint && ph.open && 'image-audit-report-mobile.webp' === ph.src && ph.w >= ph.vw - 24 && ph.h <= ph.vh, JSON.stringify( { hint, ...ph } ) );
 		const prosePage = createPage( 'картинка в тексте', `Trust\\Blocks::serialize( 'text', array(), '<!-- wp:paragraph --><p>Текст.</p><!-- /wp:paragraph --><!-- wp:image {"id":${ media[ 0 ] },"sizeSlug":"medium"} --><figure class="wp-block-image size-medium"><img src="' . wp_get_attachment_image_url( ${ media[ 0 ] }, 'medium' ) . '" alt="Схема в тексте" class="wp-image-${ media[ 0 ] }"/><figcaption class="wp-element-caption">Подпись в тексте</figcaption></figure><!-- /wp:image -->' )` );
 		created.push( prosePage );
 		await page.goto( `${ URL }/?page_id=${ prosePage }`, { waitUntil: 'networkidle' } );

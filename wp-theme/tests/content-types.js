@@ -157,7 +157,8 @@ function registry() {
 		created.posts.push( mediaId );
 		const attached = wp( 'post', 'meta', 'get', mediaId, '_wp_attached_file' );
 		fs.rmSync( tmp, { recursive: true, force: true } );
-		check( 'Транслитерация имени файла: «Логотип Компании.png» → logotip-kompanii.png', attached.endsWith( '/logotip-kompanii.png' ), attached );
+		const original = wp( 'post', 'meta', 'get', mediaId, '_trust_original' );
+		check( 'Транслитерация имени файла: «Логотип Компании.png» → logotip-kompanii.webp (картинка в WebP, оригинал — logotip-kompanii.png)', attached.endsWith( '/logotip-kompanii.webp' ) && original.endsWith( '/logotip-kompanii.png' ), `${ attached } ${ original }` );
 
 		// --- Адреса ---
 		const link = ( id ) => wp( 'post', 'list', `--post__in=${ id }`, '--post_type=any', '--field=url' );
