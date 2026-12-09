@@ -455,6 +455,8 @@ async function compare( page, o ) {
 			span.textContent = 'ИФ';
 			photo.replaceWith( span );
 			document.querySelector( '#post-article .b-quote__role' ).textContent = '[Должность]';
+			// Пример файла robots.txt (блок «Файл для скачивания», задача заказчика) — в макете его нет.
+			document.querySelectorAll( '#post-article .b-file' ).forEach( ( el ) => el.remove() );
 		} ) );
 		// Правка заказчика: автора в первом экране нет (в макете убран при сверке); от 1280 px рисунок —
 		// напротив заголовка (раскладка проверяется отдельно, сверка — на 768 и 390 px, где рисунка нет).
