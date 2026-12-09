@@ -49,6 +49,32 @@ final class Content {
 		add_action( 'init', array( self::class, 'register_styles' ) );
 		add_filter( 'render_block_core/table', array( self::class, 'table' ), 10, 2 );
 		add_filter( 'render_block_core/quote', array( self::class, 'quote' ), 10, 2 );
+		// Текст — как написал автор (правило заказчика): без автозамен WordPress при выводе. Сразу,
+		// а не на init: WordPress решает, менять ли текст, при первом выводе и запоминает решение.
+		self::exact_text();
+	}
+
+	/**
+	 * Текст выводится ровно так, как его написал автор (правило заказчика для импорта и всего
+	 * текста сайта): WordPress не меняет прямые кавычки на «типографские», «--» и «...» на тире и
+	 * многоточие, «(c)» на ©, «WordPress» на «WordPress» и не превращает «:)» в картинку.
+	 * Типографику автор ставит сам.
+	 */
+	public static function exact_text(): void {
+		add_filter( 'run_wptexturize', '__return_false' );
+		foreach ( array( 'the_content', 'the_title', 'wp_title', 'document_title', 'widget_text_content' ) as $hook ) {
+			remove_filter( $hook, 'capital_P_dangit', 11 );
+		}
+		remove_filter( 'comment_text', 'capital_P_dangit', 31 );
+		foreach ( array(
+			'the_content'                => 20,
+			'the_excerpt'                => 10,
+			'the_post_thumbnail_caption' => 10,
+			'comment_text'               => 20,
+			'widget_text_content'        => 20,
+		) as $hook => $priority ) {
+			remove_filter( $hook, 'convert_smilies', $priority );
+		}
 	}
 
 	/**

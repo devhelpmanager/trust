@@ -75,10 +75,12 @@ final class Theme {
 		Hero_Art::register();
 		Images::register();
 		Files::register();
+		Import\Admin::register();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'trust demo', CLI\Demo_Command::class );
 			\WP_CLI::add_command( 'trust images', CLI\Images_Command::class );
+			\WP_CLI::add_command( 'trust import', CLI\Import_Command::class );
 		}
 	}
 }
