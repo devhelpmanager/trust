@@ -179,12 +179,14 @@ start() {
 		return
 	fi
 	# Старый процесс останавливаем, только если это действительно наш сервер.
-	if [ -f "${PID_FILE}" ] && ps -p "$(cat "${PID_FILE}")" -o args= 2>/dev/null | grep -q "wp-cli.phar.*server"; then
+	if [ -f "${PID_FILE}" ] && ps -p "$(cat "${PID_FILE}")" -o args= 2>/dev/null | grep -q -- "-S localhost:${PORT}"; then
 		kill "$(cat "${PID_FILE}")" 2>/dev/null || true
 	fi
 	rm -f "${PID_FILE}"
 	say "Запускаю сервер: ${URL}/ (журнал: ${LOG_FILE})"
-	nohup php -d memory_limit=512M "${WP_CLI}" --path="${WP_DIR}" "${ROOT_FLAG[@]}" server --host=localhost --port="${PORT}" > "${LOG_FILE}" 2>&1 &
+	# Встроенный сервер PHP со своим маршрутизатором (bin/router.php): `wp server` новых версий
+	# WP-CLI не отдаёт файлы темы, подключённой символической ссылкой.
+	nohup php -d memory_limit=512M -S "localhost:${PORT}" -t "${WP_DIR}" "${REPO_ROOT}/wp-theme/bin/router.php" > "${LOG_FILE}" 2>&1 &
 	echo $! > "${PID_FILE}"
 	for _ in $(seq 1 30); do
 		curl -fs -o /dev/null "${URL}/wp-login.php" && return
@@ -197,6 +199,7 @@ stop() {
 	if [ -f "${PID_FILE}" ]; then
 		kill "$(cat "${PID_FILE}")" 2>/dev/null || true
 		pkill -f "wp-cli.phar --path=${WP_DIR} server" 2>/dev/null || true
+		pkill -f -- "-S localhost:${PORT} -t ${WP_DIR}" 2>/dev/null || true
 		rm -f "${PID_FILE}"
 		say "Сервер остановлен"
 	fi
