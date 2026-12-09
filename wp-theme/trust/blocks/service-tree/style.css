@@ -1,0 +1,488 @@
+/*
+ * Блок «Древо услуг» (шаг 4.19, макет bloki-uslug/2.1-drevo-uslug.html).
+ * Шапка — общие классы main.css (.section-head--wide); цвет ветки — .tone-* (main.css).
+ * Компьютер: главная карточка слева, ветки к карточкам справа. Место уже 1040 px — древо
+ * вертикальное: главная карточка сверху, карточки на «стволе» со «скобками».
+ */
+
+.b-tree {
+	padding: var(--section-y) var(--gutter);
+	background: var(--c-lavender);
+	color: var(--c-text);
+}
+
+.b-tree.trust-bg-white {
+	background: var(--c-white);
+}
+
+.b-tree__inner {
+	max-width: var(--content);
+	margin: 0 auto;
+}
+
+.b-tree__tree {
+	display: grid;
+	grid-template-columns: 420px minmax(0, 1fr);
+	align-items: center;
+	margin-top: 56px; /* в макете 40 px от шапки + 16 px промежутка */
+}
+
+/* ===== Главная услуга ===== */
+
+.b-tree__root {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	box-sizing: border-box;
+	padding: 32px;
+	border-radius: 26px;
+	background: var(--c-indigo);
+	box-shadow: 0 24px 48px rgba(30, 27, 75, 0.22);
+	color: var(--c-white);
+}
+
+.b-tree__root-top {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.b-tree__root-icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 16px;
+	background: var(--c-white);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+	color: var(--c-violet);
+}
+
+.b-tree__root-icon svg {
+	width: 34px;
+	height: 34px;
+}
+
+.b-tree__root-title {
+	min-width: 0;
+	margin: 0;
+	font-family: var(--f-display);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.b-tree__root-text {
+	margin: 0;
+	color: #C9C5F0;
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.b-tree__badge {
+	display: inline-flex;
+	align-self: flex-start;
+	align-items: center;
+	gap: 8px;
+	margin-top: 6px;
+	padding: 6px 12px;
+	border-radius: var(--r-pill);
+	background: rgba(255, 255, 255, 0.1);
+	color: #E9E5FF;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.b-tree__badge-dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #A78BFA;
+}
+
+/* ===== Ветки (компьютер): SVG в процентах высоты списка ===== */
+
+.b-tree__branch {
+	position: relative;
+	padding-left: 120px;
+}
+
+.b-tree__links {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 120px;
+}
+
+.b-tree__curves {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.b-tree__curve {
+	fill: none;
+	stroke: #C4B5FD;
+	stroke-width: 2;
+	stroke-linecap: round;
+	transition: stroke 0.2s, stroke-width 0.2s;
+}
+
+/* Узел у главной карточки и точки у дочерних (в макете — круги SVG) */
+.b-tree__hub {
+	position: absolute;
+	top: 50%;
+	left: -5.25px;
+	box-sizing: border-box;
+	width: 14.5px;
+	height: 14.5px;
+	border: 2.5px solid var(--c-white);
+	border-radius: 50%;
+	background: var(--c-indigo);
+	transform: translateY(-50%);
+}
+
+.b-tree__end {
+	position: absolute;
+	left: 108px;
+	box-sizing: border-box;
+	width: 12px;
+	height: 12px;
+	border: 2px solid #C4B5FD;
+	border-radius: 50%;
+	background: var(--c-white);
+	transform: translateY(-50%);
+	transition: border-color 0.2s;
+}
+
+/* Наведение или фокус на карточке — подсвечены карточка и её ветка */
+.b-tree__branch:has(.b-tree__item.is-k1 .b-tree__card:is(a:hover, a:focus-visible)) .is-k1.b-tree__curve,
+.b-tree__branch:has(.b-tree__item.is-k2 .b-tree__card:is(a:hover, a:focus-visible)) .is-k2.b-tree__curve,
+.b-tree__branch:has(.b-tree__item.is-k3 .b-tree__card:is(a:hover, a:focus-visible)) .is-k3.b-tree__curve {
+	stroke: var(--tone);
+	stroke-width: 2.5;
+}
+
+.b-tree__branch:has(.b-tree__item.is-k1 .b-tree__card:is(a:hover, a:focus-visible)) .is-k1.b-tree__end,
+.b-tree__branch:has(.b-tree__item.is-k2 .b-tree__card:is(a:hover, a:focus-visible)) .is-k2.b-tree__end,
+.b-tree__branch:has(.b-tree__item.is-k3 .b-tree__card:is(a:hover, a:focus-visible)) .is-k3.b-tree__end {
+	border-color: var(--tone);
+}
+
+/* ===== Дочерние услуги ===== */
+
+.b-tree__list {
+	display: grid;
+	grid-auto-rows: 1fr;
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.b-tree__elbow {
+	display: none;
+}
+
+.b-tree__card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-sizing: border-box;
+	height: 100%;
+	min-height: 204px;
+	padding: 24px 28px;
+	border: 1.5px solid var(--c-border);
+	border-radius: 22px;
+	background: var(--c-white);
+	box-shadow: 0 8px 24px rgba(46, 16, 101, 0.06);
+	color: var(--c-text);
+	text-decoration: none;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+a.b-tree__card:hover,
+a.b-tree__card:focus-visible {
+	border-color: var(--tone);
+	box-shadow: 0 18px 40px rgba(46, 16, 101, 0.14);
+	color: var(--c-text);
+}
+
+a.b-tree__card:focus-visible {
+	outline: 3px solid var(--c-focus);
+	outline-offset: 2px;
+}
+
+.b-tree__top {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.b-tree__mark {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+	background: var(--tone-bg);
+	color: var(--tone);
+}
+
+.b-tree__letter {
+	font-family: var(--f-display);
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.b-tree__name {
+	min-width: 0;
+	font-family: var(--f-display);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.b-tree__desc {
+	color: var(--c-muted);
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+.b-tree__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 6px;
+	margin-top: auto;
+}
+
+.b-tree__tag {
+	padding: 4px 10px;
+	border-radius: var(--r-pill);
+	background: var(--c-lavender-2);
+	color: #4A4458;
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.b-tree__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	padding-left: 12px;
+	color: var(--c-violet);
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+	transition: gap 0.2s;
+}
+
+a.b-tree__card:hover .b-tree__more,
+a.b-tree__card:focus-visible .b-tree__more {
+	gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.b-tree__curve,
+	.b-tree__end,
+	.b-tree__card,
+	.b-tree__more {
+		transition: none;
+	}
+}
+
+/* ===== Планшет и телефон: древо вертикальное ===== */
+
+@container place (max-width: 1039px) {
+	.b-tree {
+		--tree-indent: 60px;
+		--tree-spine: 27px;
+		--tree-elbow: 66px;
+		--tree-round: 18px;
+	}
+
+	.b-tree__tree {
+		display: block;
+		margin-top: 48px;
+	}
+
+	.b-tree__root {
+		gap: 12px;
+		padding: 28px;
+		border-radius: 24px;
+		box-shadow: 0 20px 40px rgba(30, 27, 75, 0.2);
+	}
+
+	.b-tree__root-top {
+		gap: 14px;
+	}
+
+	.b-tree__root-icon {
+		width: 48px;
+		height: 48px;
+		border-radius: 14px;
+	}
+
+	.b-tree__root-icon svg {
+		width: 30px;
+		height: 30px;
+	}
+
+	.b-tree__badge {
+		margin-top: 0;
+	}
+
+	.b-tree__branch {
+		padding-left: 0;
+	}
+
+	.b-tree__links {
+		display: none;
+	}
+
+	.b-tree__list {
+		display: block;
+	}
+
+	.b-tree__item {
+		position: relative;
+		padding: 20px 0 0 var(--tree-indent);
+	}
+
+	/* Ствол — до следующей карточки; у последней его нет, есть только «скобка» */
+	.b-tree__item::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: var(--tree-spine);
+		width: 2px;
+		height: 100%;
+		background: #C4B5FD;
+	}
+
+	.b-tree__item:last-child::before {
+		content: none;
+	}
+
+	.b-tree__elbow {
+		position: absolute;
+		top: 0;
+		left: var(--tree-spine);
+		display: block;
+		box-sizing: border-box;
+		width: calc(var(--tree-indent) - var(--tree-spine));
+		height: var(--tree-elbow);
+		border-bottom: 2px solid #C4B5FD;
+		border-left: 2px solid #C4B5FD;
+		border-radius: 0 0 0 var(--tree-round);
+		transition: border-color 0.2s;
+	}
+
+	.b-tree__elbow::after {
+		content: "";
+		position: absolute;
+		top: calc(100% - 6px);
+		left: calc(100% - 6px);
+		width: 8px;
+		height: 8px;
+		border: 2px solid #C4B5FD;
+		border-radius: 50%;
+		background: var(--c-white);
+		transition: border-color 0.2s;
+	}
+
+	.b-tree__item:has(a.b-tree__card:is(:hover, :focus-visible)) .b-tree__elbow,
+	.b-tree__item:has(a.b-tree__card:is(:hover, :focus-visible)) .b-tree__elbow::after {
+		border-color: var(--tone);
+	}
+
+	.b-tree__card {
+		min-height: 0;
+		padding: 20px 24px;
+		border-radius: 20px;
+	}
+
+	.b-tree__top {
+		gap: 18px;
+	}
+
+	.b-tree__mark {
+		width: 52px;
+		height: 52px;
+	}
+
+	.b-tree__mark svg {
+		width: 24px;
+		height: 24px;
+	}
+
+	.b-tree__letter {
+		font-size: 22px;
+	}
+
+	.b-tree__name {
+		font-size: 19px;
+	}
+
+	.b-tree__foot {
+		margin-top: 0;
+	}
+
+	.b-tree__more {
+		min-height: 36px;
+	}
+}
+
+@container place (max-width: 639px) {
+	.b-tree {
+		--tree-indent: 30px;
+		--tree-spine: 12px;
+		--tree-elbow: 60px;
+		--tree-round: 12px;
+	}
+
+	.b-tree__tree {
+		margin-top: 40px;
+	}
+
+	.b-tree__root {
+		padding: 22px 20px;
+	}
+
+	.b-tree__root-title {
+		font-size: 18px;
+	}
+
+	.b-tree__card {
+		padding: 18px;
+	}
+
+	.b-tree__top {
+		gap: 12px;
+	}
+
+	.b-tree__mark {
+		width: 44px;
+		height: 44px;
+	}
+
+	.b-tree__letter {
+		font-size: 20px;
+	}
+
+	.b-tree__name {
+		font-size: 17px;
+	}
+}

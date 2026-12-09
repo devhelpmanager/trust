@@ -20,17 +20,7 @@ return array(
 		'instructions' => __( 'Необязательно. Латиница, цифры и дефис, без #.', 'trust' ),
 		'wrapper'      => array( 'width' => 50 ),
 	),
-	array(
-		'name'          => 'background',
-		'label'         => __( 'Фон секции', 'trust' ),
-		'type'          => 'button_group',
-		'choices'       => array(
-			'lavender' => __( 'Лавандовый', 'trust' ),
-			'white'    => __( 'Белый', 'trust' ),
-		),
-		'default_value' => 'lavender',
-		'wrapper'       => array( 'width' => 50 ),
-	),
+	Trust\Blocks::background_field( array( 'lavender', 'white' ), 'lavender' ),
 	array(
 		'name'         => 'title',
 		'label'        => __( 'Заголовок (H2)', 'trust' ),

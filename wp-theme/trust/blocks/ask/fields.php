@@ -14,18 +14,7 @@ $trust_defaults = Trust\Block_Texts::defaults();
 $trust_empty    = __( 'Пусто — текст из «Настроек сайта → Блоки по умолчанию».', 'trust' );
 
 return array(
-	array(
-		'name'          => 'background',
-		'label'         => __( 'Фон секции', 'trust' ),
-		'type'          => 'button_group',
-		'choices'       => array(
-			'lavender' => __( 'Лавандовый', 'trust' ),
-			'white'    => __( 'Белый', 'trust' ),
-			'violet'   => __( 'Фиолетовый', 'trust' ),
-		),
-		'default_value' => 'lavender',
-		'wrapper'       => array( 'width' => 50 ),
-	),
+	Trust\Blocks::background_field( array( 'lavender', 'white', 'violet' ), 'lavender' ),
 	array(
 		'name'         => 'anchor',
 		'label'        => __( 'Якорь', 'trust' ),

@@ -20,21 +20,20 @@ use Trust\Icons;
 
 defined( 'ABSPATH' ) || exit;
 
-$trust_bg       = (string) get_field( 'background' );
-$trust_bg       = in_array( $trust_bg, array( 'white', 'violet' ), true ) ? $trust_bg : 'lavender';
-$trust_anchor   = Blocks::anchor( get_field( 'anchor' ) );
-$trust_title    = Block_Texts::field( 'title', 'ask_title' );
-$trust_text     = Block_Texts::field( 'text', 'ask_text' );
-$trust_points   = array_slice( Block_Texts::lines( Block_Texts::field( 'points', 'ask_points' ) ), 0, 4 );
-$trust_note     = Block_Texts::field( 'note', 'ask_note' );
-$trust_title_id = Blocks::uid( $block, 'title' );
+list( $trust_bg, $trust_bg_class ) = Blocks::background( array( 'lavender', 'white', 'violet' ), 'lavender' );
+$trust_anchor                      = Blocks::anchor( get_field( 'anchor' ) );
+$trust_title                       = Block_Texts::field( 'title', 'ask_title' );
+$trust_text                        = Block_Texts::field( 'text', 'ask_text' );
+$trust_points                      = array_slice( Block_Texts::lines( Block_Texts::field( 'points', 'ask_points' ) ), 0, 4 );
+$trust_note                        = Block_Texts::field( 'note', 'ask_note' );
+$trust_title_id                    = Blocks::uid( $block, 'title' );
 
 // Кнопка: свой текст и адрес блока, иначе из настроек (адрес — страница вопросов).
 $trust_label = Block_Texts::field( 'button_label', 'ask_button' );
 $trust_url   = trim( (string) get_field( 'button_url' ) );
 $trust_url   = '' !== $trust_url ? $trust_url : Block_Texts::page_url( 'ask_page', 'questions' );
 ?>
-<section class="b-ask dark-card-sec dark-card-sec--<?php echo esc_attr( $trust_bg ); ?> trust-bg-<?php echo esc_attr( $trust_bg ); ?>"<?php echo $trust_anchor ? ' id="' . esc_attr( $trust_anchor ) . '"' : ''; ?> aria-labelledby="<?php echo esc_attr( $trust_title_id ); ?>">
+<section class="b-ask dark-card-sec dark-card-sec--<?php echo esc_attr( $trust_bg ); ?> <?php echo esc_attr( $trust_bg_class ); ?>"<?php echo $trust_anchor ? ' id="' . esc_attr( $trust_anchor ) . '"' : ''; ?> aria-labelledby="<?php echo esc_attr( $trust_title_id ); ?>">
 	<div class="dark-card">
 		<span class="dark-card__circle dark-card__circle--top" aria-hidden="true"></span>
 		<span class="dark-card__circle dark-card__circle--bottom" aria-hidden="true"></span>

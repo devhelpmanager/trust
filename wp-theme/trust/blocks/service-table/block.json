@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "trust/service-table",
+	"title": "Таблица услуг",
+	"description": "Услуги по колонкам (от 1 до 4): иконка, название, описание и ссылка «Подробнее». Поиск по названию и описанию, «Показать ещё», плашка «Не нашли нужный вариант?» с кнопкой — ссылка или окно «Заказать обратный звонок».",
+	"icon": "grid-view",
+	"keywords": [ "таблица", "услуги", "колонки", "поиск", "каталог услуг" ],
+	"textdomain": "trust",
+	"supports": {
+		"html": false,
+		"anchor": false,
+		"align": false,
+		"customClassName": false
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php",
+		"blockVersion": 3
+	}
+}

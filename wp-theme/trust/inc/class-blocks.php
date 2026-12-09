@@ -31,7 +31,7 @@ final class Blocks {
 	 */
 	public const GROUPS = array(
 		'trust-common'    => array( 'Общие блоки', array( 'cta', 'hero-section', 'text', 'image', 'video', 'notice', 'faq', 'reviews', 'posts' ) ),
-		'trust-service'   => array( 'Услуга', array( 'hero-service', 'service-includes', 'stages', 'advantages', 'contact-swipe', 'tariffs', 'key-idea', 'problems', 'brief', 'brief-quick', 'projects-top', 'calculator', 'cases-carousel' ) ),
+		'trust-service'   => array( 'Услуга', array( 'hero-service', 'service-includes', 'stages', 'advantages', 'contact-swipe', 'tariffs', 'key-idea', 'problems', 'brief', 'brief-quick', 'projects-top', 'calculator', 'cases-carousel', 'diagram', 'service-tree', 'service-table' ) ),
 		'trust-portfolio' => array( 'Портфолио', array( 'cases-grid' ) ),
 		'trust-case'      => array( 'Кейс', array( 'case-task', 'case-obstacles', 'case-work', 'case-results', 'case-positions', 'case-quote', 'case-team' ) ),
 		'trust-post'      => array( 'Запись в блоге', array( 'quote' ) ),
@@ -429,6 +429,118 @@ final class Blocks {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Фоны секции на выбор (поле background_field()): значение => подпись. «Лавандовый в точку» —
+	 * лавандовый с узором из точек (макет bloki-uslug/2.1-drevo-uslug.html, шаг 4.19); он есть у
+	 * каждого блока, где можно выбрать лавандовый фон.
+	 */
+	public const BACKGROUNDS = array(
+		'lavender'      => 'Лавандовый',
+		'lavender-dots' => 'Лавандовый в точку',
+		'white'         => 'Белый',
+		'violet'        => 'Фиолетовый',
+	);
+
+	/**
+	 * Цвета акцента на выбор (ветки «Древа услуг», колонки «Таблицы услуг», шаг 4.19): значение =>
+	 * подпись. Сами цвета — классы .tone-{значение} в main.css (--tone, --tone-bg, --tone-ink).
+	 */
+	public const TONES = array(
+		'violet' => 'Фиолетовый',
+		'blue'   => 'Синий',
+		'teal'   => 'Бирюзовый',
+		'amber'  => 'Оранжевый',
+		'red'    => 'Красный',
+	);
+
+	/**
+	 * Поле «Цвет» с цветами TONES.
+	 *
+	 * @param string $preset Цвет по умолчанию.
+	 * @param array  $extra   Другие настройки поля (name, label, instructions, wrapper).
+	 */
+	public static function tone_field( string $preset, array $extra = array() ): array {
+		return array_merge(
+			array(
+				'name'          => 'color',
+				'label'         => __( 'Цвет', 'trust' ),
+				'type'          => 'select',
+				'choices'       => self::TONES,
+				'default_value' => $preset,
+				'return_format' => 'value',
+			),
+			$extra
+		);
+	}
+
+	/**
+	 * Класс цвета акцента: tone-{цвет}; неизвестный — цвет по умолчанию.
+	 *
+	 * @param mixed  $value   Значение поля.
+	 * @param string $preset Цвет по умолчанию.
+	 */
+	public static function tone( $value, string $preset ): string {
+		return 'tone-' . ( isset( self::TONES[ (string) $value ] ) ? (string) $value : $preset );
+	}
+
+	/**
+	 * Поле «Фон секции» (переключатель) с фонами из BACKGROUNDS.
+	 *
+	 * @param string[] $keys    Фоны блока по порядку ('lavender-dots' добавляется сам после 'lavender').
+	 * @param string   $preset Фон по умолчанию.
+	 * @param array    $extra   Другие настройки поля (label, instructions, wrapper).
+	 */
+	public static function background_field( array $keys, string $preset, array $extra = array() ): array {
+		$choices = array();
+		foreach ( self::background_keys( $keys ) as $key ) {
+			$choices[ $key ] = self::BACKGROUNDS[ $key ];
+		}
+		return array_merge(
+			array(
+				'name'          => 'background',
+				'label'         => __( 'Фон секции', 'trust' ),
+				'type'          => 'button_group',
+				'choices'       => $choices,
+				'default_value' => $preset,
+				'return_format' => 'value',
+				'wrapper'       => array( 'width' => 50 ),
+			),
+			$extra
+		);
+	}
+
+	/**
+	 * Выбранный фон блока: array( основной фон для классов блока — lavender, white, violet;
+	 * классы корневой секции — trust-bg-{фон} и bg-dots у «Лавандового в точку» ).
+	 *
+	 * @param string[] $keys    Фоны блока (как в background_field()).
+	 * @param string   $preset Фон по умолчанию.
+	 * @return array{0: string, 1: string}
+	 */
+	public static function background( array $keys, string $preset ): array {
+		$value = (string) get_field( 'background' );
+		$value = in_array( $value, self::background_keys( $keys ), true ) ? $value : $preset;
+		$base  = 'lavender-dots' === $value ? 'lavender' : $value;
+		return array( $base, 'trust-bg-' . $base . ( 'lavender-dots' === $value ? ' bg-dots' : '' ) );
+	}
+
+	/**
+	 * Фоны блока с «Лавандовым в точку» после лавандового.
+	 *
+	 * @param string[] $keys Фоны блока.
+	 * @return string[]
+	 */
+	private static function background_keys( array $keys ): array {
+		$out = array();
+		foreach ( $keys as $key ) {
+			$out[] = $key;
+			if ( 'lavender' === $key && ! in_array( 'lavender-dots', $keys, true ) ) {
+				$out[] = 'lavender-dots';
+			}
+		}
+		return $out;
 	}
 
 	/**

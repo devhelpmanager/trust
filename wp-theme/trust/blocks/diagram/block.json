@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "trust/diagram",
+	"title": "Главная диаграмма",
+	"description": "Объёмная диаграмма: из каких работ складывается услуга и какая доля у каждой. Под диаграммой — карточки работ, они листаются по кругу. От 3 до 7 работ, сумма процентов — ровно 100.",
+	"icon": "chart-pie",
+	"keywords": [ "диаграмма", "доли", "проценты", "работы", "карусель" ],
+	"textdomain": "trust",
+	"supports": {
+		"html": false,
+		"anchor": false,
+		"align": false,
+		"customClassName": false
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php",
+		"blockVersion": 3
+	}
+}

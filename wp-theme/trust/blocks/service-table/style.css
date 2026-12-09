@@ -1,0 +1,648 @@
+/*
+ * Блок «Таблица услуг» (шаг 4.19, макет bloki-uslug/3.1-tablica-uslug.html).
+ * Шапка — общие классы main.css (.section-head--wide); цвет колонки — .tone-* (main.css), иконки
+ * услуг окрашены в цвет своей колонки. Линии между ячейками — промежуток 1 px сетки на светлом фоне.
+ *
+ * Компьютер: колонки — подсетки (subgrid) общей таблицы, строки выровнены; строк — --span
+ * (шапка + видимые услуги самой длинной колонки, ставят render.php и view.js). Место уже
+ * 1040 px — каждая колонка отдельной карточкой, на планшете услуги в две колонки, уже 640 px — в одну.
+ */
+
+.b-stable {
+	padding: var(--section-y) var(--gutter);
+	background: var(--c-lavender);
+	color: var(--c-text);
+}
+
+.b-stable.trust-bg-white {
+	background: var(--c-white);
+}
+
+.b-stable__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	max-width: var(--content);
+	margin: 0 auto;
+}
+
+/* ===== Шапка и поиск ===== */
+
+.b-stable__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px 48px;
+}
+
+.b-stable__head {
+	flex: 1 1 560px;
+	min-width: 0;
+}
+
+.b-stable__search {
+	position: relative;
+	display: flex;
+	flex: 0 1 340px;
+	align-items: center;
+	min-width: 0;
+}
+
+.b-stable__search svg {
+	position: absolute;
+	left: 14px;
+	color: var(--c-muted-2);
+	pointer-events: none;
+}
+
+.b-stable__search input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	padding: 0 16px 0 44px;
+	border: 1.5px solid var(--c-border-strong);
+	border-radius: 14px;
+	background: var(--c-white);
+	color: var(--c-text);
+	font-family: inherit;
+	font-size: 16px;
+}
+
+.b-stable__search input:hover {
+	border-color: var(--c-decor);
+}
+
+.b-stable__search input:focus-visible {
+	border-color: var(--c-violet);
+	outline: 3px solid var(--c-focus);
+	outline-offset: 1px;
+}
+
+/* ===== Таблица (компьютер) ===== */
+
+.b-stable__table {
+	display: grid;
+	grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+	gap: 1px;
+	overflow: hidden;
+	border: 1px solid var(--c-border);
+	border-radius: 24px;
+	background: var(--c-lavender-3);
+}
+
+.b-stable__col {
+	display: grid;
+	grid-row: 1 / span var(--span);
+	grid-template-rows: subgrid;
+	min-width: 0;
+}
+
+.b-stable__colhead {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 20px 22px 18px;
+	background: #FBF9FF;
+	box-shadow: inset 0 3px 0 var(--tone);
+}
+
+.b-stable__colicon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 11px;
+	background: var(--tone-bg);
+	color: var(--tone);
+}
+
+.b-stable__coltext {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.b-stable__coltitle {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.b-stable__coltitle h3 {
+	margin: 0;
+	font-family: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.b-stable__count {
+	padding: 2px 8px;
+	border-radius: var(--r-pill);
+	background: var(--tone-bg);
+	color: var(--tone-ink);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.b-stable__caption {
+	color: var(--c-muted);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.b-stable__cell {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 20px 22px;
+	background: var(--c-white);
+	color: var(--c-text);
+	text-decoration: none;
+	transition: background 0.15s;
+}
+
+a.b-stable__cell:hover,
+a.b-stable__cell:focus-visible {
+	background: #FBF9FF;
+	color: var(--c-text);
+}
+
+a.b-stable__cell:focus-visible {
+	outline: 3px solid var(--c-focus);
+	outline-offset: -3px;
+}
+
+.b-stable__mark {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 13px;
+	background: var(--tone-bg);
+	color: var(--tone);
+}
+
+.b-stable__mark-text {
+	font-family: var(--f-display);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.b-stable__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	min-width: 0;
+}
+
+.b-stable__name {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.35;
+	transition: color 0.15s;
+}
+
+a.b-stable__cell:hover .b-stable__name,
+a.b-stable__cell:focus-visible .b-stable__name {
+	color: var(--c-violet-dark);
+}
+
+.b-stable__desc {
+	color: var(--c-muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.b-stable__more {
+	display: inline-flex;
+	align-self: flex-end;
+	align-items: center;
+	gap: 6px;
+	margin-top: 6px;
+	color: var(--c-violet);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+	transition: gap 0.15s;
+}
+
+a.b-stable__cell:hover .b-stable__more,
+a.b-stable__cell:focus-visible .b-stable__more {
+	gap: 10px;
+}
+
+/* Пустое место колонки до низа таблицы; при поиске без совпадений — «Нет услуг по запросу» */
+.b-stable__fill {
+	grid-row-end: -1;
+	padding: 20px 22px;
+	background: #FCFBFF;
+	color: var(--c-muted-2);
+	font-size: 14px;
+}
+
+.b-stable__fill > span,
+.b-stable__col.is-full .b-stable__fill {
+	display: none;
+}
+
+.b-stable__col.is-nomatch .b-stable__fill {
+	display: block;
+	background: var(--c-white);
+}
+
+.b-stable__col.is-nomatch .b-stable__fill > span {
+	display: inline;
+}
+
+.b-stable__colmore {
+	display: none;
+}
+
+/* «Показать ещё» на всю таблицу */
+.b-stable__more-row {
+	display: flex;
+	grid-column: 1 / -1;
+	justify-content: center;
+	padding: 16px;
+	background: #FBF9FF;
+}
+
+.b-stable__toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 24px;
+	border: 1.5px solid var(--c-border-strong);
+	border-radius: 12px;
+	background: var(--c-white);
+	color: var(--c-violet);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s;
+}
+
+.b-stable__toggle:hover {
+	border-color: var(--c-decor);
+	background: var(--c-lavender-2);
+}
+
+.b-stable__toggle:focus-visible,
+.b-stable__reset:focus-visible,
+.b-stable__btn:focus-visible {
+	outline: 3px solid var(--c-focus);
+	outline-offset: 2px;
+}
+
+.b-stable__toggle svg {
+	transition: transform 0.2s;
+}
+
+.b-stable__toggle[aria-expanded="true"] svg {
+	transform: rotate(180deg);
+}
+
+.b-stable__lbl-close,
+.b-stable__lbl-p,
+.b-stable__toggle[aria-expanded="true"] :is(.b-stable__lbl-open, .b-stable__lbl-t, .b-stable__lbl-p) {
+	display: none;
+}
+
+.b-stable__toggle[aria-expanded="true"] .b-stable__lbl-close {
+	display: inline;
+}
+
+/* Сколько услуг видно сразу: на компьютере — по числу для компьютера, пока таблица не раскрыта */
+.b-stable:not(.is-search):not(.is-open) .b-stable__cell.is-over-d,
+.b-stable__cell.is-miss {
+	display: none;
+}
+
+/* При поиске кнопки «Показать ещё» не нужны: видны все найденные услуги */
+.b-stable.is-search .b-stable__table .b-stable__more-row,
+.b-stable.is-search .b-stable__col .b-stable__colmore.b-stable__colmore {
+	display: none;
+}
+
+/* Ничего не нашлось — вместо таблицы подсказка */
+.b-stable.is-empty .b-stable__table {
+	display: none;
+}
+
+.b-stable__empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 48px 24px;
+	border: 1px solid var(--c-border);
+	border-radius: 24px;
+	background: var(--c-white);
+	text-align: center;
+}
+
+.b-stable__empty[hidden] {
+	display: none;
+}
+
+.b-stable__empty-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 16px;
+	background: var(--c-lavender-2);
+	color: var(--c-violet);
+}
+
+.b-stable__empty-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+}
+
+.b-stable__empty-text {
+	max-width: 420px;
+	margin: 0;
+	color: var(--c-muted);
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+.b-stable__reset {
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1.5px solid var(--c-border-strong);
+	border-radius: 12px;
+	background: var(--c-white);
+	color: var(--c-violet);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.b-stable__reset:hover {
+	background: var(--c-lavender-2);
+}
+
+/* ===== Плашка «Не нашли нужный вариант?» ===== */
+
+.b-stable__banner {
+	display: grid;
+	grid-template-areas:
+		"icon title btn"
+		"icon text btn";
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px 32px;
+	padding: 32px 40px;
+	border-radius: 24px;
+	background: var(--c-indigo);
+	color: var(--c-white);
+}
+
+.b-stable__banner-icon {
+	display: flex;
+	grid-area: icon;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 56px;
+	height: 56px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #C4B5FD;
+}
+
+.b-stable__banner-title {
+	grid-area: title;
+	align-self: end;
+	margin: 0;
+	font-family: var(--f-display);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.b-stable__banner-text {
+	grid-area: text;
+	align-self: start;
+	margin: 0;
+	color: #C9C5F0;
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+/* Без текста заголовок плашки — по центру значка */
+.b-stable__banner-title:last-of-type {
+	grid-row: 1 / -1;
+	align-self: center;
+}
+
+.b-stable__btn {
+	display: inline-flex;
+	grid-area: btn;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-height: 48px;
+	padding: 0 22px;
+	border-radius: 12px;
+	background: var(--c-white);
+	color: var(--c-indigo);
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background 0.2s;
+}
+
+.b-stable__btn:hover {
+	background: var(--c-lavender-2);
+	color: var(--c-indigo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.b-stable__cell,
+	.b-stable__name,
+	.b-stable__more,
+	.b-stable__toggle svg {
+		transition: none;
+	}
+}
+
+/* ===== Планшет: колонки — отдельные карточки, услуги в две колонки ===== */
+
+@container place (max-width: 1039px) {
+	.b-stable__inner {
+		gap: 24px;
+	}
+
+	.b-stable__search {
+		flex: 1 1 100%;
+	}
+
+	.b-stable__table {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	.b-stable__col {
+		grid-template-rows: none;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1px;
+		overflow: hidden;
+		border: 1px solid var(--c-border);
+		border-radius: 20px;
+		background: var(--c-lavender-3);
+	}
+
+	.b-stable__colhead,
+	.b-stable__cell.is-wide-t,
+	.b-stable__fill,
+	.b-stable__colmore {
+		grid-column: 1 / -1;
+	}
+
+	.b-stable__colhead {
+		padding: 18px 20px 16px;
+	}
+
+	.b-stable__fill {
+		display: none;
+		grid-row-end: auto;
+		padding: 18px 20px;
+	}
+
+	.b-stable__more-row {
+		display: none;
+	}
+
+	/* Видно сразу — по числу для планшета, пока колонка не раскрыта */
+	.b-stable:not(.is-search):not(.is-open) .b-stable__cell.is-over-d {
+		display: flex;
+	}
+
+	.b-stable:not(.is-search) .b-stable__col:not(.is-open) .b-stable__cell.is-over-t {
+		display: none;
+	}
+
+	.b-stable__col.has-more-t .b-stable__colmore {
+		display: block;
+		padding: 12px 16px 16px;
+		background: var(--c-white);
+	}
+
+	.b-stable__colmore .b-stable__toggle {
+		width: 100%;
+		padding: 0 18px;
+	}
+
+	.b-stable__banner {
+		grid-template-areas:
+			"icon title"
+			"icon text"
+			"btn btn";
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 24px;
+		padding: 28px 32px;
+	}
+
+	.b-stable__banner-title:last-of-type {
+		grid-row: title;
+	}
+
+	.b-stable__btn {
+		justify-self: end;
+		min-height: 44px;
+		margin-top: 12px;
+		padding: 0 20px;
+		border-radius: 10px;
+	}
+}
+
+/* ===== Телефон: услуги в одну колонку ===== */
+
+@container place (max-width: 639px) {
+	.b-stable__col {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.b-stable__cell {
+		padding: 18px;
+	}
+
+	.b-stable:not(.is-search) .b-stable__col:not(.is-open) .b-stable__cell.is-over-t {
+		display: flex;
+	}
+
+	.b-stable:not(.is-search) .b-stable__col:not(.is-open) .b-stable__cell.is-over-p {
+		display: none;
+	}
+
+	.b-stable__col.has-more-t .b-stable__colmore {
+		display: none;
+	}
+
+	.b-stable__col.has-more-p .b-stable__colmore {
+		display: block;
+		padding: 12px 16px 16px;
+		background: var(--c-white);
+	}
+
+	.b-stable__lbl-t {
+		display: none;
+	}
+
+	.b-stable__toggle:not([aria-expanded="true"]) .b-stable__lbl-p {
+		display: inline;
+	}
+
+	.b-stable__banner {
+		grid-template-areas:
+			"icon title"
+			"text text"
+			"btn btn";
+		gap: 16px;
+		padding: 24px 20px;
+	}
+
+	.b-stable__banner-icon {
+		width: 48px;
+		height: 48px;
+	}
+
+	.b-stable__banner-title {
+		align-self: center;
+		font-size: 20px;
+	}
+
+	.b-stable__btn {
+		justify-self: stretch;
+		margin-top: 0;
+	}
+}

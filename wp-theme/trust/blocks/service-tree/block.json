@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "trust/service-tree",
+	"title": "Древо услуг",
+	"description": "Главная услуга слева и ветки к 2–3 дочерним услугам. Каждая дочерняя услуга — карточка-ссылка на свою страницу: значок, название, описание и метки. На планшете и телефоне древо вертикальное.",
+	"icon": "networking",
+	"keywords": [ "древо", "направления", "дочерние услуги", "ветки" ],
+	"textdomain": "trust",
+	"supports": {
+		"html": false,
+		"anchor": false,
+		"align": false,
+		"customClassName": false
+	},
+	"style": "file:./style.css",
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php",
+		"blockVersion": 3
+	}
+}

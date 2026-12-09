@@ -40,18 +40,13 @@ return array_merge(
 			'default_value' => 'three',
 			'wrapper'       => array( 'width' => 50 ),
 		),
-		array(
-			'name'          => 'background',
-			'label'         => __( 'Фон', 'trust' ),
-			'type'          => 'button_group',
-			'choices'       => array(
-				'white'    => __( 'Белый', 'trust' ),
-				'lavender' => __( 'Лавандовый', 'trust' ),
-			),
-			'default_value' => 'white',
-			'return_format' => 'value',
-			'instructions'  => __( 'На белом — лавандовые карточки, на лавандовом — белые с рамкой (как в портфолио).', 'trust' ),
-			'wrapper'       => array( 'width' => 50 ),
+		Trust\Blocks::background_field(
+			array( 'white', 'lavender' ),
+			'white',
+			array(
+				'label'        => __( 'Фон', 'trust' ),
+				'instructions' => __( 'На белом — лавандовые карточки, на лавандовом — белые с рамкой (как в портфолио).', 'trust' ),
+			)
 		),
 		array(
 			'name'          => 'source',

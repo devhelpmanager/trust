@@ -19,20 +19,20 @@ use Trust\Icons;
 
 defined( 'ABSPATH' ) || exit;
 
-$trust_bg       = 'white' === get_field( 'background' ) ? 'white' : 'lavender';
-$trust_anchor   = Blocks::anchor( get_field( 'anchor' ) );
-$trust_title    = Block_Texts::field( 'title', 'cta_title' );
-$trust_text     = Block_Texts::field( 'text', 'cta_text' );
-$trust_title_id = Blocks::uid( $block, 'title' );
-$trust_label    = Block_Texts::field( 'button_label', 'cta_button' );
-$trust_url      = trim( (string) get_field( 'button_url' ) );
-$trust_url      = '' !== $trust_url ? $trust_url : Block_Texts::page_url( 'cta_page', 'contacts' );
-$trust_url      = '' !== $trust_url ? $trust_url : '#callback-modal';
-$trust_contacts = false !== get_field( 'contacts' );
-$trust_phone    = $trust_contacts ? Contacts::main_phone() : null;
-$trust_telegram = $trust_contacts ? Contacts::telegram() : null;
+list( $trust_bg, $trust_bg_class ) = Blocks::background( array( 'lavender', 'white' ), 'lavender' );
+$trust_anchor                      = Blocks::anchor( get_field( 'anchor' ) );
+$trust_title                       = Block_Texts::field( 'title', 'cta_title' );
+$trust_text                        = Block_Texts::field( 'text', 'cta_text' );
+$trust_title_id                    = Blocks::uid( $block, 'title' );
+$trust_label                       = Block_Texts::field( 'button_label', 'cta_button' );
+$trust_url                         = trim( (string) get_field( 'button_url' ) );
+$trust_url                         = '' !== $trust_url ? $trust_url : Block_Texts::page_url( 'cta_page', 'contacts' );
+$trust_url                         = '' !== $trust_url ? $trust_url : '#callback-modal';
+$trust_contacts                    = false !== get_field( 'contacts' );
+$trust_phone                       = $trust_contacts ? Contacts::main_phone() : null;
+$trust_telegram                    = $trust_contacts ? Contacts::telegram() : null;
 ?>
-<section class="b-cta dark-card-sec dark-card-sec--<?php echo esc_attr( $trust_bg ); ?> trust-bg-<?php echo esc_attr( $trust_bg ); ?>"<?php echo $trust_anchor ? ' id="' . esc_attr( $trust_anchor ) . '"' : ''; ?> aria-labelledby="<?php echo esc_attr( $trust_title_id ); ?>">
+<section class="b-cta dark-card-sec dark-card-sec--<?php echo esc_attr( $trust_bg ); ?> <?php echo esc_attr( $trust_bg_class ); ?>"<?php echo $trust_anchor ? ' id="' . esc_attr( $trust_anchor ) . '"' : ''; ?> aria-labelledby="<?php echo esc_attr( $trust_title_id ); ?>">
 	<div class="dark-card">
 		<span class="dark-card__circle dark-card__circle--top" aria-hidden="true"></span>
 		<span class="dark-card__circle dark-card__circle--bottom" aria-hidden="true"></span>

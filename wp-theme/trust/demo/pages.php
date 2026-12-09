@@ -379,6 +379,9 @@ $trust_faq_more = array(
  *
  * @param array $extra Свои блоки страницы — сразу после первого экрана.
  */
+// Данные превью блока (example.php) — демо блоков страниц услуг шага 4.19 (макеты bloki-uslug/).
+$trust_example = static fn( string $name ): array => require TRUST_DIR . '/blocks/' . $name . '/example.php';
+
 $trust_service_stub = static function ( array $extra = array() ) use ( $trust_service_hero, $trust_lines, $trust_stages, $trust_advantages, $trust_faq_more, $trust_contact_swipe, $trust_blog ): array {
 	$work = static fn( string $icon, int $n ): array => array(
 		'icon'        => $icon,
@@ -500,7 +503,8 @@ return array(
 		'path'   => 'dizayn',
 		'title'  => 'Дизайн',
 		'type'   => 'service',
-		'blocks' => $trust_service_stub(),
+		// Шаг 4.19: «Главная диаграмма» (bloki-uslug/1.1-diagramma-oval.html).
+		'blocks' => $trust_service_stub( array( array( 'diagram', $trust_example( 'diagram' ) ) ) ),
 	),
 	array(
 		'path'   => 'sozdanie-saytov',
@@ -531,6 +535,9 @@ return array(
 		// «Главная мысль», полный бриф.
 		'blocks' => array(
 			$trust_service_hero(),
+			// Шаг 4.19: «Древо услуг» и «Таблица услуг» (bloki-uslug/2.1-drevo-uslug.html, 3.1-tablica-uslug.html).
+			array( 'service-tree', $trust_example( 'service-tree' ) ),
+			array( 'service-table', $trust_example( 'service-table' ) ),
 			array(
 				'tariffs',
 				array(

@@ -22,12 +22,12 @@ use Trust\Reviews;
 
 defined( 'ABSPATH' ) || exit;
 
-$trust_view   = 'two' === get_field( 'view' ) ? 'two' : 'three';
-$trust_bg     = 'lavender' === get_field( 'background' ) ? 'lavender' : 'white';
-$trust_source = (string) get_field( 'source' );
-$trust_count  = (int) get_field( 'count' );
-$trust_count  = $trust_count > 0 ? min( 9, $trust_count ) : ( 'two' === $trust_view ? 2 : 3 );
-$trust_args   = array(
+$trust_view                        = 'two' === get_field( 'view' ) ? 'two' : 'three';
+list( $trust_bg, $trust_bg_class ) = Blocks::background( array( 'white', 'lavender' ), 'white' );
+$trust_source                      = (string) get_field( 'source' );
+$trust_count                       = (int) get_field( 'count' );
+$trust_count                       = $trust_count > 0 ? min( 9, $trust_count ) : ( 'two' === $trust_view ? 2 : 3 );
+$trust_args                        = array(
 	'post_type'      => 'review',
 	'post_status'    => 'publish',
 	'posts_per_page' => $trust_count + 6, // С запасом: отзывы без текста пропускаются.
@@ -86,7 +86,7 @@ $trust_more_url = '' !== $trust_more ? Page_Types::url( 'reviews' ) : '';
 $trust_original = Blocks::text( 'original_label', __( 'Оригинал', 'trust' ) );
 $trust_mark     = '<svg class="b-reviews__mark" viewBox="0 0 44 34" aria-hidden="true" focusable="false"><path d="M0 34V20.4C0 8.9 6.2 2.1 17.4 0l1.9 4.6C13 6.4 10.2 10 9.8 15.3H18V34H0zm25 0V20.4C25 8.9 31.2 2.1 42.4 0l1.6 4.6c-6.3 1.8-9.1 5.4-9.5 10.7H43V34H25z"/></svg>';
 ?>
-<section class="b-reviews b-reviews--<?php echo esc_attr( $trust_view ); ?> b-reviews--<?php echo esc_attr( $trust_bg ); ?> trust-bg-<?php echo esc_attr( $trust_bg ); ?>"<?php echo $trust_anchor ? ' id="' . esc_attr( $trust_anchor ) . '"' : ''; ?><?php echo $trust_title ? ' aria-labelledby="' . esc_attr( $trust_title_id ) . '"' : ''; ?>>
+<section class="b-reviews b-reviews--<?php echo esc_attr( $trust_view ); ?> b-reviews--<?php echo esc_attr( $trust_bg ); ?> <?php echo esc_attr( $trust_bg_class ); ?>"<?php echo $trust_anchor ? ' id="' . esc_attr( $trust_anchor ) . '"' : ''; ?><?php echo $trust_title ? ' aria-labelledby="' . esc_attr( $trust_title_id ) . '"' : ''; ?>>
 	<div class="b-reviews__inner">
 		<div class="b-reviews__top">
 			<?php if ( $trust_eyebrow || $trust_title || $trust_lead ) : ?>

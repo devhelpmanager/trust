@@ -1,0 +1,191 @@
+<?php
+/**
+ * Превью блока «Таблица услуг» в списке блоков и демо на странице «SEO-продвижение» (тексты из макета
+ * bloki-uslug/3.1-tablica-uslug.html). Ссылки — «#»: страниц услуг пока нет (правка заказчика).
+ *
+ * @package Trust
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$trust_link = array(
+	'title'  => '',
+	'url'    => '#',
+	'target' => '',
+);
+
+return array(
+	'background'         => 'lavender',
+	'eyebrow'            => 'Услуги',
+	'title'              => 'SEO по типу сайта',
+	'lead'               => 'У магазина, клиники и новостного портала разные задачи в поиске. Выберите свой случай — на странице услуги расскажем, что учитываем и как работаем.',
+	'search'             => 1,
+	'search_placeholder' => 'Найти услугу, например «маркетплейс»',
+	'columns'            => array(
+		array(
+			'title'   => 'Тип сайта',
+			'caption' => 'Устройство и задачи сайта',
+			'icon'    => 'okno-sayta',
+			'color'   => 'violet',
+		),
+		array(
+			'title'   => 'Тематика',
+			'caption' => 'Особенности ниши и требования поисковиков',
+			'icon'    => 'mishen',
+			'color'   => 'teal',
+		),
+		array(
+			'title'   => 'Площадки и технологии',
+			'caption' => 'Площадки Google и сайты на JavaScript',
+			'icon'    => 'mikroskhema',
+			'color'   => 'amber',
+		),
+	),
+	'more_label'         => 'Подробнее',
+	'services'           => array(
+		array(
+			'name'        => 'SEO для интернет-магазинов',
+			'column'      => '1',
+			'description' => 'Фильтры, карточки товаров, дубли страниц и краулинговый бюджет',
+			'mark'        => 'icon',
+			'icon'        => 'internet-magazin',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для сайтов услуг',
+			'column'      => '1',
+			'description' => 'Коммерческие факторы, регион и отдельная страница под каждую услугу',
+			'mark'        => 'icon',
+			'icon'        => 'sayt-uslug',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для инфо-сайтов',
+			'column'      => '1',
+			'description' => 'Семантика, кластеры статей и монетизация трафика',
+			'mark'        => 'icon',
+			'icon'        => 'info-sayt',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для крупных порталов',
+			'column'      => '1',
+			'description' => 'Индексация сотен тысяч страниц и оптимизация шаблонов',
+			'mark'        => 'icon',
+			'icon'        => 'krupnyy-portal',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для сайтов в Google News',
+			'column'      => '3',
+			'description' => 'Требования Google News, быстрая индексация и разметка статей',
+			'mark'        => 'icon',
+			'icon'        => 'google-news',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для сайтов в Google Discover',
+			'column'      => '3',
+			'description' => 'Крупные изображения, E-E-A-T и цепляющие заголовки',
+			'mark'        => 'icon',
+			'icon'        => 'google-discover',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для мультиязычных порталов',
+			'column'      => '1',
+			'description' => 'hreflang, структура URL и локализация контента',
+			'mark'        => 'icon',
+			'icon'        => 'multiyazychnyy-sayt',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для новостных сайтов',
+			'column'      => '1',
+			'description' => 'Скорость индексации, новостные агрегаторы и сюжеты',
+			'mark'        => 'icon',
+			'icon'        => 'novostnoy-sayt',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для спортивных сайтов',
+			'column'      => '2',
+			'description' => 'Матчи и трансляции, live-страницы и пиковые нагрузки',
+			'mark'        => 'icon',
+			'icon'        => 'sport',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для медицинского сайта',
+			'column'      => '2',
+			'description' => 'YMYL-тематика, экспертность авторов, лицензии и отзывы',
+			'mark'        => 'icon',
+			'icon'        => 'medicina',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для сайта 18+',
+			'column'      => '2',
+			'description' => 'Ограничения поисковых систем, безопасный поиск и ссылки',
+			'mark'        => 'text',
+			'text'        => '18+',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для маркетплейсов',
+			'column'      => '1',
+			'description' => 'Карточки продавцов, фасетная навигация и миллионы URL',
+			'mark'        => 'icon',
+			'icon'        => 'marketpleys',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для JS-сайтов (SPA, SSR)',
+			'column'      => '3',
+			'description' => 'Рендеринг, SSR и пререндер, индексация JavaScript',
+			'mark'        => 'icon',
+			'icon'        => 'js-sayt',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для стоматологии',
+			'column'      => '2',
+			'description' => 'Услуги и цены, врачи, локальная выдача и карты',
+			'mark'        => 'icon',
+			'icon'        => 'stomatologiya',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для юридической компании',
+			'column'      => '2',
+			'description' => 'Экспертные статьи, практики, кейсы и доверие',
+			'mark'        => 'icon',
+			'icon'        => 'yuridicheskie-uslugi',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для салона красоты',
+			'column'      => '2',
+			'description' => 'Карты, онлайн-запись, страницы услуг и отзывы',
+			'mark'        => 'icon',
+			'icon'        => 'salon-krasoty',
+			'link'        => $trust_link,
+		),
+		array(
+			'name'        => 'SEO для агентства недвижимости',
+			'column'      => '2',
+			'description' => 'Каталог объектов, фильтры, новостройки и районы',
+			'mark'        => 'icon',
+			'icon'        => 'nedvizhimost',
+			'link'        => $trust_link,
+		),
+	),
+	'limit_desktop'      => 4,
+	'limit_tablet'       => 4,
+	'limit_phone'        => 3,
+	'banner'             => 1,
+	'banner_title'       => 'Не нашли нужный вариант?',
+	'banner_text'        => 'Расскажите о сайте — SEO-специалист бесплатно подскажет, какая услуга подойдёт и с чего начать.',
+	'banner_button'      => 'Задать вопрос SEO-шнику',
+	'banner_action'      => 'link',
+);

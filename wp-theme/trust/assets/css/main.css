@@ -27,6 +27,7 @@
 	--c-lavender: #F8F5FF;        /* фон секций */
 	--c-lavender-2: #F3EEFF;      /* плашки иконок, наведение контурных кнопок */
 	--c-lavender-3: #EEE7FE;      /* бейджи, круглые кнопки-стрелки */
+	--c-dots: #E3DAF7;            /* точки фона «Лавандовый в точку» */
 	--c-tabs: #EAE3FB;            /* полоса вкладок */
 
 	/* Текст */
@@ -352,6 +353,22 @@ textarea {
 	color: var(--c-white);
 }
 
+/* Фон «Лавандовый в точку» (Trust\Blocks::background(), шаг 4.19; макет bloki-uslug/2.1-drevo-uslug.html):
+   узор из точек поверх лавандового фона блока. Класс повторён дважды: правило должно перекрыть
+   свойство background блока, а файлы блоков подключаются после main.css. */
+.bg-dots.bg-dots {
+	background-image: radial-gradient(var(--c-dots) 1.2px, transparent 1.3px);
+	background-size: 22px 22px;
+}
+
+/* Цвета акцента (Trust\Blocks::tone(), шаг 4.19): ветки «Древа услуг», колонки «Таблицы услуг».
+   --tone — значок и линии, --tone-bg — плашка значка, --tone-ink — текст на светлой плашке. */
+.tone-violet { --tone: #6D28D9; --tone-bg: #F3EEFF; --tone-ink: #5B21B6; }
+.tone-blue { --tone: #2563EB; --tone-bg: #EAF1FF; --tone-ink: #1E40AF; }
+.tone-teal { --tone: #0F766E; --tone-bg: #E6F8F5; --tone-ink: #115E59; }
+.tone-amber { --tone: #B45309; --tone-bg: #FEF3E2; --tone-ink: #92400E; }
+.tone-red { --tone: #DC2626; --tone-bg: #FEEFEC; --tone-ink: #B91C1C; }
+
 /* Правка заказчика: два блока одного фона подряд — без двойного отступа между ними (у второго
    нет верхнего отступа, между блоками остаётся один --section-y). Класс trust-bg-* — у корневой
    секции каждого блока по его фону. */
@@ -488,6 +505,23 @@ textarea {
 .section-lead--lg {
 	font-size: 18px;
 	line-height: 1.55;
+}
+
+/* Шапка во всю ширину блока, вводный текст 18 px (на телефоне 16 px) цветом текста — блоки страниц
+   услуг шага 4.19: «Главная диаграмма», «Древо услуг», «Таблица услуг». */
+.section-head--wide {
+	max-width: none;
+}
+
+.section-head--wide .section-lead {
+	font-size: 18px;
+	color: var(--c-text-2);
+}
+
+@container place (max-width: 639px) {
+	.section-head--wide .section-lead {
+		font-size: 16px;
+	}
 }
 
 .section--violet .eyebrow {

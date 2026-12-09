@@ -15,9 +15,21 @@ defined( 'ABSPATH' ) || exit;
 final class Icons {
 
 	/**
-	 * Разобранный спрайт: id => array( viewBox, внутренняя разметка, залитая ли иконка ).
+	 * Группы в выборе иконки (атрибут data-group у символа спрайта): слаг => название. Иконки без
+	 * группы (стрелки, бургер, соцсети, знак логотипа) в выборе не показываются.
+	 */
+	public const GROUPS = array(
+		'tematiki'    => 'Тематики',
+		'tipy-saytov' => 'Типы сайтов',
+		'ploshchadki' => 'Площадки',
+		'tekhnologii' => 'Технологии',
+		'obshchie'    => 'Общие',
+	);
+
+	/**
+	 * Разобранный спрайт: id => array( viewBox, внутренняя разметка, залитая ли иконка, группа, подпись ).
 	 *
-	 * @var array<string, array{0: string, 1: string, 2: bool}>|null
+	 * @var array<string, array{0: string, 1: string, 2: bool, 3: string, 4: string}>|null
 	 */
 	private static ?array $symbols = null;
 
@@ -87,11 +99,17 @@ final class Icons {
 	 * Поле SCF «Иконка» — список с превью значков (ТЗ, п. 8.1): select с поиском, у каждого
 	 * варианта и у выбранного значения — сама иконка (assets/js/icon-select.js).
 	 *
+	 * В списке — группы (шаг 4.19): первой «Иконки блока» (choices поля, подобранные под блок, если
+	 * они есть), за ней все иконки темы по группам GROUPS — Тематики, Типы сайтов, Площадки,
+	 * Технологии, Общие. Иконка из «Иконок блока» в общих группах не повторяется.
+	 *
 	 * @param array $field Поле: name, label, choices (имя иконки => подпись), default_value, wrapper и др.
 	 */
 	public static function field( array $field ): array {
 		$wrapper          = $field['wrapper'] ?? array();
 		$wrapper['class'] = trim( ( $wrapper['class'] ?? '' ) . ' trust-icon-select' );
+		$own              = (array) ( $field['choices'] ?? array() );
+		$field['choices'] = ( $own ? array( __( 'Иконки блока', 'trust' ) => $own ) : array() ) + self::choices( array_keys( $own ) );
 		return array_merge(
 			array(
 				'name'  => 'icon',
@@ -102,6 +120,28 @@ final class Icons {
 			$field,
 			array( 'wrapper' => $wrapper )
 		);
+	}
+
+	/**
+	 * Все иконки выбора по группам: название группы => (имя иконки => подпись).
+	 *
+	 * @param string[] $except Иконки, которых не должно быть в списке.
+	 * @return array<string, array<string, string>>
+	 */
+	public static function choices( array $except = array() ): array {
+		$groups = array();
+		foreach ( self::symbols() as $id => $symbol ) {
+			if ( isset( self::GROUPS[ $symbol[3] ] ) && ! in_array( $id, $except, true ) ) {
+				$groups[ $symbol[3] ][ $id ] = '' !== $symbol[4] ? $symbol[4] : $id;
+			}
+		}
+		$out = array();
+		foreach ( self::GROUPS as $slug => $title ) {
+			if ( ! empty( $groups[ $slug ] ) ) {
+				$out[ $title ] = $groups[ $slug ];
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -142,7 +182,7 @@ final class Icons {
 	/**
 	 * Читает спрайт один раз за запрос.
 	 *
-	 * @return array<string, array{0: string, 1: string, 2: bool}>
+	 * @return array<string, array{0: string, 1: string, 2: bool, 3: string, 4: string}>
 	 */
 	private static function symbols(): array {
 		if ( null !== self::$symbols ) {
@@ -153,9 +193,20 @@ final class Icons {
 		$file          = TRUST_DIR . '/assets/icons/sprite.svg';
 		$svg           = is_readable( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- локальный файл темы.
 
-		if ( preg_match_all( '~<symbol\s+id="([a-z0-9-]+)"\s+viewBox="([^"]+)"(\s+data-style="fill")?>(.*?)</symbol>~s', (string) $svg, $matches, PREG_SET_ORDER ) ) {
+		if ( preg_match_all( '~<symbol\s([^>]*)>(.*?)</symbol>~s', (string) $svg, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $m ) {
-				self::$symbols[ $m[1] ] = array( $m[2], trim( $m[4] ), '' !== $m[3] );
+				preg_match_all( '~([a-zA-Z-]+)="([^"]*)"~', $m[1], $pairs );
+				$attrs = array_combine( $pairs[1], $pairs[2] );
+				if ( empty( $attrs['id'] ) || empty( $attrs['viewBox'] ) ) {
+					continue;
+				}
+				self::$symbols[ $attrs['id'] ] = array(
+					$attrs['viewBox'],
+					trim( $m[2] ),
+					'fill' === ( $attrs['data-style'] ?? '' ),
+					$attrs['data-group'] ?? '',
+					$attrs['data-label'] ?? '',
+				);
 			}
 		}
 		return self::$symbols;

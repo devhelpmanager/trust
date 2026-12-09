@@ -395,6 +395,15 @@ const PORTFOLIO_CASES_CSS = `
 		#cases { padding-top: 48px !important; padding-bottom: 48px !important; }
 	}
 `;
+// Блоки страниц услуг (bloki-uslug/, шаг 4.19): отступ секции --sy по ширине экрана, как --section-y темы.
+const BLOKI_USLUG_CSS = `
+	:root { --sy: 64px; }
+	@media (max-width: 1100px) { :root { --sy: 56px; } }
+	@media (max-width: 760px) { :root { --sy: 48px; } }
+	section[style*="padding: 96px 40px"], section[style*="padding: 72px 40px"], section[style*="padding: 56px 20px"] { padding: var(--sy) clamp(20px, 4vw, 48px) !important; }
+	/* H2 — общий размер заголовков секций темы (--fs-h2); в макетах 44 / 36 / 28 px по ширине блока */
+	section h2 { font-size: clamp(28px, 3.4vw, 44px) !important; }
+`;
 const MOCKUP_CSS = {
 	// Кейс: у картинки графика рамка внутри размера (в макете картинка с рамкой шире колонки на 2 px).
 	// Кейс (шаги 4.17, 5.8): первый экран — общая тёмная карточка первых экранов (hero.css): H1 на
@@ -895,6 +904,14 @@ const MOCKUP_CSS = {
 		section > div > div:last-child { flex: none !important; }
 		section > div > div:last-child p { max-width: 860px !important; box-sizing: border-box !important; }
 	`,
+	// Блоки страниц услуг (шаг 4.19): отступы секций 64 / 56 / 48 px и боковые — как у всех блоков
+	// (clamp(20px, 4vw, 48px)); в макетах 96 / 72 / 56 и 40 / 20 px.
+	'bloki-uslug/1.1-diagramma-oval.html': BLOKI_USLUG_CSS + `
+		section[style*="padding: 96px 0"], section[style*="padding: 72px 0"], section[style*="padding: 56px 0"] { padding-top: var(--sy) !important; padding-bottom: var(--sy) !important; }
+		section div[style*="max-width: 1280px"] { max-width: calc(1200px + 2 * clamp(20px, 4vw, 48px)) !important; padding-left: clamp(20px, 4vw, 48px) !important; padding-right: clamp(20px, 4vw, 48px) !important; }
+	`,
+	'bloki-uslug/2.1-drevo-uslug.html': BLOKI_USLUG_CSS,
+	'bloki-uslug/3.1-tablica-uslug.html': BLOKI_USLUG_CSS,
 };
 
 /**
