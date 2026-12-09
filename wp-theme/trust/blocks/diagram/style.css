@@ -9,7 +9,7 @@
 	--w: min(620px, 100cqi - 448px); /* ширина карточки */
 	--gap: 24px;
 
-	padding-block: var(--section-y);
+	padding: var(--section-y) var(--gutter);
 	background: var(--c-lavender);
 	color: var(--c-text);
 }
@@ -29,7 +29,7 @@
 .b-diagram .is-c7 { --c: #2563EB; --ink: #FFFFFF; --strong: #2563EB; }
 
 .b-diagram__wrap {
-	width: min(var(--content), 100% - 2 * var(--gutter));
+	max-width: var(--content);
 	margin-inline: auto;
 }
 
@@ -162,7 +162,8 @@
 /* ===== Лента карточек ===== */
 
 .b-diagram__viewport {
-	margin-top: 8px;
+	/* Лента — во всю ширину раздела (в тексте — до краёв карточки), за боковые отступы */
+	margin: 8px calc(-1 * var(--gutter)) 0;
 	overflow: hidden;
 	touch-action: pan-y;
 	user-select: none;
