@@ -1428,7 +1428,10 @@ HTTP 404, `noindex`.
      - RAR: WordPress сверял архив с типом `application/rar`, сервер называет его `application/x-rar`.
      - Демо: `demo/images/robots.txt` (пример для WordPress), блок после абзаца «Открытыми
        оставляют…»; в «Все блоки» — тот же файл.
-     - **Итог:** тест `files.js` — 30 из 30.
+     - Тесты: `inserter` (блок в «Общих блоках»), `places` (у блока — файл), `post` (пример файла не
+       участвует в сверке статьи с макетом — в макете его нет).
+     - **Итог:** тест `files.js` — 30 из 30; затронутые тесты (smoke, demo, images, inserter, guard,
+       post, prose, visual, places, min, site, comments, schema, blog, content-blocks) — пройдены.
 
 ---
 
