@@ -146,12 +146,12 @@ configure() {
 		);
 	}
 	add_filter( 'pre_option_show_avatars', '__return_zero' );
-	// Запросы к api.wordpress.org (проверки обновлений из WP-CLI и админки) — пустой ответ без сети:
-	// иначе каждая заблокированная проверка пишет предупреждение в журнал ошибок.
+	// Проверки обновлений (api.wordpress.org: update-check, version-check) из WP-CLI и админки —
+	// пустой ответ без сети: иначе каждая заблокированная проверка пишет предупреждение в журнал.
 	add_filter(
 		'pre_http_request',
 		static function ( $pre, $args, $url ) {
-			if ( false === strpos( (string) $url, 'api.wordpress.org' ) ) {
+			if ( ! preg_match( '~api\.wordpress\.org/(plugins|themes)/update-check/|api\.wordpress\.org/core/version-check/~', (string) $url ) ) {
 				return $pre;
 			}
 			return array(
