@@ -18,19 +18,21 @@ SEO-продвижение, создание сайтов и контекстн�
 | [`seo-vopros/`](seo-vopros/) | Раздел «Вопросы по SEO»: страница с формой вопроса и списком ответов `vopros-seo.html`, страница ответа `otvet.html` и блок «Хотите бесплатно задать вопрос SEO-специалисту?» для вставки на другие страницы — с кнопкой (`blok-vopros.html`) и с формой (`blok-vopros-forma.html`). |
 | [`o-nas/`](o-nas/) | Раздел «О нас»: контакты `kontakty.html`, о компании `o-kompanii.html`, команда `komanda.html`, отзывы `otzyvy.html`, карьера `karera.html`, публичная оферта `oferta.html`, политика cookie `politika-cookie.html`, согласие на обработку персональных данных `soglasie-pd.html` и блок «Обсудим ваш проект» `blok-cta.html`. |
 | [`portfolio-blog-404/`](portfolio-blog-404/) | Портфолио с фильтрами `portfolio.html`, страница кейса `keys.html`, рубрика блога `rubrika.html`, тег блога `teg.html`, страница 404 `404.html` и блок «Обсудим ваш проект» `blok-cta.html`. Обложки кейсов, графики и обложки статей — в папке `images`. |
+| [`bloki-uslug/`](bloki-uslug/) | Новые блоки страниц услуг: 1.1 «Главная диаграмма» с овальной диаграммой и лентой карточек `1.1-diagramma-oval.html`, 2.1 «Древо услуг» `2.1-drevo-uslug.html`, 3.1 «Таблица услуг» по колонкам `3.1-tablica-uslug.html` и 3.2 — 100 иконок для новых услуг `3.2-ikonki.html`. Иконки отдельными SVG-файлами — в папке `ikonki-svg`. |
 | [`iskhodniki/holst-blokov/`](iskhodniki/holst-blokov/) | Исходные файлы холста с блоками (`.dc.html` и `canvas.json`). Открываются только в Claude Design, в обычном браузере не работают. |
 | [`iskhodniki/holst-stranitsy/`](iskhodniki/holst-stranitsy/) | Исходные файлы холста с шаблоном страницы. Тоже только для Claude Design. |
 | [`iskhodniki/holst-bloga/`](iskhodniki/holst-bloga/) | Исходные файлы холста с блогом: список статей, статья, страница автора, шапка, подвал и блок свежих статей. Только для Claude Design. |
 | [`iskhodniki/holst-voprosov/`](iskhodniki/holst-voprosov/) | Исходные файлы холста «Вопросы по SEO»: страница вопросов, страница ответа, встраиваемый блок, шапка и подвал. Только для Claude Design. |
 | [`iskhodniki/holst-o-nas/`](iskhodniki/holst-o-nas/) | Исходные файлы холста «О нас»: восемь страниц раздела, блок «Обсудим ваш проект», шапка и подвал. Только для Claude Design. |
 | [`iskhodniki/holst-portfolio/`](iskhodniki/holst-portfolio/) | Исходные файлы холста «Портфолио, блог и 404»: портфолио, кейс, рубрика и тег блога, страница 404, блок «Обсудим ваш проект», шапка и подвал. Только для Claude Design. |
+| [`iskhodniki/holst-novye-bloki/`](iskhodniki/holst-novye-bloki/) | Исходные файлы холста с новыми блоками страниц услуг: 1.1, 2.1, 3.1 и 3.2 с версиями для планшета и телефона. Только для Claude Design. |
 | [`docs/TZ-WordPress-tema.md`](docs/TZ-WordPress-tema.md) | Техническое задание на WordPress-тему по этому дизайну: блоки, типы страниц, поля, SEO, микроразметка schema.org, формы, тесты и критерии приёмки. |
 
 ## Как посмотреть
 
 **На компьютере.** Нажмите **Code → Download ZIP**, распакуйте и откройте `seo-bloki/index.html`,
-`seo-stranitsa/index.html`, `seo-blog/blog.html`, `seo-vopros/vopros-seo.html`, `o-nas/kontakty.html`
-или `portfolio-blog-404/portfolio.html`.
+`seo-stranitsa/index.html`, `seo-blog/blog.html`, `seo-vopros/vopros-seo.html`, `o-nas/kontakty.html`,
+`portfolio-blog-404/portfolio.html` или любую страницу из `bloki-uslug/`.
 
 **Онлайн по ссылке (GitHub Pages).** В репозитории откройте **Settings → Pages**, в поле
 **Source** выберите **Deploy from a branch**, ветку **main** и папку **/ (root)**, нажмите **Save**.
@@ -57,6 +59,10 @@ SEO-продвижение, создание сайтов и контекстн�
 - https://devhelpmanager.github.io/trust/portfolio-blog-404/rubrika.html — рубрика блога
 - https://devhelpmanager.github.io/trust/portfolio-blog-404/teg.html — тег блога
 - https://devhelpmanager.github.io/trust/portfolio-blog-404/404.html — страница 404
+- https://devhelpmanager.github.io/trust/bloki-uslug/1.1-diagramma-oval.html — главная диаграмма, вариант 2
+- https://devhelpmanager.github.io/trust/bloki-uslug/2.1-drevo-uslug.html — древо услуг, вариант 2
+- https://devhelpmanager.github.io/trust/bloki-uslug/3.1-tablica-uslug.html — таблица услуг по колонкам
+- https://devhelpmanager.github.io/trust/bloki-uslug/3.2-ikonki.html — 100 иконок для услуг
 
 ## Стиль кратко
 

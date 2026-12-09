@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблица услуг по колонкам (3.1) — [Бренд]</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&amp;family=Onest:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#F8F5FF}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl-ServiceTable2">
+<section ref="{{rootRef}}" style="background: #F8F5FF; color: #0E0B14; font-family: Onest, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: {{secPad}}; box-sizing: border-box">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: {{blockGap}}">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #6D28D9">Услуги</span>
+<h2 style="margin: 0; font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-weight: 600; font-size: {{h2Size}}; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">SEO по типу сайта</h2>
+<p style="margin: 0; font-size: {{leadSize}}; line-height: 1.6; color: #2B2733; text-wrap: pretty">У магазина, клиники и новостного портала разные задачи в поиске. Выберите свой случай — на странице услуги расскажем, что учитываем и как работаем.</p>
+</div>
+<label style="position: relative; display: flex; align-items: center; flex: {{searchFlex}}; min-width: 0">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Поиск по услугам</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B6385" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 14px; pointer-events: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Найти услугу, например «маркетплейс»" autocomplete="off" style="width: 100%; min-height: 48px; padding: 0 16px 0 44px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #D9CFF2; background: #FFFFFF; color: #0E0B14; font-family: inherit; font-size: 16px">
+</label>
+</div>
+
+<sc-if value="{{showDesk}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border: 1px solid #E0D7F5; border-radius: 24px; overflow: hidden">
+<sc-for list="{{heads}}" as="h" hint-placeholder-count="3">
+<div style="grid-column: {{h.col}}; grid-row: 1; display: flex; align-items: flex-start; gap: 12px; padding: 20px 22px 18px; background: #FBF9FF; border-left: {{h.bl}}; box-shadow: inset 0 3px 0 {{h.c}}">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 11px; background: {{h.tint}}; color: {{h.c}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path data-dc-attr-d="{{h.icon}}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3">{{h.title}}</h3><span style="padding: 2px 8px; border-radius: 999px; background: {{h.tint}}; color: {{h.fg}}; font-size: 12px; font-weight: 700">{{h.count}}</span></div>
+<span style="font-size: 13px; line-height: 1.4; color: #5A5566">{{h.caption}}</span>
+</div>
+</div>
+</sc-for>
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="17">
+<a href="{{c.href}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}" onFocus="{{c.enter}}" onBlur="{{c.leave}}" style="grid-column: {{c.col}}; grid-row: {{c.row}}; min-width: 0; display: flex; align-items: flex-start; gap: 14px; padding: 20px 22px; box-sizing: border-box; border-top: 1px solid #EEE7FE; border-left: {{c.bl}}; background: {{c.bg}}; color: #0E0B14; text-decoration: none; transition: background 0.15s">
+<span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 13px; background: {{c.tint}}; color: {{c.c}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{c.isText}}" hint-placeholder-val="{{ false }}"><span style="font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: 13px; font-weight: 600">{{c.txt}}</span></sc-if>
+<sc-if value="{{c.isIcon}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path data-dc-attr-d="{{c.icon}}"></path></svg></sc-if>
+</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.35; color: {{c.nameFg}}; transition: color 0.15s">{{c.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #5A5566">{{c.desc}}</span>
+<span style="margin-top: 6px; align-self: flex-end; display: inline-flex; align-items: center; gap: {{c.arrGap}}; font-size: 15px; font-weight: 600; line-height: 1.4; color: #6D28D9; transition: gap 0.15s">Подробнее<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span>
+</span>
+</a>
+</sc-for>
+<sc-for list="{{fillers}}" as="fl" hint-placeholder-count="0">
+<div style="grid-column: {{fl.col}}; grid-row: {{fl.row}}; display: flex; align-items: flex-start; padding: 20px 22px; border-top: 1px solid #EEE7FE; border-left: {{fl.bl}}; background: {{fl.bg}}; font-size: 14px; color: #6B6385">{{fl.text}}</div>
+</sc-for>
+<sc-if value="{{deskMore}}" hint-placeholder-val="{{ true }}">
+<div style="grid-column: 1 / -1; grid-row: {{footRow}}; display: flex; justify-content: center; padding: 16px; border-top: 1px solid #EEE7FE; background: #FBF9FF">
+<button type="button" onClick="{{toggleDesk}}" aria-expanded="{{deskExp}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; border: 1.5px solid #D9CFF2; background: #FFFFFF; color: #6D28D9; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{deskMoreLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{deskRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showNarrow}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #E0D7F5; border-radius: 20px; overflow: hidden">
+<div style="display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 16px; background: #FBF9FF; box-shadow: inset 0 3px 0 {{sec.c}}">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 11px; background: {{sec.tint}}; color: {{sec.c}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path data-dc-attr-d="{{sec.icon}}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3">{{sec.title}}</h3><span style="padding: 2px 8px; border-radius: 999px; background: {{sec.tint}}; color: {{sec.fg}}; font-size: 12px; font-weight: 700">{{sec.count}}</span></div>
+<span style="font-size: 13px; line-height: 1.4; color: #5A5566">{{sec.caption}}</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat({{nCols}}, minmax(0, 1fr))">
+<sc-for list="{{sec.cells}}" as="c" hint-placeholder-count="4">
+<a href="{{c.href}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}" onFocus="{{c.enter}}" onBlur="{{c.leave}}" style="grid-column: {{c.span}}; min-width: 0; display: flex; align-items: flex-start; gap: 14px; padding: {{cellPad}}; box-sizing: border-box; border-top: 1px solid #EEE7FE; border-left: {{c.bl}}; background: {{c.bg}}; color: #0E0B14; text-decoration: none; transition: background 0.15s">
+<span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 13px; background: {{c.tint}}; color: {{c.c}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{c.isText}}" hint-placeholder-val="{{ false }}"><span style="font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: 13px; font-weight: 600">{{c.txt}}</span></sc-if>
+<sc-if value="{{c.isIcon}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path data-dc-attr-d="{{c.icon}}"></path></svg></sc-if>
+</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.35; color: {{c.nameFg}}; transition: color 0.15s">{{c.name}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #5A5566">{{c.desc}}</span>
+<span style="margin-top: 6px; align-self: flex-end; display: inline-flex; align-items: center; gap: {{c.arrGap}}; font-size: 15px; font-weight: 600; line-height: 1.4; color: #6D28D9; transition: gap 0.15s">Подробнее<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span>
+</span>
+</a>
+</sc-for>
+<sc-if value="{{sec.none}}" hint-placeholder-val="{{ false }}">
+<div style="grid-column: 1 / -1; padding: 18px 20px; border-top: 1px solid #EEE7FE; font-size: 14px; color: #6B6385">Нет услуг по запросу</div>
+</sc-if>
+</div>
+<sc-if value="{{sec.hasMore}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 16px 16px; border-top: 1px solid #EEE7FE">
+<button type="button" onClick="{{sec.toggle}}" aria-expanded="{{sec.exp}}" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1.5px solid #D9CFF2; background: #FFFFFF; color: #6D28D9; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{sec.moreLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{sec.rot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; background: #FFFFFF; border: 1px solid #E0D7F5; border-radius: 24px; text-align: center">
+<span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 16px; background: #F3EEFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4M8.5 11h5"></path></svg></span>
+<span style="font-size: 17px; font-weight: 600">Не нашли такую услугу</span>
+<span style="max-width: 420px; font-size: 15px; line-height: 1.5; color: #5A5566">Попробуйте другое слово или задайте вопрос SEO-специалисту — подскажем, какая услуга подойдёт вашему сайту.</span>
+<button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1.5px solid #D9CFF2; background: #FFFFFF; color: #6D28D9; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Показать все услуги</button>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: {{bannerGap}}; padding: {{bannerPad}}; border-radius: 24px; background: #1E1B4B; color: #FFFFFF">
+<div style="display: flex; align-items: center; gap: {{bannerRowGap}}">
+<span aria-hidden="true" style="flex: none; width: {{bannerIcon}}; height: {{bannerIcon}}; border-radius: 16px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"></path><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 16.5h.01"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: {{bannerTitle}}; font-weight: 600; line-height: 1.3">Не нашли нужный вариант?</span>
+<sc-if value="{{bannerDescIn}}" hint-placeholder-val="{{ true }}"><span style="font-size: 16px; line-height: 1.55; color: #C9C5F0">Расскажите о сайте — SEO-специалист бесплатно подскажет, какая услуга подойдёт и с чего начать.</span></sc-if>
+</div>
+<sc-if value="{{bannerBtnIn}}" hint-placeholder-val="{{ true }}"><a href="#seo-question" style="flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; box-sizing: border-box; border-radius: 12px; background: #FFFFFF; color: #1E1B4B; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">Задать вопрос SEO-шнику<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a></sc-if>
+</div>
+<sc-if value="{{bannerDescBelow}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; line-height: 1.55; color: #C9C5F0">Расскажите о сайте — SEO-специалист бесплатно подскажет, какая услуга подойдёт и с чего начать.</span></sc-if>
+<sc-if value="{{bannerBtnBelow}}" hint-placeholder-val="{{ false }}"><a href="#seo-question" style="align-self: {{bannerBtnAlign}}; width: {{bannerBtnW}}; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; color: #1E1B4B; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">Задать вопрос SEO-шнику<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a></sc-if>
+</div>
+
+</div>
+</section>
+</template>
+<script>
+/* Мини-движок страницы: подставляет значения {{...}}, показывает/скрывает <sc-if>,
+   передаёт ссылки на элементы (ref),
+   повторяет <sc-for>, навешивает обработчики событий, подключает блоки <dc-import>
+   и перерисовывает каждый блок отдельно при его setState(). */
+(function () {
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = undefined; this._render = function () {}; }
+    setState(patch, cb) {
+      var p = typeof patch === 'function' ? patch(this.state || {}, this.props) : patch;
+      this.state = Object.assign({}, this.state || {}, p);
+      this._render();
+      if (cb) cb();
+    }
+    forceUpdate() { this._render(); }
+  }
+  window.DCLogic = DCLogic;
+
+  var registry = {};
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  /* SVG-атрибуты с {{...}} в шаблоне хранятся как data-dc-attr-*, чтобы браузер не ругался на них до подстановки */
+  var SVG_CASE = { viewbox: 'viewBox' };
+  var BOOL_PROPS = { checked: 'checked', disabled: 'disabled', selected: 'selected', required: 'required', readonly: 'readOnly', open: 'open', hidden: 'hidden' };
+
+  function lookup(vals, path) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, vals);
+  }
+  function interp(str, vals) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(vals, p); return v == null ? '' : String(v); });
+  }
+
+  function compile(root, ctx) {
+    var ups = [];
+    walk(root);
+    return ups;
+
+    function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1 && n.localName === 'sc-if') { handleIf(n); return; }
+        if (n.nodeType === 1 && n.localName === 'sc-for') { handleFor(n); return; }
+        if (n.nodeType === 1 && n.localName === 'dc-import') { handleImport(n); return; }
+        if (n.nodeType === 1) { handleAttrs(n); walk(n); return; }
+        if (n.nodeType === 3 && n.nodeValue.indexOf('{{') !== -1) {
+          var tpl = n.nodeValue;
+          ups.push(function (v) { var t = interp(tpl, v); if (n.nodeValue !== t) n.nodeValue = t; });
+        }
+      });
+    }
+
+    function handleImport(el) {
+      var name = el.getAttribute('name');
+      var extra = {};
+      Array.prototype.slice.call(el.attributes).forEach(function (a) {
+        if (a.name === 'name' || a.name.indexOf('hint-') === 0) return;
+        extra[a.name.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); })] = a.value;
+      });
+      var host = document.createElement('div');
+      host.setAttribute('data-block', name);
+      el.parentNode.replaceChild(host, el);
+      mountInto(name, host, extra);
+    }
+
+    function handleIf(el) {
+      var expr = el.getAttribute('value') || '';
+      var m = expr.match(WHOLE);
+      var anchor = document.createComment('sc-if');
+      el.parentNode.replaceChild(anchor, el);
+      var frag = document.createDocumentFragment();
+      while (el.firstChild) frag.appendChild(el.firstChild);
+      var mounted = null;
+      ups.push(function (v) {
+        var cond = !!(m ? lookup(v, m[1]) : expr);
+        if (cond && !mounted) {
+          var clone = frag.cloneNode(true);
+          var inner = compile(clone, ctx);
+          var nodes = Array.prototype.slice.call(clone.childNodes);
+          anchor.parentNode.insertBefore(clone, anchor.nextSibling);
+          mounted = { nodes: nodes, inner: inner };
+        } else if (!cond && mounted) {
+          mounted.nodes.forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+          mounted = null;
+        }
+        if (mounted) mounted.inner.forEach(function (f) { f(v); });
+      });
+    }
+
+    function handleFor(el) {
+      var expr = el.getAttribute('list') || '';
+      var m = expr.match(WHOLE);
+      var as = el.getAttribute('as') || 'item';
+      var end = document.createComment('/sc-for');
+      el.parentNode.replaceChild(end, el);
+      var frag = document.createDocumentFragment();
+      while (el.firstChild) frag.appendChild(el.firstChild);
+      var items = [];
+      ups.push(function (v) {
+        var list = (m ? lookup(v, m[1]) : null) || [];
+        while (items.length < list.length) {
+          var clone = frag.cloneNode(true);
+          var inner = compile(clone, ctx);
+          var a = document.createComment('item'), b = document.createComment('/item');
+          end.parentNode.insertBefore(a, end);
+          end.parentNode.insertBefore(clone, end);
+          end.parentNode.insertBefore(b, end);
+          items.push({ a: a, b: b, inner: inner });
+        }
+        while (items.length > list.length) {
+          var it = items.pop(), x = it.a;
+          while (x) { var nx = x.nextSibling; x.parentNode.removeChild(x); if (x === it.b) break; x = nx; }
+        }
+        items.forEach(function (it, i) {
+          var sv = Object.create(v);
+          sv[as] = list[i];
+          sv.$index = i;
+          it.inner.forEach(function (f) { f(sv); });
+        });
+      });
+    }
+
+    function handleAttrs(el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (a) {
+        var name = a.name, val = a.value, target = name;
+        if (name.indexOf('hint-') === 0) { el.removeAttribute(name); return; }
+        if (name.indexOf('data-dc-attr-') === 0) { target = name.slice(13); target = SVG_CASE[target] || target; }
+        if (val.indexOf('{{') === -1) return;
+        var m = val.match(WHOLE);
+        el.removeAttribute(name);
+        if (name === 'ref' && m) {
+          var rk = m[1], bound = false;
+          ups.push(function (v) { var f = lookup(v, rk); if (!bound && typeof f === 'function') { bound = true; f(el); } });
+          return;
+        }
+        if (name.indexOf('on') === 0 && m) {
+          var key = m[1], scope = null;
+          var evName = name.slice(2);
+          if (evName === 'change' && (el.localName === 'textarea' || (el.localName === 'input' && !/^(checkbox|radio|file)$/i.test(el.type)))) evName = 'input';
+          ups.push(function (v) { scope = v; });
+          el.addEventListener(evName, function (e) {
+            var f = lookup(scope || ctx.vals, key);
+            if (typeof f === 'function') f(e);
+          });
+          return;
+        }
+        if (name === 'value' && m && (el.localName === 'select' || el.localName === 'input' || el.localName === 'textarea')) {
+          var vk = m[1];
+          ups.push(function (v) { var s = lookup(v, vk); s = s == null ? '' : String(s); if (el.value !== s) el.value = s; });
+          return;
+        }
+        if (BOOL_PROPS[name] && m) {
+          var prop = BOOL_PROPS[name], k = m[1];
+          ups.push(function (v) { var b = !!lookup(v, k); if (el[prop] !== b) el[prop] = b; });
+          return;
+        }
+        ups.push(function (v) {
+          var out;
+          if (m) { var r = lookup(v, m[1]); out = r == null ? null : String(r); }
+          else out = interp(val, v);
+          if (out === null) el.removeAttribute(target);
+          else if (el.getAttribute(target) !== out) el.setAttribute(target, out);
+        });
+      });
+    }
+  }
+
+  function mountInto(name, host, extra) {
+    var entry = registry[name];
+    if (!entry) throw new Error('Блок не найден: ' + name);
+    var inst = new entry.Component(Object.assign({}, entry.props, extra || {}));
+    var ctx = { vals: {} };
+    var frag = document.getElementById('dc-tpl-' + name).content.cloneNode(true);
+    var ups = compile(frag, ctx);
+    inst._render = function () {
+      ctx.vals = inst.renderVals() || {};
+      ups.forEach(function (f) { f(ctx.vals); });
+    };
+    inst._render();
+    host.appendChild(frag);
+    if (inst.componentDidMount) inst.componentDidMount();
+    window.addEventListener('pagehide', function () { if (inst.componentWillUnmount) inst.componentWillUnmount(); });
+    return inst;
+  }
+
+  window.DC = {
+    register: function (name, Component, props) { registry[name] = { Component: Component, props: props || {} }; },
+    mount: function (name, host) { return mountInto(name, host); }
+  };
+})();
+
+
+</script>
+<script>
+DC.register("ServiceTable2", (function () {
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this._el && typeof ResizeObserver !== 'undefined') {
+      this._ro = new ResizeObserver((es) => {
+        const w = es[0].contentRect.width;
+        const m = w < 640 ? 'phone' : (w < 1040 ? 'tablet' : 'desk');
+        if (!this.state || this.state.mode !== m) this.setState({ mode: m });
+      });
+      this._ro.observe(this._el);
+    }
+  }
+  componentWillUnmount() { if (this._ro) this._ro.disconnect(); }
+  renderVals() {
+    const st = this.state || {};
+    const P = this.props;
+    if (!this._ref) this._ref = (el) => { this._el = el; };
+    const mode = st.mode || P.view || 'desk';
+    const desk = mode === 'desk', phone = mode === 'phone';
+    const CATS = [
+      { key: 'type', title: 'Тип сайта', caption: 'Устройство и задачи сайта', tint: '#F3EEFF', c: '#6D28D9', fg: '#5B21B6', icon: 'M3 5h18v14H3zM3 9h18M6.5 7h.01M9 7h.01' },
+      { key: 'topic', title: 'Тематика', caption: 'Особенности ниши и требования поисковиков', tint: '#E6F8F5', c: '#0F766E', fg: '#115E59', icon: 'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM12 7a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM12 11a1 1 0 1 1 0 2a1 1 0 1 1 0-2z' },
+      { key: 'tech', title: 'Площадки и технологии', caption: 'Площадки Google и сайты на JavaScript', tint: '#FEF3E2', c: '#B45309', fg: '#92400E', icon: 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4' }
+    ];
+    const C1 = 'a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0z';
+    const DATA = [
+      ['SEO для интернет-магазинов', 'type', 'Фильтры, карточки товаров, дубли страниц и краулинговый бюджет', 'M3 4h2.5l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 7.5H6.3M10.5 19.5' + C1 + 'M18.5 19.5' + C1, '#seo-shop'],
+      ['SEO для сайтов услуг', 'type', 'Коммерческие факторы, регион и отдельная страница под каждую услугу', 'M4 8h16v11H4zM9 8V5h6v3M4 13h16', '#seo-services'],
+      ['SEO для инфо-сайтов', 'type', 'Семантика, кластеры статей и монетизация трафика', 'M3 5.5c2.5-1 5.5-1 9 1 3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1zM12 6.5V20', '#seo-info'],
+      ['SEO для крупных порталов', 'type', 'Индексация сотен тысяч страниц и оптимизация шаблонов', 'M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5', '#seo-portal'],
+      ['SEO для сайтов в Google News', 'tech', 'Требования Google News, быстрая индексация и разметка статей', 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4', '#seo-google-news'],
+      ['SEO для сайтов в Google Discover', 'tech', 'Крупные изображения, E-E-A-T и цепляющие заголовки', 'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM15.5 8.5l-2 5-5 2 2-5z', '#seo-discover'],
+      ['SEO для мультиязычных порталов', 'type', 'hreflang, структура URL и локализация контента', 'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z', '#seo-multilang'],
+      ['SEO для новостных сайтов', 'type', 'Скорость индексации, новостные агрегаторы и сюжеты', 'M4 10v4h3l7 4V6l-7 4zM17.5 9a4 4 0 0 1 0 6M7 14l1.5 5H11l-1.2-4.3', '#seo-news'],
+      ['SEO для спортивных сайтов', 'topic', 'Матчи и трансляции, live-страницы и пиковые нагрузки', 'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM12 7.5l3.8 2.8-1.5 4.5H9.7l-1.5-4.5zM12 3v4.5M20.6 9.5l-4.8.8M18 19l-3.7-4.2M6 19l3.7-4.2M3.4 9.5l4.8.8', '#seo-sport'],
+      ['SEO для медицинского сайта', 'topic', 'YMYL-тематика, экспертность авторов, лицензии и отзывы', 'M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z', '#seo-medical'],
+      ['SEO для сайта 18+', 'topic', 'Ограничения поисковых систем, безопасный поиск и ссылки', '', '#seo-adult', '18+'],
+      ['SEO для маркетплейсов', 'type', 'Карточки продавцов, фасетная навигация и миллионы URL', 'M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5V20h14v-8.5M10 20v-5h4v5', '#seo-marketplace'],
+      ['SEO для JS-сайтов (SPA, SSR)', 'tech', 'Рендеринг, SSR и пререндер, индексация JavaScript', 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15', '#seo-js'],
+      ['SEO для стоматологии', 'topic', 'Услуги и цены, врачи, локальная выдача и карты', 'M12 6.5C10.5 4.5 7.5 4 6 5.5S4 9.5 5 12.5c.8 2.4 1.2 4.4 1.5 6.5.3 1.6 2.2 1.6 2.6 0l.9-3.5c.4-1.5 1.6-1.5 2 0l.9 3.5c.4 1.6 2.3 1.6 2.6 0 .3-2.1.7-4.1 1.5-6.5 1-3 .5-5.5-1-7S13.5 4.5 12 6.5z', '#seo-dental'],
+      ['SEO для юридической компании', 'topic', 'Экспертные статьи, практики, кейсы и доверие', 'M12 4v16M8 20h8M5 7h14M5 7l-2.5 6M5 7l2.5 6M19 7l-2.5 6M19 7l2.5 6M2.5 13a2.5 2.5 0 0 0 5 0M16.5 13a2.5 2.5 0 0 0 5 0', '#seo-legal'],
+      ['SEO для салона красоты', 'topic', 'Карты, онлайн-запись, страницы услуг и отзывы', 'M8.5 6.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0zM8.5 17.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0zM8 8l12 10M8 16L20 6', '#seo-beauty'],
+      ['SEO для агентства недвижимости', 'topic', 'Каталог объектов, фильтры, новостройки и районы', 'M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6', '#seo-realty']
+    ];
+    const q = st.q || '';
+    const qq = q.trim().toLowerCase();
+    const hover = st.hover || null;
+    const plural = (n) => (n % 10 === 1 && n % 100 !== 11) ? 'услугу' : (([2, 3, 4].indexOf(n % 10) >= 0 && [12, 13, 14].indexOf(n % 100) < 0) ? 'услуги' : 'услуг');
+    const mk = (d) => {
+      const cat = CATS.find((x) => x.key === d[1]);
+      const id = d[4];
+      const h = hover === id;
+      return {
+        id, name: d[0], key: d[1], desc: d[2], icon: d[3], href: d[4], txt: d[5] || '', isText: !!d[5], isIcon: !d[5],
+        tint: cat.tint, c: cat.c,
+        bg: h ? '#FBF9FF' : '#FFFFFF', nameFg: h ? '#5B21B6' : '#0E0B14', arrGap: h ? '10px' : '6px',
+        enter: () => this.setState({ hover: id }),
+        leave: () => { if (this.state && this.state.hover === id) this.setState({ hover: null }); }
+      };
+    };
+    const all = DATA.map(mk);
+    const match = (r) => !qq || (r.name + ' ' + r.desc).toLowerCase().indexOf(qq) >= 0;
+    const cols = CATS.map((cat) => ({ cat, list: all.filter((r) => r.key === cat.key && match(r)), total: all.filter((r) => r.key === cat.key).length }));
+    const found = cols.reduce((s, x) => s + x.list.length, 0);
+    const BL = '1px solid #EEE7FE';
+
+    const heads = cols.map((x, ci) => ({ ...x.cat, col: ci + 1, bl: ci ? BL : '0', count: x.total }));
+    const DL = 4;
+    const deskOpen = !!st.deskOpen || !!qq;
+    const shown = cols.map((x) => deskOpen ? x.list : x.list.slice(0, DL));
+    const hiddenN = cols.reduce((a, x) => a + Math.max(0, x.list.length - DL), 0);
+    const R = Math.max(1, shown[0].length, shown[1].length, shown[2].length);
+    const cells = [], fillers = [];
+    cols.forEach((x, ci) => {
+      const L = shown[ci];
+      L.forEach((r, ri) => cells.push({ ...r, col: ci + 1, row: ri + 2, bl: ci ? BL : '0' }));
+      if (L.length < R) {
+        fillers.push({ col: ci + 1, row: (L.length + 2) + ' / span ' + (R - L.length), bl: ci ? BL : '0', text: x.list.length ? '' : 'Нет услуг по запросу', bg: x.list.length ? '#FCFBFF' : '#FFFFFF' });
+      }
+    });
+
+    const open = st.open || {};
+    const limit = phone ? 3 : 4;
+    const nCols = phone ? 1 : 2;
+    const sections = cols.map((x, ci) => {
+      const isOpen = !!open[x.cat.key] || !!qq;
+      const list = isOpen ? x.list : x.list.slice(0, limit);
+      const cnt = list.length;
+      const cellsS = list.map((r, i) => {
+        const lastOdd = nCols === 2 && i === list.length - 1 && cnt % 2 === 1;
+        return { ...r, span: lastOdd ? '1 / -1' : 'auto', bl: (nCols === 2 && i % 2 === 1) ? BL : '0' };
+      });
+      const rest = x.list.length - limit;
+      return {
+        ...x.cat, count: x.total,
+        cells: cellsS,
+        none: x.list.length === 0,
+        hasMore: !qq && x.list.length > limit,
+        exp: open[x.cat.key] ? 'true' : 'false',
+        moreLabel: open[x.cat.key] ? 'Свернуть' : 'Показать ещё ' + rest + ' ' + plural(rest),
+        rot: open[x.cat.key] ? '180deg' : '0deg',
+        toggle: () => { const o = { ...((this.state && this.state.open) || {}) }; o[x.cat.key] = !o[x.cat.key]; this.setState({ open: o }); }
+      };
+    });
+
+    return {
+      rootRef: this._ref,
+      q,
+      onQ: (e) => this.setState({ q: e && e.target ? e.target.value : '' }),
+      reset: () => this.setState({ q: '' }),
+      isEmpty: found === 0,
+      showDesk: desk && found > 0,
+      showNarrow: !desk && found > 0,
+      heads, cells, fillers,
+      bannerPad: phone ? '24px 20px' : (desk ? '32px 40px' : '28px 32px'),
+      bannerTitle: phone ? '20px' : '22px',
+      bannerGap: phone ? '16px' : '20px',
+      bannerRowGap: phone ? '16px' : (desk ? '32px' : '24px'),
+      bannerIcon: phone ? '48px' : '56px',
+      bannerDescIn: !phone,
+      bannerDescBelow: phone,
+      bannerBtnIn: desk,
+      bannerBtnBelow: !desk,
+      bannerBtnAlign: phone ? 'stretch' : 'flex-end',
+      bannerBtnW: phone ? '100%' : 'auto',
+      deskMore: !qq && hiddenN > 0,
+      footRow: String(R + 2),
+      deskExp: st.deskOpen ? 'true' : 'false',
+      deskMoreLabel: st.deskOpen ? 'Свернуть' : 'Показать ещё ' + hiddenN + ' ' + plural(hiddenN),
+      deskRot: st.deskOpen ? '180deg' : '0deg',
+      toggleDesk: () => this.setState({ deskOpen: !(this.state && this.state.deskOpen) }),
+      sections, nCols,
+      cellPad: phone ? '18px 18px' : '20px 22px',
+      searchFlex: desk ? '0 1 340px' : '1 1 100%',
+      blockGap: desk ? '40px' : '24px',
+      secPad: desk ? '96px 40px' : (mode === 'tablet' ? '72px 40px' : '56px 20px'),
+      h2Size: desk ? '44px' : (mode === 'tablet' ? '36px' : '28px'),
+      leadSize: phone ? '16px' : '18px'
+    };
+  }
+}
+return Component;
+})(), {});
+</script>
+<script>
+DC.mount("ServiceTable2", document.getElementById('dc-root'));
+</script>
+</body>
+</html>
