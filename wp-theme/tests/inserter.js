@@ -81,8 +81,8 @@ async function inserterGroups( page, titles, count ) {
 		const titles = reg.groups.map( ( g ) => g[ 1 ] );
 		check( 'Группы «плюсика» по порядку: «Общие блоки», Услуга, Портфолио, Кейс, Запись в блоге, Вопросы SEO, Ответ на вопрос, О компании, Команда, Отзывы, Карьера, Контакты, Документ',
 			JSON.stringify( titles ) === JSON.stringify( [ 'Общие блоки', 'Услуга', 'Портфолио', 'Кейс', 'Запись в блоге', 'Вопросы SEO', 'Ответ на вопрос', 'О компании', 'Команда', 'Отзывы', 'Карьера', 'Контакты', 'Документ' ] ), JSON.stringify( titles ) );
-		check( '«Общие блоки» — Обсудим ваш проект, Первый экран раздела, Блок с текстом, Картинка, Видео, Оповещение, Вопрос-ответ, Отзывы клиентов, Статьи из блога',
-			JSON.stringify( reg.groups[ 0 ][ 2 ] ) === JSON.stringify( [ 'Обсудим ваш проект', 'Первый экран раздела', 'Блок с текстом', 'Картинка', 'Видео', 'Оповещение', 'Вопрос-ответ', 'Отзывы клиентов', 'Статьи из блога' ] ), JSON.stringify( reg.groups[ 0 ][ 2 ] ) );
+		check( '«Общие блоки» — Обсудим ваш проект, Первый экран раздела, Блок с текстом, Картинка, Файл для скачивания, Видео, Оповещение, Вопрос-ответ, Отзывы клиентов, Статьи из блога',
+			JSON.stringify( reg.groups[ 0 ][ 2 ] ) === JSON.stringify( [ 'Обсудим ваш проект', 'Первый экран раздела', 'Блок с текстом', 'Картинка', 'Файл для скачивания', 'Видео', 'Оповещение', 'Вопрос-ответ', 'Отзывы клиентов', 'Статьи из блога' ] ), JSON.stringify( reg.groups[ 0 ][ 2 ] ) );
 		check( 'Каждый блок темы — ровно в одной группе; категория — из списка групп (в block.json её нет); блоки регистрируются в порядке групп',
 			reg.count >= 69 && 0 === reg.dup.length && 0 === reg.wrong.length && 0 === reg.json.length && reg.order, JSON.stringify( [ reg.count, reg.dup, reg.wrong, reg.json, reg.order ] ) );
 		check( 'Группы темы — первыми среди категорий редактора', JSON.stringify( reg.cats ) === JSON.stringify( reg.groups.map( ( g ) => g[ 0 ] ) ), JSON.stringify( reg.cats ) );
@@ -137,7 +137,7 @@ async function inserterGroups( page, titles, count ) {
 		const postGroups = await inserterGroups( editor, titles, titles.length - 2 );
 		const common = ( postGroups.find( ( g ) => 'Общие блоки' === g[ 0 ] ) || [ '', [] ] )[ 1 ];
 		check( 'Редактор статьи: в «Общих блоках» нет «Первого экрана раздела»; групп «Портфолио» и «Вопросы SEO» нет; блоки кейса и документа есть',
-			8 === common.length && ! common.includes( 'Первый экран раздела' ) && ! postGroups.some( ( g ) => [ 'Портфолио', 'Вопросы SEO' ].includes( g[ 0 ] ) ) &&
+			9 === common.length && ! common.includes( 'Первый экран раздела' ) && ! postGroups.some( ( g ) => [ 'Портфолио', 'Вопросы SEO' ].includes( g[ 0 ] ) ) &&
 			postGroups.some( ( g ) => 'Кейс' === g[ 0 ] && 7 === g[ 1 ].length ) && postGroups.some( ( g ) => 'Документ' === g[ 0 ] && ! g[ 1 ].includes( 'Первый экран документа' ) ),
 			JSON.stringify( postGroups.map( ( g ) => g[ 0 ] + ':' + g[ 1 ].length ) ) );
 		const canvas = editor.frameLocator( 'iframe[name="editor-canvas"]' );

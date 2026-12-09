@@ -369,7 +369,7 @@ final class Content {
 	}
 
 	/**
-	 * Блок ядра с содержимым (абзац, заголовок, список…) или HTML вне блоков.
+	 * Блок ядра с содержимым (абзац, заголовок, список…), «Файл для скачивания» или HTML вне блоков.
 	 *
 	 * @param array $block Блок parse_blocks().
 	 */
@@ -378,7 +378,9 @@ final class Content {
 		if ( '' === $name ) {
 			return '' !== trim( (string) $block['innerHTML'] );
 		}
-		return str_starts_with( $name, 'core/' );
+		// «Файл для скачивания» с файлом — строка текста: в колонке текста вместе с абзацами (без
+		// файла блок ничего не выводит — и пустой колонки нет).
+		return str_starts_with( $name, 'core/' ) || ( 'trust/file' === $name && ! empty( $block['attrs']['data']['file'] ) );
 	}
 
 	/**

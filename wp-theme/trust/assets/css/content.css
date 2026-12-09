@@ -115,7 +115,10 @@
 	margin-bottom: var(--prose-h2-before-steps);
 }
 
-.prose a:not([class]) {
+/* Ссылки текста и ссылка блока «Файл для скачивания» (blocks/file) — и вне колонки текста, в
+   редакторе страницы */
+.prose a:not([class]),
+.b-file a {
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 4px;

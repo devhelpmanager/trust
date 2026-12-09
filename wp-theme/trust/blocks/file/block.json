@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "trust/file",
+	"title": "Файл для скачивания",
+	"description": "Строка текста со ссылкой на файл: значок с расширением файла (PDF, DOCX, ZIP…) в цвете типа, двоеточие и текст ссылки. При нажатии файл сохраняется на компьютер; число скачиваний — в медиатеке.",
+	"icon": "download",
+	"keywords": [ "файл", "скачать", "документ", "загрузка", "pdf", "архив", "вложение" ],
+	"textdomain": "trust",
+	"supports": {
+		"html": false,
+		"anchor": false,
+		"align": false,
+		"customClassName": false
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php",
+		"blockVersion": 3
+	}
+}

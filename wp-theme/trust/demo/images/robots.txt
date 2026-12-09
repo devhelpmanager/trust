@@ -1,0 +1,18 @@
+# Пример robots.txt для сайта на WordPress.
+# Замените example.ru на адрес своего сайта и проверьте файл
+# в Яндекс Вебмастере и Google Search Console.
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /wp-login.php
+Disallow: /?s=
+Disallow: /search/
+Disallow: /*?replytocom=
+Disallow: /*sort=
+Disallow: /*?utm_
+Allow: /wp-content/uploads/
+Allow: /*.css
+Allow: /*.js
+
+Sitemap: https://example.ru/sitemap.xml

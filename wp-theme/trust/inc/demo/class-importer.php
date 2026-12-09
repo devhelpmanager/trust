@@ -1219,9 +1219,9 @@ final class Importer {
 			$term = self::find_demo_term( $m[1], $m[1] . ':' . $m[2] );
 			return $term ? $term->term_id : 0;
 		}
-		// {image:…} — картинка, {file:…} — другой файл (PDF): загружаются одинаково;
-		// {image:файл|alt|подпись} — с подписью в медиатеке.
-		if ( preg_match( '~^\{(?:image|file):([a-z0-9-]+\.(?:jpg|png|webp|pdf))(?:\|([^}|]*))?(?:\|([^}]*))?\}$~', $value, $m ) ) {
+		// {image:…} — картинка, {file:…} — другой файл (PDF, TXT, ZIP…): загружаются одинаково;
+		// {image:файл|alt|подпись} — с подписью в медиатеке (у файла alt — название в медиатеке).
+		if ( preg_match( '~^\{(?:image|file):([a-z0-9-]+\.(?:jpg|png|webp|pdf|txt|zip|docx|xlsx))(?:\|([^}|]*))?(?:\|([^}]*))?\}$~', $value, $m ) ) {
 			return self::demo_image( $m[1], $m[2] ?? '', $m[3] ?? '' );
 		}
 		if ( preg_match( '~^\{page(_id)?:([a-z0-9/-]+)\}$~', $value, $m ) ) {

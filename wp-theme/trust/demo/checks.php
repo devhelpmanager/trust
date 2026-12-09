@@ -75,6 +75,7 @@ $trust_example = static function ( string $name ): array {
 	$images = array(
 		'image'          => array( 'image' => '{image:image-audit-report.jpg|Фрагмент отчёта по техническому аудиту: найденные ошибки сгруппированы по приоритету}' ),
 		'video'          => array( 'poster' => '{image:video-poster.jpg|Обложка видео}' ),
+		'file'           => array( 'file' => '{file:robots.txt|Пример файла robots.txt}' ),
 		'cases-carousel' => array( 'slides' => array( $slide, $slide, $slide ) ),
 	);
 	return array_merge( $values, $images[ $name ] ?? array() );

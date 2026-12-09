@@ -30,7 +30,7 @@ final class Blocks {
 	 * Слаг => array( название, блоки ).
 	 */
 	public const GROUPS = array(
-		'trust-common'    => array( 'Общие блоки', array( 'cta', 'hero-section', 'text', 'image', 'video', 'notice', 'faq', 'reviews', 'posts' ) ),
+		'trust-common'    => array( 'Общие блоки', array( 'cta', 'hero-section', 'text', 'image', 'file', 'video', 'notice', 'faq', 'reviews', 'posts' ) ),
 		'trust-service'   => array( 'Услуга', array( 'hero-service', 'service-includes', 'stages', 'advantages', 'contact-swipe', 'tariffs', 'key-idea', 'problems', 'brief', 'brief-quick', 'projects-top', 'calculator', 'cases-carousel', 'diagram', 'service-tree', 'service-table' ) ),
 		'trust-portfolio' => array( 'Портфолио', array( 'cases-grid' ) ),
 		'trust-case'      => array( 'Кейс', array( 'case-task', 'case-obstacles', 'case-work', 'case-results', 'case-positions', 'case-quote', 'case-team' ) ),
@@ -46,10 +46,11 @@ final class Blocks {
 	);
 
 	/**
-	 * Блоки ядра внутри «Блока с текстом» (ТЗ, п. 8.1): абзац, заголовок H2–H4, список, цитата,
-	 * картинка, таблица. Видео — отдельным блоком темы (шаг 4.9).
+	 * Блоки внутри «Блока с текстом» (ТЗ, п. 8.1): абзац, заголовок H2–H4, список, цитата,
+	 * картинка, таблица и «Файл для скачивания» (строка текста). Видео — отдельным блоком темы
+	 * (шаг 4.9).
 	 */
-	public const TEXT_BLOCKS = array( 'core/paragraph', 'core/heading', 'core/list', 'core/list-item', 'core/quote', 'core/image', 'core/table' );
+	public const TEXT_BLOCKS = array( 'core/paragraph', 'core/heading', 'core/list', 'core/list-item', 'core/quote', 'core/image', 'core/table', 'trust/file' );
 
 	/**
 	 * Рисунки справа от шапки секции на выбор (правка заказчика): имя блока => (имя рисунка =>

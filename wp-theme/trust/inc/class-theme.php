@@ -74,6 +74,7 @@ final class Theme {
 		Icons::register();
 		Hero_Art::register();
 		Images::register();
+		Files::register();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'trust demo', CLI\Demo_Command::class );

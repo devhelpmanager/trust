@@ -7,7 +7,8 @@
  * Оригинал по умолчанию хранится рядом (мета _trust_original) — с ним картинку можно пересобрать;
  * удалить все оригиналы можно в «Медиафайлы → Картинки WebP» или командой `wp trust images
  * delete-originals`. Там же — перевод в WebP картинок, загруженных раньше (с заменой адресов в
- * тексте записей). GIF (может быть анимацией) и SVG не меняются. Сервер не умеет WebP — картинки
+ * тексте записей). GIF (может быть анимацией) и SVG не меняются, картинка через поле блока
+ * «Файл для скачивания» — тоже (Trust\Files). Сервер не умеет WebP — картинки
  * остаются как есть, в админке предупреждение.
  *
  * @package Trust
@@ -36,6 +37,12 @@ final class Images {
 	 * Мета картинки: путь оригинала относительно папки загрузок.
 	 */
 	public const META_ORIGINAL = '_trust_original';
+
+	/**
+	 * Мета картинки: оставлена в своём формате (загружена через поле блока «Файл для скачивания»,
+	 * Trust\Files) — кнопка и команда перевода её не трогают.
+	 */
+	public const META_KEEP = '_trust_keep_format';
 
 	/**
 	 * Настройка «Хранить оригиналы новых картинок» ('1' / '0').
@@ -90,6 +97,19 @@ final class Images {
 	}
 
 	/**
+	 * Переводить ли картинки этого запроса в WebP. Нет — для загрузки через поле «Файл» блока
+	 * «Файл для скачивания» (Trust\Files::keep_format()).
+	 */
+	public static function convert_now(): bool {
+		/**
+		 * Переводить ли загрузки этого запроса в WebP.
+		 *
+		 * @param bool $convert Переводить.
+		 */
+		return (bool) apply_filters( 'trust_images_convert', true );
+	}
+
+	/**
 	 * Хранить ли оригиналы новых картинок.
 	 */
 	public static function keep(): bool {
@@ -104,7 +124,8 @@ final class Images {
 	 */
 	public static function output_format( $formats ): array {
 		$formats = is_array( $formats ) ? $formats : array();
-		if ( ! self::$naming && self::supported() ) {
+		// Картинка остаётся в своём формате — WordPress не должен пересохранять её сам.
+		if ( ! self::$naming && self::supported() && self::convert_now() ) {
 			foreach ( self::CONVERT as $mime ) {
 				$formats[ $mime ] = 'image/webp';
 			}
@@ -154,6 +175,9 @@ final class Images {
 		if ( ! empty( $upload['error'] ) || ! in_array( $upload['type'] ?? '', self::CONVERT, true ) || ! self::supported() ) {
 			return $upload;
 		}
+		if ( ! self::convert_now() ) {
+			return $upload;
+		}
 		$saved = self::to_webp( (string) $upload['file'] );
 		if ( is_wp_error( $saved ) ) {
 			return $upload;
@@ -177,6 +201,10 @@ final class Images {
 	public static function remember_original( $id ): void {
 		$file = wp_normalize_path( (string) get_attached_file( (int) $id, true ) );
 		if ( ! isset( self::$pending[ $file ] ) ) {
+			// JPG или PNG, оставленные в своём формате, — с отметкой: перевод их не трогает.
+			if ( in_array( get_post_mime_type( (int) $id ), self::CONVERT, true ) && self::supported() && ! self::convert_now() ) {
+				update_post_meta( (int) $id, self::META_KEEP, '1' );
+			}
 			return;
 		}
 		$original = self::$pending[ $file ];
@@ -272,6 +300,9 @@ final class Images {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		if ( ! in_array( get_post_mime_type( $id ), self::CONVERT, true ) ) {
 			return new \WP_Error( 'trust_images_type', __( 'Не JPG и не PNG.', 'trust' ) );
+		}
+		if ( get_post_meta( $id, self::META_KEEP, true ) ) {
+			return new \WP_Error( 'trust_images_keep', __( 'Картинка оставлена в своём формате (файл для скачивания).', 'trust' ) );
 		}
 		if ( ! self::supported() ) {
 			return new \WP_Error( 'trust_images_support', __( 'Сервер не умеет WebP.', 'trust' ) );
@@ -421,6 +452,12 @@ final class Images {
 					'posts_per_page' => $limit,
 					'orderby'        => 'ID',
 					'order'          => 'ASC',
+					'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- служебная выборка в админке.
+						array(
+							'key'     => self::META_KEEP,
+							'compare' => 'NOT EXISTS',
+						),
+					),
 				)
 			)
 		);
@@ -462,7 +499,7 @@ final class Images {
 		}
 		return array(
 			'webp'      => (int) ( $counts->{'image/webp'} ?? 0 ),
-			'pending'   => (int) ( $counts->{'image/jpeg'} ?? 0 ) + (int) ( $counts->{'image/png'} ?? 0 ),
+			'pending'   => count( self::pending_ids() ),
 			'originals' => count( $ids ),
 			'bytes'     => $bytes,
 		);
@@ -531,7 +568,7 @@ final class Images {
 		?>
 		<div class="wrap trust-images">
 			<h1><?php esc_html_e( 'Картинки WebP', 'trust' ); ?></h1>
-			<p><?php esc_html_e( 'Каждая JPG и PNG, загруженная на сайт, сразу пересохраняется в WebP: не больше 2560 px по длинной стороне, качество 82. На страницах выводятся обработанные файлы. GIF и SVG не меняются.', 'trust' ); ?></p>
+			<p><?php esc_html_e( 'Каждая JPG и PNG, загруженная на сайт, сразу пересохраняется в WebP: не больше 2560 px по длинной стороне, качество 82. На страницах выводятся обработанные файлы. GIF и SVG не меняются; картинка, загруженная через поле блока «Файл для скачивания», остаётся как есть.', 'trust' ); ?></p>
 			<?php if ( ! self::supported() ) : ?>
 				<p><strong><?php esc_html_e( 'Сервер не умеет сохранять WebP — картинки загружаются как есть.', 'trust' ); ?></strong></p>
 			<?php endif; ?>
