@@ -503,8 +503,14 @@ function stagesPhp( n, extra = '' ) {
 				const icons = await editor.evaluate( () => [ ...document.querySelectorAll( '.interface-complementary-area .trust-icon-select .select2-selection__rendered' ) ].map( ( el ) => ( el.querySelector( 'svg' ) ? 'svg ' : '' ) + el.textContent.trim() ) );
 				check( 'Редактор: «Иконка» — список с превью значков (8 работ, у выбранного значения — иконка)', icons.length === 8 && icons.every( ( t ) => t.startsWith( 'svg ' ) ) && icons[ 0 ] === 'svg Робот (robots.txt)', JSON.stringify( icons.slice( 0, 2 ) ) );
 				await editor.locator( '.interface-complementary-area .trust-icon-select .select2-selection' ).first().click();
-				const options = await editor.evaluate( () => [ ...document.querySelectorAll( '.select2-results__option' ) ].map( ( o ) => ( o.querySelector( 'svg' ) ? 'svg ' : '' ) + o.textContent.trim() ) );
-				check( 'Редактор: в раскрытом списке у каждой иконки превью', options.length === 13 && options.every( ( t ) => t.startsWith( 'svg ' ) ), JSON.stringify( options.slice( 0, 3 ) ) );
+				// Шаг 4.19: в списке — группы: сначала «Иконки блока» (13 из макета), за ними все иконки темы.
+				const list = await editor.evaluate( () => ( {
+					groups: [ ...document.querySelectorAll( '.select2-results__group' ) ].map( ( g ) => g.textContent.trim() ),
+					options: [ ...document.querySelectorAll( '.select2-results__option[role="option"]' ) ].map( ( o ) => ( o.querySelector( 'svg' ) ? 'svg ' : '' ) + o.textContent.trim() ),
+				} ) );
+				check( 'Редактор: в раскрытом списке у каждой иконки превью; группы «Иконки блока» (13 из макета), «Тематики», «Типы сайтов», «Площадки», «Технологии», «Общие»',
+					'Иконки блока,Тематики,Типы сайтов,Площадки,Технологии,Общие' === list.groups.join( ',' ) && 'svg Робот (robots.txt)' === list.options[ 0 ] && 'svg Галочка' === list.options[ 12 ] && list.options.length > 150 && list.options.every( ( t ) => t.startsWith( 'svg ' ) ),
+					JSON.stringify( { groups: list.groups, count: list.options.length, first: list.options.slice( 0, 2 ) } ) );
 				await editor.screenshot( { path: path.join( OUT, 'service-blocks-icons.png' ) } );
 				await editor.keyboard.press( 'Escape' );
 			}
