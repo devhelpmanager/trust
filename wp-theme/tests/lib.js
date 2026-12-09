@@ -135,9 +135,13 @@ async function login( page, user = 'admin', password = 'admin' ) {
  * @param {import('playwright').Page} page Страница.
  * @return {string[]} Массив, который пополняется по ходу теста.
  */
+// Сообщения браузера не о теме: новые версии Chromium так отмечают обработчики unload в jQuery и
+// редакторе самого WordPress (в коде темы unload нет).
+const FOREIGN_CONSOLE = [ /^Permissions policy violation: unload is not allowed in this document\.$/ ];
+
 function collectConsoleErrors( page ) {
 	const errors = [];
-	page.on( 'console', ( msg ) => msg.type() === 'error' && errors.push( `${ page.url() }: ${ msg.text() }` ) );
+	page.on( 'console', ( msg ) => msg.type() === 'error' && ! FOREIGN_CONSOLE.some( ( re ) => re.test( msg.text() ) ) && errors.push( `${ page.url() }: ${ msg.text() }` ) );
 	page.on( 'pageerror', ( err ) => errors.push( `${ page.url() }: ${ err.message }` ) );
 	return errors;
 }

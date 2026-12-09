@@ -190,6 +190,8 @@ install() {
 
 	wp_cli plugin activate sqlite-database-integration secure-custom-fields --quiet
 	wp_cli theme activate trust --quiet
+	# Без приветственного окна редактора: оно грузит картинку с s.w.org, а интернета у стенда нет.
+	wp_cli user meta update admin wp_persisted_preferences '{"core/edit-post":{"welcomeGuide":false},"_modified":"2026-01-01T00:00:00.000Z"}' --format=json --quiet
 	say "Готово: ${URL}/ (админка: ${URL}/wp-admin/, admin / admin)"
 }
 
