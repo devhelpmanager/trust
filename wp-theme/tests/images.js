@@ -41,7 +41,7 @@ function createPost( title, content = '', extra = [] ) {
 async function adminStats( page ) {
 	const text = await page.locator( '.trust-images' ).innerText();
 	const num = ( re ) => Number( ( text.match( re ) || [] )[ 1 ] ?? -1 );
-	return [ num( /В WebP: (\d+)/ ), num( /Ещё в JPG и PNG: (\d+)/ ), num( /Хранится оригиналов: (\d+)/ ) ];
+	return [ num( /В WebP: (\d+)/ ), num( /Ещё в JPG и PNG: (\d+)/ ), /Оригиналов нет\./.test( text ) ? 0 : num( /Хранится оригиналов: (\d+)/ ) ];
 }
 
 /** Нажимает кнопку страницы «Картинки WebP» и ждёт, пока страница перезагрузится. */
@@ -265,7 +265,7 @@ async function pageImages( page, url, selector = 'img' ) {
 		await press( page, 'Удалить оригиналы' );
 		const cleaned = await adminStats( page );
 		const kept = [ [ n1.dir, 'staroe-foto.jpg' ], [ n2.dir, 'staraya-kartinka.png' ], [ h.dir, h.original[ 0 ] ] ].filter( ( [ dir, f ] ) => fs.existsSync( path.join( dir, f ) ) );
-		check( 'Кнопка «Удалить оригиналы»: оригиналов 0, файлы удалены, картинки WebP на месте',
+		check( 'Кнопка «Удалить оригиналы»: «Оригиналов нет», файлы удалены, картинки WebP на месте',
 			0 === cleaned[ 2 ] && 0 === kept.length && null === info( oldPhoto ).original && fs.existsSync( path.join( n1.dir, n1.file ) ), JSON.stringify( [ cleaned, kept ] ) );
 		check( 'Кнопка «Удалить оригиналы» неактивна, когда удалять нечего', await page.getByRole( 'button', { name: 'Удалить оригиналы' } ).isDisabled() );
 		check( 'wp trust images delete-originals --yes: «Оригиналов нет»', /Оригиналов нет/.test( wp( 'trust', 'images', 'delete-originals', '--yes' ) ) );

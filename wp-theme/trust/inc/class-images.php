@@ -552,8 +552,12 @@ final class Images {
 			<h2><?php esc_html_e( 'Оригиналы', 'trust' ); ?></h2>
 			<p>
 				<?php
-				/* translators: 1: число оригиналов, 2: размер на диске. */
-				echo esc_html( sprintf( __( 'Хранится оригиналов: %1$d, занимают %2$s.', 'trust' ), $stats['originals'], self::size( $stats['bytes'] ) ) );
+				if ( $stats['originals'] ) {
+					/* translators: 1: число оригиналов, 2: размер на диске. */
+					echo esc_html( sprintf( __( 'Хранится оригиналов: %1$d, занимают %2$s.', 'trust' ), $stats['originals'], self::size( $stats['bytes'] ) ) );
+				} else {
+					esc_html_e( 'Оригиналов нет.', 'trust' );
+				}
 				?>
 			</p>
 			<p class="description"><?php esc_html_e( 'Оригиналы на сайте не выводятся: они нужны, только если картинки придётся пересобрать (другое качество или размеры). Удаление освобождает место на диске, вернуть оригиналы будет нельзя.', 'trust' ); ?></p>
