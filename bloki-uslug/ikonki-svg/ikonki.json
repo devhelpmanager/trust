@@ -1,0 +1,702 @@
+[
+ {
+  "name": "Автосервис",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/avtoservis.svg"
+ },
+ {
+  "name": "Автодилеры",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/avtodilery.svg"
+ },
+ {
+  "name": "Автозапчасти",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/avtozapchasti.svg"
+ },
+ {
+  "name": "Аренда автомобилей",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/arenda-avtomobiley.svg"
+ },
+ {
+  "name": "Грузоперевозки и переезды",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/gruzoperevozki-i-pereezdy.svg"
+ },
+ {
+  "name": "Курьерская доставка",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/kurerskaya-dostavka.svg"
+ },
+ {
+  "name": "Строительство домов",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/stroitelstvo-domov.svg"
+ },
+ {
+  "name": "Ремонт квартир",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/remont-kvartir.svg"
+ },
+ {
+  "name": "Окна и двери",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/okna-i-dveri.svg"
+ },
+ {
+  "name": "Натяжные потолки",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/natyazhnye-potolki.svg"
+ },
+ {
+  "name": "Кровля и фасады",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/krovlya-i-fasady.svg"
+ },
+ {
+  "name": "Заборы и ворота",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/zabory-i-vorota.svg"
+ },
+ {
+  "name": "Бурение скважин",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/burenie-skvazhin.svg"
+ },
+ {
+  "name": "Сантехника",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/santekhnika.svg"
+ },
+ {
+  "name": "Отопление и котлы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/otoplenie-i-kotly.svg"
+ },
+ {
+  "name": "Кондиционеры",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/konditsionery.svg"
+ },
+ {
+  "name": "Строительные материалы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/stroitelnye-materialy.svg"
+ },
+ {
+  "name": "Мебель",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/mebel.svg"
+ },
+ {
+  "name": "Клининг",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/klining.svg"
+ },
+ {
+  "name": "Химчистка",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/khimchistka.svg"
+ },
+ {
+  "name": "Дезинсекция",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/dezinsektsiya.svg"
+ },
+ {
+  "name": "Ремонт техники",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/remont-tekhniki.svg"
+ },
+ {
+  "name": "Бытовая техника и электроника",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/bytovaya-tekhnika-i-elektronika.svg"
+ },
+ {
+  "name": "Туризм и турагентства",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/turizm-i-turagentstva.svg"
+ },
+ {
+  "name": "Отели и гостиницы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/oteli-i-gostinitsy.svg"
+ },
+ {
+  "name": "Рестораны и кафе",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/restorany-i-kafe.svg"
+ },
+ {
+  "name": "Доставка еды",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/dostavka-edy.svg"
+ },
+ {
+  "name": "Онлайн-курсы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/onlayn-kursy.svg"
+ },
+ {
+  "name": "Языковые школы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/yazykovye-shkoly.svg"
+ },
+ {
+  "name": "Детские центры",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/detskie-tsentry.svg"
+ },
+ {
+  "name": "Автошколы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/avtoshkoly.svg"
+ },
+ {
+  "name": "Репетиторы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/repetitory.svg"
+ },
+ {
+  "name": "Вузы и колледжи",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/vuzy-i-kolledzhi.svg"
+ },
+ {
+  "name": "Фитнес-клубы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/fitnes-kluby.svg"
+ },
+ {
+  "name": "Психологи",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/psikhologi.svg"
+ },
+ {
+  "name": "Ветклиники",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/vetkliniki.svg"
+ },
+ {
+  "name": "Зоотовары",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/zootovary.svg"
+ },
+ {
+  "name": "Цветы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/tsvety.svg"
+ },
+ {
+  "name": "Свадьбы и праздники",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/svadby-i-prazdniki.svg"
+ },
+ {
+  "name": "Фотографы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/fotografy.svg"
+ },
+ {
+  "name": "Ювелирные изделия",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/yuvelirnye-izdeliya.svg"
+ },
+ {
+  "name": "Одежда и обувь",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/odezhda-i-obuv.svg"
+ },
+ {
+  "name": "Детские товары",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/detskie-tovary.svg"
+ },
+ {
+  "name": "Косметика и парфюмерия",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/kosmetika-i-parfyumeriya.svg"
+ },
+ {
+  "name": "IT и разработка",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/it-i-razrabotka.svg"
+ },
+ {
+  "name": "Банки и финансы",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/banki-i-finansy.svg"
+ },
+ {
+  "name": "Страхование",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/strakhovanie.svg"
+ },
+ {
+  "name": "Бухгалтерия",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/bukhgalteriya.svg"
+ },
+ {
+  "name": "Криптовалюты",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/kriptovalyuty.svg"
+ },
+ {
+  "name": "Промышленное оборудование",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/promyshlennoe-oborudovanie.svg"
+ },
+ {
+  "name": "Сельское хозяйство",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/selskoe-khozyaystvo.svg"
+ },
+ {
+  "name": "Аптеки",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/apteki.svg"
+ },
+ {
+  "name": "Оптика",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/optika.svg"
+ },
+ {
+  "name": "Охрана и видеонаблюдение",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/okhrana-i-videonablyudenie.svg"
+ },
+ {
+  "name": "Ритуальные услуги",
+  "group": "Тематики",
+  "color": "#0F766E",
+  "tint": "#E6F8F5",
+  "file": "ikonki-svg/tematiki/ritualnye-uslugi.svg"
+ },
+ {
+  "name": "Лендинг",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/lending.svg"
+ },
+ {
+  "name": "Корпоративный сайт",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/korporativnyy-sayt.svg"
+ },
+ {
+  "name": "Сайт-визитка",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/sayt-vizitka.svg"
+ },
+ {
+  "name": "Блог",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/blog.svg"
+ },
+ {
+  "name": "Агрегатор",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/agregator.svg"
+ },
+ {
+  "name": "Доска объявлений",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/doska-obyavleniy.svg"
+ },
+ {
+  "name": "Каталог без корзины",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/katalog-bez-korziny.svg"
+ },
+ {
+  "name": "SaaS и онлайн-сервисы",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/saas-i-onlayn-servisy.svg"
+ },
+ {
+  "name": "Форум и сообщество",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/forum-i-soobshchestvo.svg"
+ },
+ {
+  "name": "Сайт отзывов",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/sayt-otzyvov.svg"
+ },
+ {
+  "name": "Сайт вакансий",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/sayt-vakansiy.svg"
+ },
+ {
+  "name": "Портфолио",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/portfolio.svg"
+ },
+ {
+  "name": "Справочник и вики",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/spravochnik-i-viki.svg"
+ },
+ {
+  "name": "Афиша мероприятий",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/afisha-meropriyatiy.svg"
+ },
+ {
+  "name": "Сайт сравнения цен",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/sayt-sravneniya-tsen.svg"
+ },
+ {
+  "name": "Партнёрский сайт",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/partnerskiy-sayt.svg"
+ },
+ {
+  "name": "B2B-портал",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/b2b-portal.svg"
+ },
+ {
+  "name": "Сайт производителя",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/sayt-proizvoditelya.svg"
+ },
+ {
+  "name": "Мультирегиональный сайт",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/multiregionalnyy-sayt.svg"
+ },
+ {
+  "name": "Личный сайт эксперта",
+  "group": "Типы сайтов",
+  "color": "#6D28D9",
+  "tint": "#F3EEFF",
+  "file": "ikonki-svg/tipy-saytov/lichnyy-sayt-eksperta.svg"
+ },
+ {
+  "name": "Яндекс Карты",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/yandeks-karty.svg"
+ },
+ {
+  "name": "Google Бизнес-профиль",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/google-biznes-profil.svg"
+ },
+ {
+  "name": "2ГИС",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/2gis.svg"
+ },
+ {
+  "name": "Яндекс Маркет",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/yandeks-market.svg"
+ },
+ {
+  "name": "Ozon",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/ozon.svg"
+ },
+ {
+  "name": "Wildberries",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/wildberries.svg"
+ },
+ {
+  "name": "Avito",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/avito.svg"
+ },
+ {
+  "name": "Amazon",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/amazon.svg"
+ },
+ {
+  "name": "YouTube",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/youtube.svg"
+ },
+ {
+  "name": "Дзен",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/dzen.svg"
+ },
+ {
+  "name": "App Store и Google Play",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/app-store-i-google-play.svg"
+ },
+ {
+  "name": "Поиск по картинкам",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/poisk-po-kartinkam.svg"
+ },
+ {
+  "name": "Ответы нейросетей",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/otvety-neyrosetey.svg"
+ },
+ {
+  "name": "Голосовой поиск",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/golosovoy-poisk.svg"
+ },
+ {
+  "name": "Яндекс Услуги",
+  "group": "Площадки",
+  "color": "#B45309",
+  "tint": "#FEF3E2",
+  "file": "ikonki-svg/ploshchadki/yandeks-uslugi.svg"
+ },
+ {
+  "name": "WordPress",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/wordpress.svg"
+ },
+ {
+  "name": "1С-Битрикс",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/1s-bitriks.svg"
+ },
+ {
+  "name": "Tilda",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/tilda.svg"
+ },
+ {
+  "name": "Shopify",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/shopify.svg"
+ },
+ {
+  "name": "OpenCart",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/opencart.svg"
+ },
+ {
+  "name": "MODX",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/modx.svg"
+ },
+ {
+  "name": "InSales",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/insales.svg"
+ },
+ {
+  "name": "Joomla",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/joomla.svg"
+ },
+ {
+  "name": "Headless CMS",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/headless-cms.svg"
+ },
+ {
+  "name": "PWA",
+  "group": "Технологии",
+  "color": "#1D4ED8",
+  "tint": "#EAF1FF",
+  "file": "ikonki-svg/tekhnologii/pwa.svg"
+ }
+]

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Блок «Древо услуг», вариант 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&amp;family=Onest:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section ref="{{rootRef}}" style="background-color: #F8F5FF; background-image: radial-gradient(#E3DAF7 1.2px, transparent 1.3px); background-size: 22px 22px; color: #0E0B14; font-family: Onest, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: {{secPad}}; box-sizing: border-box">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #6D28D9">Направления работ</span>
+<h2 style="margin: 0; font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-weight: 600; font-size: {{h2Size}}; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance">Выберите направление продвижения</h2>
+<p style="margin: 0; font-size: {{leadSize}}; line-height: 1.6; color: #2B2733; text-wrap: pretty">Каждая услуга — самостоятельное направление со своим результатом. Можно заказать одну или сразу несколько.</p>
+
+<sc-if value="{{isDesk}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 40px; display: grid; grid-template-columns: 420px 120px minmax(0, 1fr); align-items: center">
+<div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 26px; background: #1E1B4B; color: #FFFFFF; box-shadow: 0 24px 48px rgba(30, 27, 75, 0.22)">
+<div style="display: flex; align-items: center; gap: 16px">
+<span aria-hidden="true" style="flex: none; width: 56px; height: 56px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.8 2 4.2 5 4.2 8.5v5.5H7.8V11c0-3.5 1.4-6.5 4.2-8.5zM13.8 9a1.8 1.8 0 1 1-3.6 0a1.8 1.8 0 1 1 3.6 0zM7.8 12.5L5 15v4l2.8-1.8M16.2 12.5L19 15v4l-2.8-1.8M10.3 19.5c0 1.1.6 1.9 1.7 2.5 1.1-.6 1.7-1.4 1.7-2.5"></path></svg></span>
+<h3 style="margin: 0; min-width: 0; font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: 22px; font-weight: 600; line-height: 1.25">Продвижение под поисковую систему</h3>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C5F0">Выводим сайт в топ той поисковой системы, откуда приходят ваши клиенты. Направления можно заказать по отдельности или вместе.</p>
+<span style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 13px; font-weight: 600; color: #E9E5FF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #A78BFA"></span>{{countLabel}}</span>
+</div>
+<div aria-hidden="true" style="position: relative; width: 120px; height: {{treeH}}">
+<sc-for list="{{kids}}" as="k" hint-placeholder-count="2">
+<svg width="120" height="{{treeHn}}" viewBox="{{vb}}" style="position: absolute; left: 0; top: 0; overflow: visible">
+<path d="{{k.curve}}" fill="none" stroke="{{k.lineC}}" stroke-width="{{k.lineW}}" stroke-linecap="round"></path>
+<circle cx="114" cy="{{k.cy}}" r="5" fill="#FFFFFF" stroke="{{k.lineC}}" stroke-width="2"></circle>
+</svg>
+</sc-for>
+<svg width="120" height="{{treeHn}}" viewBox="{{vb}}" style="position: absolute; left: 0; top: 0; overflow: visible"><circle cx="2" cy="{{ry}}" r="6" fill="#1E1B4B" stroke="#FFFFFF" stroke-width="2.5"></circle></svg>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{kids}}" as="k" hint-placeholder-count="2">
+<li>
+<a href="{{k.href}}" onMouseEnter="{{k.enter}}" onMouseLeave="{{k.leave}}" onFocus="{{k.enter}}" onBlur="{{k.leave}}" style="height: 204px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 24px 28px; background: #FFFFFF; border: 1.5px solid {{k.bd}}; border-radius: 22px; box-shadow: {{k.sh}}; color: #0E0B14; text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s">
+<span style="display: flex; align-items: center; gap: 16px">
+<span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: {{k.tint}}; color: {{k.c}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{k.isLetter}}" hint-placeholder-val="{{ true }}"><span style="font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: 24px; font-weight: 600; line-height: 1">{{k.letter}}</span></sc-if><sc-if value="{{k.isIcon}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg></sc-if></span>
+<span style="min-width: 0; font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: 20px; font-weight: 600; line-height: 1.25">{{k.name}}</span>
+</span>
+<span style="font-size: 15px; line-height: 1.5; color: #5A5566">{{k.desc}}</span>
+<span style="margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px">
+<sc-for list="{{k.chips}}" as="ch" hint-placeholder-count="3">
+<span style="padding: 4px 10px; border-radius: 999px; background: #F3EEFF; color: #4A4458; font-size: 13px; font-weight: 500; white-space: nowrap">{{ch}}</span>
+</sc-for>
+<span style="margin-left: auto; padding-left: 12px; display: inline-flex; align-items: center; gap: {{k.arrGap}}; color: #6D28D9; font-size: 15px; font-weight: 600; white-space: nowrap; transition: gap 0.2s">Подробнее<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span>
+</span>
+</a>
+</li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+
+<sc-if value="{{isNarrow}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: {{treeTop}}; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: {{rootPad}}; border-radius: 24px; background: #1E1B4B; color: #FFFFFF; box-shadow: 0 20px 40px rgba(30, 27, 75, 0.2)">
+<div style="display: flex; align-items: center; gap: 14px">
+<span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.8 2 4.2 5 4.2 8.5v5.5H7.8V11c0-3.5 1.4-6.5 4.2-8.5zM13.8 9a1.8 1.8 0 1 1-3.6 0a1.8 1.8 0 1 1 3.6 0zM7.8 12.5L5 15v4l2.8-1.8M16.2 12.5L19 15v4l-2.8-1.8M10.3 19.5c0 1.1.6 1.9 1.7 2.5 1.1-.6 1.7-1.4 1.7-2.5"></path></svg></span>
+<h3 style="margin: 0; min-width: 0; font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: {{rootTitle}}; font-weight: 600; line-height: 1.25">Продвижение под поисковую систему</h3>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9C5F0">Выводим сайт в топ той поисковой системы, откуда приходят ваши клиенты. Направления можно заказать по отдельности или вместе.</p>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 13px; font-weight: 600; color: #E9E5FF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #A78BFA"></span>{{countLabel}}</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{kids}}" as="k" hint-placeholder-count="2">
+<li style="position: relative; padding: 20px 0 0 {{indent}}">
+<span aria-hidden="true" style="position: absolute; left: {{spineL}}; top: 0; width: 2px; height: {{k.spineH}}; background: #C4B5FD"></span>
+<span aria-hidden="true" style="position: absolute; left: {{spineL}}; top: 0; width: {{elbowW}}; height: {{elbowH}}; box-sizing: border-box; border-left: 2px solid {{k.lineC}}; border-bottom: 2px solid {{k.lineC}}; border-radius: 0 0 0 {{elbowR}}"></span>
+<span aria-hidden="true" style="position: absolute; left: {{dotL}}; top: {{dotT}}; width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; border: 2px solid {{k.lineC}}"></span>
+<a href="{{k.href}}" onMouseEnter="{{k.enter}}" onMouseLeave="{{k.leave}}" onFocus="{{k.enter}}" onBlur="{{k.leave}}" style="display: flex; flex-direction: column; gap: 12px; padding: {{cardPad}}; box-sizing: border-box; background: #FFFFFF; border: 1.5px solid {{k.bd}}; border-radius: 20px; box-shadow: {{k.sh}}; color: #0E0B14; text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s">
+<span style="display: flex; align-items: center; gap: {{cardGap}}">
+<span aria-hidden="true" style="flex: none; width: {{iconBox}}; height: {{iconBox}}; border-radius: 14px; background: {{k.tint}}; color: {{k.c}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{k.isLetter}}" hint-placeholder-val="{{ true }}"><span style="font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: {{letterSize}}; font-weight: 600; line-height: 1">{{k.letter}}</span></sc-if><sc-if value="{{k.isIcon}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg></sc-if></span>
+<span style="min-width: 0; font-family: Unbounded, 'Arial Black', system-ui, sans-serif; font-size: {{nameSize}}; font-weight: 600; line-height: 1.25">{{k.name}}</span>
+</span>
+<span style="font-size: 15px; line-height: 1.5; color: #5A5566">{{k.desc}}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px">
+<sc-for list="{{k.chips}}" as="ch" hint-placeholder-count="3">
+<span style="padding: 4px 10px; border-radius: 999px; background: #F3EEFF; color: #4A4458; font-size: 13px; font-weight: 500; white-space: nowrap">{{ch}}</span>
+</sc-for>
+<span style="margin-left: auto; padding-left: 12px; display: inline-flex; align-items: center; gap: {{k.arrGap}}; min-height: 36px; color: #6D28D9; font-size: 15px; font-weight: 600; white-space: nowrap; transition: gap 0.2s">Подробнее<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span>
+</span>
+</a>
+</li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"count":{"editor":"enum","options":["2","3"],"default":"2","section":"Дочерние услуги"},"$preview":{"width":1280,"height":840}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this._el && typeof ResizeObserver !== 'undefined') {
+      this._ro = new ResizeObserver((es) => {
+        const w = es[0].contentRect.width;
+        const m = w < 640 ? 'phone' : (w < 1040 ? 'tablet' : 'desk');
+        if (!this.state || this.state.mode !== m) this.setState({ mode: m });
+      });
+      this._ro.observe(this._el);
+    }
+  }
+  componentWillUnmount() { if (this._ro) this._ro.disconnect(); }
+  renderVals() {
+    const st = this.state || {};
+    const P = this.props;
+    if (!this._ref) this._ref = (el) => { this._el = el; };
+    const mode = st.mode || P.view || 'desk';
+    const desk = mode === 'desk', phone = mode === 'phone';
+    const n = String(P.count ?? '2') === '3' ? 3 : 2;
+    const ALL = [
+      { name: 'Продвижение под Google', href: '#seo-google', c: '#2563EB', tint: '#EAF1FF', letter: 'G',
+        icon: 'M3.5 10.5a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM3.5 10.5h14M10.5 3.5c1.9 2 2.8 4.3 2.8 7s-.9 5-2.8 7c-1.9-2-2.8-4.3-2.8-7s.9-5 2.8-7zM15.6 15.6L21 21',
+        desc: 'Для бизнеса, чьи клиенты ищут в Google: международные проекты, IT, B2B и аудитория в Европе.',
+        chips: ['Core Web Vitals', 'E-E-A-T', 'Search Console'] },
+      { name: 'Продвижение под Яндекс', href: '#seo-yandex', c: '#DC2626', tint: '#FEEFEC', letter: 'Я',
+        icon: 'M3.5 10.5a7 7 0 1 0 14 0a7 7 0 1 0-14 0zM15.6 15.6L21 21M10.5 14s-2.7-2.3-2.7-4.3a2.7 2.7 0 0 1 5.4 0c0 2-2.7 4.3-2.7 4.3z',
+        desc: 'Для бизнеса, который работает в России: интернет-магазины, услуги и локальные компании.',
+        chips: ['Коммерческие факторы', 'Яндекс Бизнес', 'Вебмастер'] },
+      { name: 'Продвижение в ИИ', href: '#seo-ai', c: '#0F766E', tint: '#E6F8F5',
+        icon: 'M10.5 3.5q1.3 5.7 7 7-5.7 1.3-7 7-1.3-5.7-7-7 5.7-1.3 7-7zM18.5 15.5q.5 2 2.5 2.5-2 .5-2.5 2.5-.5-2-2.5-2.5 2-.5 2.5-2.5z',
+        desc: 'Чтобы ChatGPT, Алиса и другие ИИ-ассистенты знали ваш бренд и советовали его.',
+        chips: ['Аудит упоминаний', 'Контент для цитирования', 'Авторитетные площадки'] }
+    ];
+    const H = 204, G = 24;
+    const treeH = n * H + (n - 1) * G;
+    const ry = treeH / 2;
+    const hi = ('hi' in st) ? st.hi : null;
+    const kids = ALL.slice(0, n).map((k, i) => {
+      const cy = i * (H + G) + H / 2;
+      const on = hi === i;
+      return {
+        ...k,
+        num: String(i + 1).padStart(2, '0'),
+        isLetter: !!k.letter,
+        isIcon: !k.letter,
+        cy,
+        curve: 'M8 ' + ry + 'C64 ' + ry + ' 56 ' + cy + ' 108 ' + cy,
+        lineC: on ? k.c : '#C4B5FD',
+        lineW: on ? 2.5 : 2,
+        bd: on ? k.c : '#E0D7F5',
+        sh: on ? '0 18px 40px rgba(46, 16, 101, 0.14)' : '0 8px 24px rgba(46, 16, 101, 0.06)',
+        arrGap: on ? '10px' : '6px',
+        spineH: i === n - 1 ? '0px' : '100%',
+        enter: () => this.setState({ hi: i }),
+        leave: () => { if (this.state && this.state.hi === i) this.setState({ hi: null }); }
+      };
+    });
+    const indent = phone ? 30 : 60;
+    const spine = phone ? 12 : 27;
+    const elbowH = phone ? 60 : 66;
+    const words = (x) => (x % 10 === 1 && x % 100 !== 11) ? 'направление' : (([2, 3, 4].indexOf(x % 10) >= 0 && [12, 13, 14].indexOf(x % 100) < 0) ? 'направления' : 'направлений');
+    return {
+      rootRef: this._ref,
+      kids,
+      isDesk: desk,
+      isNarrow: !desk,
+      treeH: treeH + 'px',
+      treeHn: treeH,
+      vb: '0 0 120 ' + treeH,
+      ry,
+      countLabel: n + ' ' + words(n) + ' — можно по отдельности',
+      indent: indent + 'px',
+      spineL: spine + 'px',
+      elbowW: (indent - spine) + 'px',
+      elbowH: elbowH + 'px',
+      elbowR: phone ? '12px' : '18px',
+      dotT: (elbowH - 6) + 'px',
+      dotL: (indent - 6) + 'px',
+      treeTop: phone ? '24px' : '32px',
+      rootPad: phone ? '22px 20px' : '28px',
+      rootTitle: phone ? '18px' : '22px',
+      cardPad: phone ? '18px' : '20px 24px',
+      cardGap: phone ? '12px' : '18px',
+      iconBox: phone ? '44px' : '52px',
+      letterSize: phone ? '20px' : '22px',
+      nameSize: phone ? '17px' : '19px',
+      secPad: desk ? '96px 40px' : (mode === 'tablet' ? '72px 40px' : '56px 20px'),
+      h2Size: desk ? '44px' : (mode === 'tablet' ? '36px' : '28px'),
+      leadSize: phone ? '16px' : '18px'
+    };
+  }
+}
+</script>
+</body>
+</html>

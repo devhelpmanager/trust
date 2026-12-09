@@ -1,0 +1,121 @@
+{
+ "v": 3,
+ "attachments": {},
+ "createdOnFiles": {
+  "at": "2026-12-08T22:56:36Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "title",
+  "noteDiagram",
+  "noteOval",
+  "noteTree",
+  "noteTable",
+  "noteTable2",
+  "noteIcons",
+  "noteTree2"
+ ],
+ "pages": [],
+ "title": "Блоки страниц услуг: 1.1, 2.1, 3.1, 3.2",
+ "boards": {
+  "DiagramOval.dc.html": {
+   "expand": "fill",
+   "h": 1100,
+   "is_interactive": true,
+   "title": "1.1. Главная диаграмма, вариант 2 — компьютер",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "OvalTablet.dc.html": {
+   "h": 1020,
+   "is_interactive": true,
+   "title": "1.1. Вариант 2 — планшет",
+   "w": 768,
+   "x": 1360,
+   "y": 0
+  },
+  "OvalPhone.dc.html": {
+   "h": 980,
+   "is_interactive": true,
+   "title": "1.1. Вариант 2 — телефон",
+   "w": 390,
+   "x": 2208,
+   "y": 0
+  },
+  "ServiceTree2.dc.html": {
+   "expand": "fill",
+   "h": 840,
+   "is_interactive": true,
+   "title": "2.1. Древо услуг, вариант 2 — компьютер",
+   "w": 1280,
+   "x": 0,
+   "y": 1400
+  },
+  "Tree2Tablet.dc.html": {
+   "h": 1040,
+   "is_interactive": true,
+   "title": "2.1. Древо, вариант 2 — планшет",
+   "w": 768,
+   "x": 1360,
+   "y": 1400
+  },
+  "Tree2Phone.dc.html": {
+   "h": 1180,
+   "is_interactive": true,
+   "title": "2.1. Древо, вариант 2 — телефон",
+   "w": 390,
+   "x": 2208,
+   "y": 1400
+  },
+  "ServiceTable2.dc.html": {
+   "expand": "fill",
+   "h": 1320,
+   "is_interactive": true,
+   "title": "3.1. Таблица услуг по колонкам — компьютер",
+   "w": 1280,
+   "x": 0,
+   "y": 2900
+  },
+  "Table2Tablet.dc.html": {
+   "h": 1900,
+   "is_interactive": true,
+   "title": "3.1. Таблица по колонкам — планшет",
+   "w": 768,
+   "x": 1360,
+   "y": 2900
+  },
+  "Table2Phone.dc.html": {
+   "h": 2400,
+   "is_interactive": true,
+   "title": "3.1. Таблица по колонкам — телефон",
+   "w": 390,
+   "x": 2208,
+   "y": 2900
+  },
+  "IconSet.dc.html": {
+   "h": 2740,
+   "title": "3.2. Иконки: 100 тематик, типов сайтов, площадок и технологий",
+   "w": 1280,
+   "x": 2678,
+   "y": 0
+  }
+ },
+ "order": [
+  "DiagramOval.dc.html",
+  "OvalTablet.dc.html",
+  "OvalPhone.dc.html",
+  "ServiceTree2.dc.html",
+  "Tree2Tablet.dc.html",
+  "Tree2Phone.dc.html",
+  "ServiceTable2.dc.html",
+  "Table2Tablet.dc.html",
+  "Table2Phone.dc.html",
+  "IconSet.dc.html"
+ ],
+ "notes": {}
+}
