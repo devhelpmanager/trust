@@ -223,12 +223,15 @@ async function pageImages( page, url, selector = 'img' ) {
 		check( 'wp trust images convert повторно: «Все картинки уже в WebP»', /Все картинки уже в WebP/.test( wp( 'trust', 'images', 'convert' ) ) );
 
 		// Страницы демо-контента — только WebP.
-		const demoPages = [ '/', '/blog/', '/kejsy/' ];
+		const demoPages = [ '/', '/blog/', '/portfolio/' ];
 		const notWebp = [];
+		let checkedImages = 0;
 		for ( const u of demoPages ) {
-			( await pageImages( page, URL + u ) ).forEach( ( i ) => [ i.src, ...i.srcset ].forEach( ( s ) => /\.webp$/.test( s ) || notWebp.push( s ) ) );
+			const images = await pageImages( page, URL + u );
+			checkedImages += images.length;
+			images.forEach( ( i ) => [ i.src, ...i.srcset ].forEach( ( s ) => /\.webp$/.test( s ) || notWebp.push( s ) ) );
 		}
-		check( 'Страницы демо-контента (главная, блог, кейсы): все картинки из медиатеки — WebP', 0 === notWebp.length, JSON.stringify( notWebp.slice( 0, 3 ) ) );
+		check( 'Страницы демо-контента (главная, блог, портфолио): все картинки из медиатеки — WebP', notWebp.length === 0 && checkedImages > 10, `${ checkedImages } картинок; ${ JSON.stringify( notWebp.slice( 0, 3 ) ) }` );
 
 		// ===== Оригиналы =====
 		const photoOriginal = path.join( p.dir, p.original[ 0 ] );

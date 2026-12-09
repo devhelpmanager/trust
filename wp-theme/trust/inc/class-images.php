@@ -562,14 +562,18 @@ final class Images {
 				<span class="trust-images__status" aria-live="polite"></span>
 			</p>
 
+			<h2><?php esc_html_e( 'Новые картинки', 'trust' ); ?></h2>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="trust_images_keep">
 				<?php wp_nonce_field( 'trust_images_keep' ); ?>
-				<label>
-					<input type="checkbox" name="keep" value="1"<?php checked( self::keep() ); ?>>
-					<?php esc_html_e( 'Хранить оригиналы новых картинок', 'trust' ); ?>
-				</label>
-				<?php submit_button( __( 'Сохранить', 'trust' ), 'secondary', 'submit', false ); ?>
+				<p>
+					<label>
+						<input type="checkbox" name="keep" value="1"<?php checked( self::keep() ); ?>>
+						<?php esc_html_e( 'Хранить оригиналы новых картинок', 'trust' ); ?>
+					</label>
+				</p>
+				<p class="description"><?php esc_html_e( 'Если выключить, после перевода в WebP исходный файл сразу удаляется.', 'trust' ); ?></p>
+				<?php submit_button( __( 'Сохранить', 'trust' ), 'secondary', 'submit' ); ?>
 			</form>
 		</div>
 		<?php

@@ -99,7 +99,7 @@ const columns = ( page, sel ) => page.$$eval( sel, ( list ) => list.filter( ( el
 		await page.goto( SEO, { waitUntil: 'networkidle' } );
 		const order = await page.evaluate( () => [ ...document.querySelectorAll( '.page-entry__content > section' ) ].map( ( s ) => s.className.split( ' ' )[ 0 ] ) );
 		check( 'Страница /seo/: карусель после тарифов, «Проекты в топе» и отзывы — после «Проблем»',
-			JSON.stringify( order ) === JSON.stringify( [ 'b-hero-service', 'b-tariffs', 'b-carousel', 'b-text', 'b-image', 'b-problems', 'b-projects', 'b-reviews', 'b-idea', 'b-brief' ] ), order.join( ', ' ) );
+			JSON.stringify( order ) === JSON.stringify( [ 'b-hero-service', 'b-tree', 'b-stable', 'b-tariffs', 'b-carousel', 'b-text', 'b-image', 'b-problems', 'b-projects', 'b-reviews', 'b-idea', 'b-brief' ] ), order.join( ', ' ) );
 
 		// ===== «Наши проекты в топе» =====
 		const pr = await page.locator( '.b-projects' ).evaluate( ( el ) => ( {
