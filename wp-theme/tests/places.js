@@ -48,6 +48,7 @@ function markup( names ) {
 		$data = array(
 			'image'          => array( 'image' => $img ),
 			'video'          => array( 'poster' => $img ),
+			'file'           => array( 'file' => $img ),
 			'cases-carousel' => array( 'slides' => array( $slide, $slide, $slide ) ),
 		);
 		foreach ( explode( ',', ${ php( names.join( ',' ) ) } ) as $n ) {
