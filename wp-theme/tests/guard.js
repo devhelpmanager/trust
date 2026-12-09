@@ -69,14 +69,15 @@ function rules( css ) {
 	return out;
 }
 
-/** Файлы темы с расширением (рекурсивно, без vendor и node_modules). */
+/** Файлы темы с расширением (рекурсивно, без vendor и node_modules; без сжатых копий *.min.css —
+ * их делает bin/build-css.js из исходников, а совпадение с исходниками проверяет min.js). */
 function files( dir, ext ) {
 	const out = [];
 	for ( const entry of fs.readdirSync( path.join( THEME, dir ), { withFileTypes: true } ) ) {
 		const rel = path.join( dir, entry.name );
 		if ( entry.isDirectory() && ! [ 'vendor', 'node_modules', 'fonts' ].includes( entry.name ) ) {
 			out.push( ...files( rel, ext ) );
-		} else if ( entry.isFile() && ext.some( ( e ) => entry.name.endsWith( e ) ) ) {
+		} else if ( entry.isFile() && ! entry.name.endsWith( '.min.css' ) && ext.some( ( e ) => entry.name.endsWith( e ) ) ) {
 			out.push( rel );
 		}
 	}
