@@ -215,6 +215,10 @@ function audit( { touch } ) {
 			if ( ! visibleSet.has( target ) || ( target === el && srOnly( el ) ) ) {
 				return;
 			}
+			// Нажать нельзя: неактивное превью (inert) или элемент без нажатий (pointer-events: none).
+			if ( el.closest( '[inert]' ) || 'none' === C( el ).pointerEvents ) {
+				return;
+			}
 			// Ссылка внутри строки текста (рядом есть текст того же абзаца) — исключение WCAG.
 			if ( 'A' === el.tagName && 'inline' === C( el ).display ) {
 				const text = [ ...el.parentElement.childNodes ].some( ( n ) => n !== el && ( 3 === n.nodeType || ( 1 === n.nodeType && 'inline' === C( n ).display ) ) && n.textContent.trim() );

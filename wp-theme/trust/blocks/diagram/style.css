@@ -355,6 +355,7 @@
 
 .b-diagram__arrow {
 	display: flex;
+	flex: none;
 	align-items: center;
 	justify-content: center;
 	width: 48px;
@@ -451,6 +452,11 @@
 	.b-diagram__name {
 		font-size: 20px;
 	}
+
+	/* Зона нажатия точки — 44 px (ТЗ, раздел 2; в макете 32) */
+	.b-diagram__dot-btn {
+		width: 44px;
+	}
 }
 
 /* ===== Телефон: без процентов на долях и названия в центре ===== */
@@ -493,5 +499,12 @@
 
 	.b-diagram__desc {
 		font-size: 15px;
+	}
+
+	/* Телефон: 7 точек по 44 px не помещаются — точки только показывают, какая работа открыта;
+	   листают стрелки (48 px) и свайп. С клавиатуры точки работают. */
+	.b-diagram__dot-btn {
+		width: 32px;
+		pointer-events: none;
 	}
 }
