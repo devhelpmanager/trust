@@ -205,6 +205,19 @@ const diagramState = ( page ) => page.evaluate( () => {
 		big: !! document.querySelector( '.b-diagram__big' ).offsetParent,
 	} ) );
 	check( 'Диаграмма, телефон: без процентов на долях и названия в центре, крупный процент есть', 0 === dPhone.labels && ! dPhone.cname && dPhone.big, JSON.stringify( dPhone ) );
+	const dots = async ( w ) => {
+		await page.setViewportSize( { width: w, height: 900 } );
+		await page.waitForTimeout( 200 );
+		return page.evaluate( () => {
+			const dot = document.querySelector( '[data-diagram-dot]' );
+			const arrow = document.querySelector( '[data-diagram-next]' ).getBoundingClientRect();
+			return [ Math.round( dot.getBoundingClientRect().width ), getComputedStyle( dot ).pointerEvents, Math.round( arrow.width ) ];
+		} );
+	};
+	const [ dTablet, dPhoneDots, dNarrow ] = [ await dots( 768 ), await dots( 390 ), await dots( 280 ) ];
+	check( 'Диаграмма: точки — 44 px на планшете; на телефоне — индикатор (листают стрелки 48 px и свайп); на 280 px стрелки не сжимаются',
+		44 === dTablet[ 0 ] && 'auto' === dTablet[ 1 ] && 'none' === dPhoneDots[ 1 ] && 48 === dNarrow[ 2 ], JSON.stringify( { dTablet, dPhoneDots, dNarrow } ) );
+	await page.setViewportSize( { width: 390, height: 900 } );
 	await page.locator( '[data-diagram-viewport]' ).scrollIntoViewIfNeeded();
 	const swipe = await page.locator( '[data-diagram-viewport]' ).boundingBox();
 	await page.mouse.move( swipe.x + 300, swipe.y + 150 );
@@ -357,7 +370,7 @@ const diagramState = ( page ) => page.evaluate( () => {
 	// ===== Совпадение с макетами =====
 	for ( const w of [ 1280, 768, 390 ] ) {
 		await compare( page, 'bloki-diagram', w, DESIGN, '.b-diagram', 'bloki-uslug/1.1-diagramma-oval.html', async () => {
-			await page.click( '[data-diagram-dot="1"]' ); // В макете открыта вторая работа.
+			await page.click( '[data-diagram-next]' ); // В макете открыта вторая работа.
 			await page.waitForTimeout( 700 );
 		} );
 		await compare( page, 'bloki-tree', w, SEO, '.b-tree', 'bloki-uslug/2.1-drevo-uslug.html' );
