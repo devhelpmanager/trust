@@ -52,7 +52,7 @@ async function head( url ) {
 ( async () => {
 	clearLog();
 	ensureUser( 'editor', 'editor' );
-	const saved = getSettings( [ 'seo_title_post', 'seo_separator', 'seo_tag_threshold' ] );
+	const saved = getSettings( [ 'seo_title_post', 'seo_separator', 'seo_tag_threshold', 'seo_page_suffix' ] );
 	const browser = await launch();
 
 	try {
@@ -129,6 +129,17 @@ async function head( url ) {
 			seo_separator: saved.seo_separator || '—',
 		} );
 
+		// --- Номер страницы в title (правка заказчика: « - страница N») ---
+		setSettings( { seo_page_suffix: '' } );
+		const paged = await head( `${ URL }/seo/voprosy/page/2/` );
+		const first = await head( `${ URL }/seo/voprosy/` );
+		check( 'Страницы 2, 3…: в конце title « - страница N» (без разделителя {sep}); на первой странице — нет',
+			/ - страница 2$/.test( paged.title ) && ! /страница/.test( first.title ) && paged.title === `${ first.title } - страница 2`, `${ paged.title } | ${ first.title }` );
+		setSettings( { seo_page_suffix: '| стр. {page}' } );
+		const custom = await head( `${ URL }/portfolio/page/2/` );
+		check( 'Номер страницы — из поля «Номер страницы в title» ({page} — номер)', / \| стр\. 2$/.test( custom.title ), custom.title );
+		setSettings( { seo_page_suffix: saved.seo_page_suffix ?? '' } );
+
 		// --- Страница: H1 из поля, H1 по умолчанию ---
 		const pageId = wp( 'post', 'create', '--post_type=page', `--post_title=${ MARK } страница`, '--post_status=publish', '--porcelain' );
 		const pageUrl = wp( 'post', 'list', '--post_type=page', `--post__in=${ pageId }`, '--field=url' );
@@ -170,7 +181,7 @@ async function head( url ) {
 		h = await head( '/net-takoy-stranicy/' );
 		check( '404: код 404, «Страница не найдена — [Бренд]», noindex', h.status === 404 && h.title === 'Страница не найдена — [Бренд]' && /noindex/.test( h.robots ), `${ h.status } ${ h.title }` );
 		h = await head( '/portfolio/page/2/' );
-		check( 'Пагинация: « — страница 2» в title, свой canonical', h.title === 'Портфолио — [Бренд] — страница 2' && h.canonicals[ 0 ] === `${ URL }/portfolio/page/2/`, `${ h.title } / ${ h.canonicals[ 0 ] }` );
+		check( 'Пагинация: « - страница 2» в title, свой canonical', h.title === 'Портфолио — [Бренд] - страница 2' && h.canonicals[ 0 ] === `${ URL }/portfolio/page/2/`, `${ h.title } / ${ h.canonicals[ 0 ] }` );
 
 		// --- Демо: title и H1 из макетов ---
 		h = await head( '/karera/' );
@@ -244,6 +255,7 @@ async function head( url ) {
 			seo_title_post: saved.seo_title_post || '',
 			seo_separator: saved.seo_separator || '—',
 			seo_tag_threshold: saved.seo_tag_threshold ?? '',
+			seo_page_suffix: saved.seo_page_suffix ?? '',
 		} );
 		const leftovers = wp( 'eval', `echo implode( ' ', wp_list_pluck( array_filter( get_posts( array( 'post_type' => array( 'post', 'page', 'attachment' ), 'post_status' => 'any', 'numberposts' => -1 ) ), static fn( $p ) => str_starts_with( $p->post_title, '${ MARK }' ) ), 'ID' ) );` );
 		for ( const id of leftovers.split( ' ' ).filter( Boolean ) ) {

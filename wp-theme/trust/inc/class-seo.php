@@ -35,6 +35,11 @@ final class Seo {
 	/**
 	 * Разделители на выбор.
 	 */
+	/**
+	 * Номер страницы в title по умолчанию ({page} — номер; перед текстом — пробел).
+	 */
+	public const PAGE_SUFFIX = '- страница {page}';
+
 	public const SEPARATORS = array( '—', '–', '|', '·', '/', ':' );
 
 	/**
@@ -139,6 +144,19 @@ final class Seo {
 	}
 
 	/**
+	 * Текст номера страницы в конце title (страницы 2, 3…): поле «Номер страницы в title»
+	 * в «Настройках сайта → SEO», {page} — номер. По умолчанию — «- страница {page}» (правка
+	 * заказчика: « - страница N» без разделителя {sep}).
+	 *
+	 * @param int $page Номер страницы.
+	 */
+	public static function page_suffix( int $page ): string {
+		$template = trim( (string) Settings::get( 'seo_page_suffix', '' ) );
+		$template = '' === $template ? self::PAGE_SUFFIX : $template;
+		return trim( (string) preg_replace( '/\s+/u', ' ', str_replace( '{page}', (string) $page, $template ) ) );
+	}
+
+	/**
 	 * Шаблон title для типа записи, таксономии, поиска или 404.
 	 *
 	 * @param string $type Ключ из TITLE_TEMPLATES.
@@ -229,8 +247,7 @@ final class Seo {
 
 		$page = self::page_number();
 		if ( $page > 1 && '404' !== $context['kind'] ) {
-			/* translators: %d: номер страницы. */
-			$title .= ' ' . self::separator() . ' ' . sprintf( __( 'страница %d', 'trust' ), $page );
+			$title .= ' ' . self::page_suffix( $page );
 		}
 		return $title;
 	}

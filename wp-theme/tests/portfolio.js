@@ -283,6 +283,8 @@ async function compare( page, width ) {
 		const ddLabel = await dd();
 		check( 'Нажатие на подпись «Отрасль» переводит фокус на список, не открывая его', ddLabel.focus && ! ddLabel.open, JSON.stringify( ddLabel ) );
 		await page.locator( '.b-cases .dropdown__button' ).click();
+		// Список проявляется (opacity 0.15 с): проверять контраст — после появления.
+		await page.waitForTimeout( 400 );
 		await page.addScriptTag( { path: require.resolve( 'axe-core' ) } );
 		const ddAxe = await page.evaluate( async () => ( await window.axe.run( '.b-cases__filters', { resultTypes: [ 'violations' ] } ) ).violations.map( ( v ) => `${ v.id } (${ v.nodes.length })` ) );
 		check( 'axe: раскрытый список без нарушений', 0 === ddAxe.length, ddAxe.join( ', ' ) );
@@ -447,7 +449,8 @@ async function compare( page, width ) {
 		const buttons = {};
 		for ( const width of [ 1280, 390 ] ) {
 			await page.setViewportSize( { width, height: 900 } );
-			await page.goto( PAGE, { waitUntil: 'domcontentloaded' } );
+			// После загрузки стилей: стиль блока подключается в конце страницы.
+			await page.goto( PAGE, { waitUntil: 'load' } );
 			buttons[ width ] = await page.evaluate( () => {
 				const place = ( body, btn ) => {
 					const c = body.getBoundingClientRect();

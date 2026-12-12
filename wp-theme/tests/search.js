@@ -124,7 +124,7 @@ function state( page ) {
 			10 === p1.cards.length && 'Найдено: 12 материалов' === p1.lead && p1.pager && 'Страницы результатов поиска' === p1.pager[ 0 ] && p1.pager.includes( `/page/2/?s=${ MANY }#results` ) &&
 				2 === p2.cards.length && p2.pager.includes( `/?s=${ MANY }#results` ),
 			JSON.stringify( [ p1.cards.length, p1.lead, p1.pager, p2.cards.length, p2.pager ] ) );
-		check( 'Страница 2: title с «страница 2», в поле — тот же запрос', / — страница 2$/.test( p2.title ) && MANY === p2.value, JSON.stringify( [ p2.title, p2.value ] ) );
+		check( 'Страница 2: title с « - страница 2», в поле — тот же запрос', / - страница 2$/.test( p2.title ) && MANY === p2.value, JSON.stringify( [ p2.title, p2.value ] ) );
 
 		// ===== Ничего не нашлось и пустой запрос =====
 		await page.goto( search( 'zzzqqqxx' ), { waitUntil: 'networkidle' } );
